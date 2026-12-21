@@ -250,9 +250,97 @@ select{font:500 17px var(--bf);min-height:46px;padding:6px 10px;border:2px solid
 /* au doigt : cases et boutons plus grands, page qui défile à côté du dessin */
 @media(pointer:coarse){:root{--cs:46px}.ib,.sb,.tab,.b,.hb,#profbar button{min-height:48px}.ib{min-width:48px}#profbar button{min-width:44px;min-height:44px}.cell:hover:not(.on){background:none}}
 @media(max-width:880px){.stage{height:clamp(300px,46vh,460px)}.tools{gap:8px}}
-@media(max-width:880px){.work .stage canvas{height:calc(100% - 66px)}}
+.work .stage canvas{height:calc(100% - 72px)}
 @media(max-width:560px){.opt .stage,body[data-th] .opt .stage{height:190px}.opt .b{padding-inline:6px}.mhead .b{min-height:44px}body[data-th=plan] .mhead .kick{border-right:0;padding-bottom:0}}
 button,select,input,label{touch-action:manipulation}
+/* les boutons ne recouvrent jamais la construction : hauteur minimale plus grande */
+@media(min-width:881px){.work .stage{min-height:400px}}
+.work .ctrls{right:var(--pad)}
+@media(min-width:1001px){.optgrid.n3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.w2 .gfoot span:nth-child(2){display:none}
+/* ================= Le solide d'abord ================= */
+.mhead{padding-block:7px}.mhead h2{font-size:clamp(24px,2.6vw,32px)}.mhead .b{min-height:42px;padding-block:5px}
+body[data-th=plan] .mhead h2{font-size:27px;padding:3px 18px 5px}body[data-th=plan] .mhead .kick{padding-block:5px}
+body[data-th=ville] .mhead h2{padding:2px 20px 5px;margin:4px 3px}
+.work .stage canvas{height:100%}.work .cap{padding-block:7px}
+.goal{display:none}
+.ctrls{left:auto!important;right:14px!important;top:14px;bottom:auto;gap:8px}
+.ctrls .ib{margin:0;min-height:46px;height:auto;font-size:16px;padding:8px 14px}
+.tools{left:14px;top:14px;right:150px;gap:10px}
+@media(min-width:881px){
+ .work{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+ body:not([data-th]) .work,body[data-th=""] .work{background:linear-gradient(90deg,var(--stage) 62.264%,#fff 0)}
+ .work .stage{min-height:380px;height:clamp(380px,calc(100vh - 168px),980px)}
+ body[data-th=gym] .work .stage{height:clamp(380px,calc(100vh - 252px),980px)}
+ body.prof .work .stage{height:clamp(380px,calc(100vh - 262px),980px)}body.prof[data-th=gym] .work .stage{height:clamp(380px,calc(100vh - 346px),980px)}
+ .panel{padding:18px clamp(16px,2vw,30px)}
+}
+/* écran étroit ou agrandi : le solide prend presque toute la hauteur, les vues à obtenir juste au-dessus */
+@media(max-width:880px){
+ .work .stage,body[data-th] .work .stage{height:clamp(360px,70vh,680px)}
+ .stage.build canvas,.stage.wt canvas{top:66px;height:calc(100% - 66px)}
+ .goal{display:flex;flex-wrap:wrap;gap:4px 26px;background:#fff;padding:8px var(--pad);border-bottom:2px solid var(--ink)}
+ .goal svg{zoom:.8}.goal .vc{gap:2px}.panel>.cards{display:none}
+ header{min-height:48px;padding-block:3px}.mhead{gap:4px 14px}.mhead h2{font-size:23px!important}
+}
+@media(max-width:560px){.tools{right:14px}.ctrls{top:auto;bottom:12px}.count{font-size:18px;padding:8px 10px!important}.sb{padding-inline:12px}.stage.build canvas,.stage.wt canvas{height:calc(100% - 128px)}}
+/* démonstration : bouton enfoncé, on bouge, le solide tourne */
+.hint{position:absolute;left:0;right:0;bottom:16px;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;z-index:2;transition:opacity .3s}
+.hint.off{opacity:0}
+.hint .mv{width:54px;height:72px}
+.hint svg{display:block;width:54px;height:72px;filter:none}
+.hint p{margin:0;background:var(--ink);color:#fff;font-weight:700;padding:9px 16px;text-align:center;max-width:min(92%,460px)}
+@media(max-width:560px){.hint{bottom:70px}}
+.hint{top:72px;bottom:auto}.hint p{order:-1}
+@media(max-width:560px){.hint{top:74px;bottom:auto}}
+.work,.optgrid{scroll-margin-top:0}
+/* petite fenêtre large : toujours côte à côte, le solide sur toute la hauteur */
+@media(min-width:600px) and (max-width:880px) and (min-aspect-ratio:5/4){
+ .work{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+ .work .stage,body[data-th] .work .stage{height:calc(100vh - 6px);min-height:320px}
+ .work>div:first-child .cap{display:none}
+ .goal{display:none}.panel>.cards{display:flex}
+ .panel,body:is([data-th=plan],[data-th=ville],[data-th=gym]) .panel{padding:12px 14px;border-left:2px solid var(--ink);border-top:0;font-size:15px}
+ .panel .b{min-height:42px;padding:5px 11px}.panel .cards{gap:10px 16px;margin:8px 0}.panel .row{margin:10px 0;gap:7px}.panel svg{zoom:.85}
+ .look{margin-top:10px;padding-top:10px}
+ .tools{right:14px;gap:8px}.sb{min-height:42px;padding:4px 11px}.count{font-size:17px;padding:8px 10px!important}
+ .ctrls{top:auto;bottom:12px}.ctrls .ib{min-height:40px;padding:5px 10px;font-size:15px}
+ .stage.build canvas,.stage.wt canvas{top:52px;height:calc(100% - 52px - 52px)}
+ .stage:not(.wt) canvas{height:calc(100% - 52px)}.hero .stage canvas,.opt .stage canvas{height:100%}
+}
+@media(min-width:881px) and (max-height:640px){.work .stage,body[data-th] .work .stage,body.prof[data-th] .work .stage{height:calc(100vh - 40px)}}
+body.prof .work{scroll-margin-top:var(--pbh,0px)}
+@media(max-width:1180px){.stage.wt .ctrls{top:auto;bottom:12px}.stage.wt .tools{right:14px}.panel>.cards{gap:8px 14px;flex-wrap:nowrap}.panel>.cards .vc figcaption{font-size:14px;white-space:nowrap}}
+@media(min-width:881px) and (max-width:1180px){.stage.wt canvas{height:calc(100% - 60px)}}
+@media(min-width:600px) and (max-width:880px) and (min-aspect-ratio:5/4){.panel>.cards .vc figcaption{font-size:12.5px}.panel>.cards .vc[data-vue] figcaption::before{display:none}.panel>.cards{gap:6px 9px}}
+/* fenêtre en hauteur (tablette, téléphone) : boutons en bas, jamais sur le dessin */
+@media(max-width:880px) and (max-aspect-ratio:5/4),(max-width:599px){
+ .work .ctrls{top:auto;bottom:12px}
+ .work .stage canvas{height:calc(100% - 66px)}
+ .work .stage.build canvas,.work .stage.wt canvas{height:calc(100% - 132px)}
+}
+/* barre prof : une seule ligne qui défile sur les petites fenêtres */
+@media(max-width:1180px),(max-height:640px){
+ #profbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;gap:6px 10px;padding-block:5px}
+ #profbar>*{flex:none}#profbar .lbl{white-space:nowrap}#profbar .pb-t{font-size:16px}
+}
+@media(max-width:880px),(max-height:640px){
+ body.prof .work .stage,body.prof[data-th] .work .stage{min-height:300px}
+}
+@media(min-width:600px) and (max-width:880px) and (min-aspect-ratio:5/4){
+ body.prof .work .stage,body.prof[data-th] .work .stage{height:calc(100vh - 6px - var(--pbh,0px))}
+ .optgrid.n3{grid-template-columns:repeat(3,minmax(0,1fr));padding-block:10px}
+}
+@media(max-width:880px) and (max-aspect-ratio:5/4),(max-width:599px){
+ body.prof .work .stage,body.prof[data-th] .work .stage{height:clamp(340px,calc(76vh - var(--pbh,0px)),680px)}
+}
+@media(min-width:881px) and (max-height:640px){body.prof[data-th] .work .stage,body.prof .work .stage{height:calc(100vh - 40px - var(--pbh,0px))}}
+@media(max-width:1180px),(max-height:640px){
+ #profbar .pb-t{display:none}
+ #profbar [data-pg]{position:sticky;z-index:1}#profbar [data-pg]:disabled{opacity:1;background:#5c5130;color:#a89a6d;border-color:#5c5130}
+ #profbar [data-pg="-1"]{left:0}#profbar [data-pg="1"]{left:122px}
+}
+@media(max-width:880px){.stage:not(.wt):not(.build) .hint{top:14px}}
 </style>
 </head>
 <body>
@@ -287,45 +375,51 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
    Une construction est écrite comme son plan coté :
    la première ligne est l'arrière, la dernière est le devant. */
 const HOME=['0110','1221','2342','1231'];
-const DISC=['002','011','113'];
-const QUIZ=['100','110','321'];
+const DISC=['01','12'];
+const QUIZ=['100','100','120'];
+/* Progression : 2 sur 2, puis 3 sur 3. Les « défis » de fin d'atelier sont pour les plus rapides. */
 const A=[
-  {id:'A1',title:'Premiers pas',map:['000','100','120'],tasks:['face','dessus','droite'],hints:true,
-   intro:'Ta mission : dessiner les vues de chaque construction. L’œil montre où se place l’observateur.'},
-  {id:'AQ',title:'Quelle construction ?',qcm:[
-    {v:'face',maps:[['012','110','100'],['210','011','001'],['110','011','011'],['001','011','021']],ok:1},
-    {v:'droite',maps:[['010','010','113'],['000','111','103'],['113','010','010'],['112','010','011']],ok:2},
-    {v:'dessus',maps:[['001','122','010'],['200','112','010'],['001','121','011'],['100','221','010']],ok:0}]},
-  {id:'A3',title:'La tour cachée',map:['030','010','120'],tasks:['face','droite'],
-   intro:'Attention : certains cubes sont derrière d’autres. Fais bien le tour !'},
-  {id:'A4',title:'Effet miroir',map:['0011','0010','0120','3110'],tasks:['derriere','gauche'],
-   intro:'Le plateau passe à 4 cases sur 4. Vue de derrière, vue de gauche : mets-toi vraiment à la place de l’observateur.'},
-  {id:'AE',title:'Trouve l’erreur',map:['130','011','201'],tasks:['face','droite','dessus'],err:{face:[2,2],droite:[1,2],dessus:[2,1]},
-   intro:'Un élève a dessiné ces vues. Dans chacune, il s’est trompé une seule fois.'},
-  {id:'A5',title:'Le plan coté',map:['1200','2310','0121','0011'],tasks:['cote','compte'],
+  {id:'a1',title:'Premiers pas',map:['00','12'],tasks:['face','dessus'],hints:true,
+   intro:'On commence sur un petit plateau de 2 cases sur 2. L’œil montre où se place l’observateur.'},
+  {id:'a2',title:'Fais le tour',map:['20','11'],tasks:['face','droite','dessus'],hints:true,
+   intro:'Toujours 2 cases sur 2, mais il y a des cubes devant et derrière. Tourne autour !'},
+  {id:'a3',title:'Quelle construction ?',qcm:[
+    {v:'face',maps:[['10','21'],['01','12'],['11','11']],ok:0},
+    {v:'dessus',maps:[['02','11'],['20','11'],['11','20']],ok:1},
+    {v:'droite',maps:[['010','010','120'],['010','020','110'],['020','010','110']],ok:2}]},
+  {id:'a4',title:'La tour cachée',map:['020','010','111'],tasks:['face','droite'],hints:true,
+   intro:'Le plateau passe à 3 cases sur 3. Attention : une tour se cache derrière d’autres cubes.'},
+  {id:'a5',title:'Trouve l’erreur',map:['100','110','211'],tasks:['face','dessus'],hints:true,err:{face:[1,1],dessus:[0,1]},
+   intro:'Un élève a dessiné ces deux vues. Dans chacune, il s’est trompé une seule fois.'},
+  {id:'a6',title:'Le plan coté',map:['100','210','111'],tasks:['cote','compte'],hints:true,
    intro:'Un plan coté, c’est une vue de dessus où l’on écrit, dans chaque case, combien de cubes sont empilés.'},
-  {id:'A6',title:'Défi : sans tourner',map:['231','120','100'],tasks:['face','droite','dessus'],fixed:true,
+  {id:'a7',title:'Défi : effet miroir',map:['000','012','310'],tasks:['derriere','gauche'],
+   intro:'Vue de derrière, vue de gauche : mets-toi vraiment à la place de l’observateur.'},
+  {id:'a8',title:'Défi : sans tourner',map:['100','110','112'],tasks:['face','droite','dessus'],fixed:true,
    intro:'Cette fois, la construction ne tourne pas, comme dans un livre. Imagine les vues dans ta tête !'}
 ];
 const B=[
-  {id:'B1',title:'Suivre le plan',map:['010','120','310'],cards:['cote'],goal:'any',
-   task:'Voici le plan coté d’un petit quartier. Construis ses maisons sur le terrain.',
-   hint:'Chaque nombre indique combien de cubes empiler sur cette case. Le bas du plan correspond au devant de la plaque.'},
-  {id:'B2',title:'Trois vues',map:['200','210','110'],cards:['face','dessus','droite'],goal:'any',
+  {id:'b1',title:'Suivre le plan',map:['10','21'],cards:['cote'],goal:'any',
+   task:'Voici le plan coté d’un petit quartier, sur un terrain de 2 cases sur 2. Construis ses maisons.',
+   hint:'Chaque nombre indique combien de cubes empiler sur cette case. Le bas du plan correspond au devant du terrain.'},
+  {id:'b2',title:'Trois vues',map:['10','12'],cards:['face','dessus','droite'],goal:'any',
    task:'Voici trois vues d’un groupe de maisons. Construis-en un qui a exactement ces trois vues.',
    hint:'Commence par la vue de dessus : pose un cube sur chaque case. Ensuite, monte les piles pour obtenir la vue de face et la vue de droite.'},
-  {id:'B3',title:'Plusieurs solutions',map:['1000','3200','2200','0112'],cards:['face','dessus','droite'],goal:'any',
-   task:'Le terrain passe à 4 cases sur 4. Ces trois vues peuvent correspondre à plusieurs groupes de maisons différents. Construis-en un !',
-   hint:'Pose d’abord un cube sur chaque case de la vue de dessus. Puis, pour chaque colonne de la vue de face et de la vue de droite, trouve une pile qui atteint la bonne hauteur.'},
-  {id:'B4',title:'Le moins de cubes',map:['1000','3200','2200','0112'],cards:['face','dessus','droite'],goal:'min',
+  {id:'b3',title:'Plusieurs solutions',map:['21','12'],cards:['face','dessus','droite'],goal:'any',
+   task:'Ces trois vues peuvent correspondre à plusieurs groupes de maisons différents. Construis-en un !',
+   hint:'Pose d’abord un cube sur chaque case. Puis monte des piles jusqu’à ce que la vue de face et la vue de droite soient bonnes.'},
+  {id:'b4',title:'Le moins de cubes',map:['21','12'],cards:['face','dessus','droite'],goal:'min',
    task:'Mêmes vues que la mission précédente. Cette fois, utilise <b>le moins de cubes possible</b>.',
    hint:'Une pile haute peut compter à la fois pour la vue de face et pour la vue de droite. Cherche les piles qui ne servent à rien et baisse-les.'},
-  {id:'B5',title:'Le plus de cubes',map:['1000','3200','2200','0112'],cards:['face','dessus','droite'],goal:'max',
+  {id:'b5',title:'Le plus de cubes',map:['21','12'],cards:['face','dessus','droite'],goal:'max',
    task:'Toujours les mêmes vues. Cette fois, utilise <b>le plus de cubes possible</b>.',
-   hint:'Sur chaque case de la vue de dessus, monte la pile le plus haut possible… sans dépasser ce que montrent la vue de face et la vue de droite.'},
-  {id:'B6',title:'Défi : deux vues seulement',map:['002','100','030'],cards:['face','droite'],goal:'min',
-   task:'Il n’y a que deux vues ! Construis une construction qui les respecte, avec <b>le moins de cubes possible</b>.',
-   hint:'Sans vue de dessus, tu peux laisser des cases vides. Place chaque pile pour qu’elle serve à la fois à la vue de face et à la vue de droite.'}
+   hint:'Sur chaque case, monte la pile le plus haut possible… sans dépasser ce que montrent la vue de face et la vue de droite.'},
+  {id:'b6',title:'Un terrain plus grand',map:['100','200','110'],cards:['face','dessus','droite'],goal:'any',
+   task:'Le terrain passe à 3 cases sur 3. Construis un groupe de maisons qui a exactement ces trois vues.',
+   hint:'Commence par la vue de dessus : pose un cube sur chaque case. Ensuite, regarde quelle pile doit monter.'},
+  {id:'b7',title:'Défi : le moins de cubes',map:['012','011','121'],cards:['face','dessus','droite'],goal:'min',
+   task:'Plusieurs constructions ont ces trois vues. Trouve celle qui utilise <b>le moins de cubes possible</b>.',
+   hint:'Une pile haute peut servir à la fois à la vue de face et à la vue de droite. Baisse les piles qui ne servent à rien.'}
 ];
 
 const parse=rows=>{const D=rows.length,W=rows[0].length;return{W,D,h:Array.from({length:D},(_,y)=>[...rows[D-1-y]].map(Number))}};
@@ -453,7 +547,7 @@ requestAnimationFrame(loop);
 
 class Scene{
   constructor(cv,m,o={}){
-    this.cv=cv;this.ctx=cv.getContext('2d');this.m=m;
+    cv._sc=this;this.cv=cv;this.ctx=cv.getContext('2d');this.m=m;
     this.o=Object.assign({minP:0,maxP:90,rot:true,build:false,spin:false,labels:'devant',hm:0,maxZ:4,th:32,ph:28},o);
     this.home=[this.o.th,this.o.ph];this.th=this.o.th*D2R;this.ph=this.o.ph*D2R;
     this.eye=null;this.anim=null;this.hov=null;this.mode='add';this.dirty=true;this.faces=[];this.pd=null;this.drag=false;
@@ -463,6 +557,8 @@ class Scene{
   destroy(){this.ro.disconnect();scenes.delete(this)}
   size(){const p=this.cv.parentElement,r=window.devicePixelRatio||1;this.w=this.cv.clientWidth||p.clientWidth;this.h=this.cv.clientHeight||p.clientHeight;this.dpr=r;this.cv.width=Math.max(1,Math.round(this.w*r));this.cv.height=Math.max(1,Math.round(this.h*r));this.dirty=true}
   tick(t,dt){
+    if(this.demo&&this.demo.step)this.demo.step(t);
+    if(this.Hc!==undefined&&Math.abs(this.Hc-this.Hg)>.005){this.Hc+=(this.Hg-this.Hc)*Math.min(1,dt/140);this.dirty=true}
     const a=this.anim;
     if(a){if(!a.t0)a.t0=t;const k=Math.min(1,(t-a.t0)/a.dur),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;
       this.th=a.th0+(a.th1-a.th0)*e;this.ph=a.ph0+(a.ph1-a.ph0)*e;if(k>=1)this.anim=null;this.dirty=true}
@@ -486,14 +582,15 @@ class Scene{
   bind(){
     const cv=this.cv;cv.tabIndex=0;
     cv.addEventListener('contextmenu',e=>e.preventDefault());
-    cv.addEventListener('pointerdown',e=>{this.pd={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,b:e.button,moved:false,shift:e.shiftKey};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+    cv.addEventListener('pointerdown',e=>{if(this.demo){stopDemo(this);this.go(this.home[0],this.home[1],200)}this.pd={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,b:e.button,moved:false,shift:e.shiftKey};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
     cv.addEventListener('pointermove',e=>{
       const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,pd=this.pd;
       if(pd){
-        if(!pd.moved&&Math.hypot(e.clientX-pd.x,e.clientY-pd.y)>(e.pointerType==='mouse'?5:12)){pd.moved=true;this.o.spin=false;if(this.hov){this.hov=null;this.dirty=true}}
+        if(!pd.moved&&Math.hypot(e.clientX-pd.x,e.clientY-pd.y)>(e.pointerType==='mouse'?5:12)){pd.moved=true;this.o.spin=false;this.anim=null;if(this.o.rot&&!S.turned){S.turned=1;save()}if(this.hov){this.hov=null;this.dirty=true}}
         if(pd.moved&&this.o.rot){this.rotBy(-(e.clientX-pd.lx)*0.01,(e.clientY-pd.ly)*0.01)}
         pd.lx=e.clientX;pd.ly=e.clientY;return;
       }
+      if(this.demo&&this.demo.step&&this.o.build&&e.pointerType==='mouse'&&!this.anim){const d=this.demo;d.step=null;d.tm=setTimeout(()=>stopDemo(this),4000);$('.mv',d.el).style.transform='';this.go(this.home[0],this.home[1],250)}
       if(this.o.build)this.hover(px,py,e.shiftKey);
     });
     cv.addEventListener('pointerup',e=>{
@@ -519,7 +616,7 @@ class Scene{
     if(this.o.onEdit)this.o.onEdit(t.x,t.y,t.rm?-1:1);
     this.hov=null;this.draw();if(!COARSE)this.hover(px,py,rm);this.dirty=true;
   }
-  eyePos(v,W,D,H){const z=H*.55,e=1.7;return{face:[W/2,-e,z],derriere:[W/2,D+e,z],droite:[W+e,D/2,z],gauche:[-e,D/2,z],dessus:[W/2,D/2,H+1.4]}[v]}
+  eyePos(v,W,D,H){const z=H*.55,e=1.45;return{face:[W/2,-e,z],derriere:[W/2,D+e,z],droite:[W+e,D/2,z],gauche:[-e,D/2,z],dessus:[W/2,D/2,H+1.15]}[v]}
   drawEye(p,t,ink,blue,alpha){
     const c=this.ctx,[x,y]=p,a=Math.atan2(t[1]-y,t[0]-x);
     c.save();c.globalAlpha=alpha;c.translate(x,y);c.strokeStyle=ink;c.lineCap='round';c.lineJoin='round';
@@ -537,10 +634,12 @@ class Scene{
     const cs=getComputedStyle(this.cv),cvar=n=>cs.getPropertyValue(n).trim();
     const ink=cvar('--ink');
     const cst=cvar('--cstyle'),aide=document.body.dataset.niv==='1',road=cvar('--road'),lab=cvar('--lab');
-    const W=m.W,D=m.D,H=Math.max(this.o.hm||0,maxH(m),2),h=m.h;
+    const W=m.W,D=m.D,top=maxH(m),h=m.h;
+    this.Hg=this.o.build||this.o.hm?Math.min(this.o.hm||9,Math.max(2,top+1)):Math.max(1,top);if(this.Hc===undefined)this.Hc=this.Hg;const H=this.Hc,up=this.eye==='dessus'?1.5:0;
     const ct=Math.cos(this.th),st=Math.sin(this.th),cp=Math.cos(this.ph),sp=Math.sin(this.ph);
     const r0=ct,r1=st,u0=-st*sp,u1=ct*sp,u2=cp,d=[st*cp,-ct*cp,sp];
-    const s=Math.min(w,hh)/Math.hypot(W+2.4,D+2.4,H+.8)*1.16*(this.o.zoom||1),c0=W/2,c1=D/2,c2=H/2;
+    const gg=road?.5:.25,far=Math.max(W,D)/2+gg,Rc=Math.hypot(W/2+gg,D/2+gg),Rl=this.o.labels==='none'?0:Math.hypot(far+.78,.8),R=Math.max(Rc,Rl),Rw=this.eye&&!up?Math.max(R,far+1.75):R;
+    const need=p=>2*R*Math.sin(p)+(H+up+.24)*Math.cos(p),ph=Math.max(0,this.ph),s=Math.min(w*.97/(2*Rw),hh*.95/need(ph),hh*.95/need(28*D2R)*1.25),c0=W/2,c1=D/2,c2=(H+up)/2;
     const P=(x,y,z)=>{const a=x-c0,b=y-c1,e=z-c2;return[w/2+s*(a*r0+b*r1),hh/2-s*(a*u0+b*u1+e*u2)]};
     const dep=(x,y,z)=>(x-c0)*d[0]+(y-c1)*d[1]+(z-c2)*d[2];
     const dot=n=>n[0]*d[0]+n[1]*d[1]+n[2]*d[2];
@@ -625,7 +724,7 @@ class Scene{
 function makeGrid(host,cols,rows,kind,o){
   const v=o.vals?o.vals.slice():Array(cols*rows).fill(0),mx=o.max||5;let lock=false,paint=null;
   const foot=`<span>${o.l||''}</span><span>${kind==='elev'?'sol':'devant'}</span><span>${o.r||''}</span>`;
-  host.innerHTML=`<div class="gw ${kind}"><div class="grid" style="grid-template-columns:repeat(${cols},var(--cs))">${v.map((_,i)=>`<button type="button" class="cell" data-i="${i}" aria-label="Case ligne ${Math.floor(i/cols)+1}, colonne ${i%cols+1}"></button>`).join('')}</div><div class="gfoot">${foot}</div></div>`;
+  host.innerHTML=`<div class="gw ${kind} w${cols}"><div class="grid" style="grid-template-columns:repeat(${cols},var(--cs))">${v.map((_,i)=>`<button type="button" class="cell" data-i="${i}" aria-label="Case ligne ${Math.floor(i/cols)+1}, colonne ${i%cols+1}"></button>`).join('')}</div><div class="gfoot">${foot}</div></div>`;
   const wrap=$('.gw',host),g=$('.grid',host),cells=$$('.cell',g);
   const draw=i=>{const c=cells[i];if(kind==='cote'){c.textContent=v[i]||'';c.classList.toggle('on',v[i]>0)}else c.classList.toggle('on',!!v[i]);c.setAttribute('aria-pressed',v[i]?'true':'false')};
   cells.forEach((_,i)=>draw(i));
@@ -786,18 +885,39 @@ const THEME={A:'plan',B:'ville',C:'gym'};
 function go(name,arg){
   if((name==='A'||name==='B')&&!unlocked()){toast('Termine d’abord la découverte et son petit quiz : les ateliers A et B s’ouvriront ensuite.');name='menu';arg=undefined}
   if(name==='C'&&!cOpen()){toast('L’atelier C s’ouvre quand tu as fini toutes les missions des ateliers A et B.');name='menu';arg=undefined}
-  for(const s of[...scenes])s.destroy();CUR=[name,arg];document.body.dataset.th=THEME[name]||'';document.body.dataset.niv=niv();SCR[name](arg);nav();window.scrollTo(0,0);
+  for(const s of[...scenes])s.destroy();CUR=[name,arg];document.body.dataset.th=THEME[name]||'';document.body.dataset.niv=niv();SCR[name](arg);nav();window.scrollTo(0,0);place();
+}
+/* Petite fenêtre ou écran agrandi : on se place directement sur le solide */
+function place(){
+  const w=$('.goal',app)&&getComputedStyle($('.goal',app)).display!=='none'?$('.goal',app):$('.work',app)||($('.optgrid',app)&&$('.optgrid',app).previousElementSibling);if(!w)return;
+  const cu=$('#profbar [aria-current=true]');if(cu){const p=$('#profbar');p.scrollLeft=Math.max(0,cu.getBoundingClientRect().left-p.getBoundingClientRect().left+p.scrollLeft-p.clientWidth/2)}
+  const pb=$('#profbar'),h=pb.hidden?0:pb.offsetHeight;document.documentElement.style.setProperty('--pbh',h+'px');
+  if(innerWidth<=880||innerHeight<=640)window.scrollTo(0,Math.max(0,w.getBoundingClientRect().top+window.scrollY-h));
 }
 const mhead=(kick,title)=>`<div class="mhead"><button class="b alt" id="back">Retour au parcours</button><div><p class="kick">${kick}</p><h2>${title}</h2></div></div>`;
-const ctrls=rot=>`<div class="ctrls">${rot?`<button class="ib" data-r="l" aria-label="Tourner vers la gauche" title="Tourner">↺</button><button class="ib" data-r="r" aria-label="Tourner vers la droite" title="Tourner">↻</button><button class="ib" data-r="u" aria-label="Regarder plus d’en haut" title="Plus haut">▲</button><button class="ib" data-r="d" aria-label="Regarder plus de côté" title="Plus bas">▼</button>`:''}<button class="ib t" data-r="h">Recentrer</button></div>`;
+const ctrls=rot=>`<div class="ctrls">${rot?'<button class="ib" data-r="demo">Comment tourner ?</button>':''}<button class="ib" data-r="h">Recentrer</button></div>`;
+const turnTxt=()=>COARSE?'Pose le doigt sur le solide et glisse pour le faire tourner.':'Reste appuyé sur le bouton de la souris et bouge : le solide tourne.';
 function bindCommon(sc){
   const back=$('#back');if(back)back.onclick=()=>go('menu');
-  $$('.ib',app).forEach(b=>b.onclick=()=>{
-    const r=b.dataset.r,th=sc.th/D2R,ph=sc.ph/D2R,lo=sc.o.minP,hi=sc.o.maxP;
-    if(r==='h')sc.go(sc.home[0],sc.home[1]);else if(r==='l')sc.snapTo(th-45,ph,750);else if(r==='r')sc.snapTo(th+45,ph,750);
-    else if(r==='u')sc.snapTo(th,Math.min(hi,Math.max(lo,ph+15)),750);else sc.snapTo(th,Math.max(lo,Math.min(hi,ph-15)),750);
-  });
+  $$('.ib',app).forEach(b=>b.onclick=()=>{if(b.dataset.r==='h'){stopDemo(sc);sc.go(sc.home[0],sc.home[1])}else demo(sc)});
+  if(sc.o.rot&&!S.turned)demo(sc);
 }
+/* Démonstration : une souris (ou un doigt) dessinée bouge, et le vrai solide tourne en même temps.
+   Elle s'arrête dès que l'élève touche au solide, ou après trois mouvements. */
+function demo(sc){
+  stopDemo(sc);const st=sc.cv.parentElement,h=document.createElement('div');h.className='hint';h.setAttribute('role','status');
+  h.innerHTML=`<div class="mv"><svg viewBox="0 0 54 72" aria-hidden="true" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${COARSE
+    ?'<circle cx="21" cy="14" r="11" fill="#f4c21c"/><path d="M16 42V14a5 5 0 0 1 10 0v20l14 4q6 2 5 9l-3 12q-2 8-10 8H25q-6 0-9-6L7 47q-2-4 2-6 4-1 7 3Z" fill="#fff"/>'
+    :'<rect x="8" y="8" width="38" height="58" rx="19" fill="#fff"/><path d="M27 8V32H8V27A19 19 0 0 1 27 8Z" fill="#f4c21c"/><path d="M8 32H46" fill="none"/>'}</svg></div><p>${turnTxt()}</p>`;
+  st.appendChild(h);const mv=$('.mv',h);sc.go(sc.home[0],sc.home[1],1);sc.anim=null;
+  if(reduced){sc.demo={end:()=>{},el:h,tm:setTimeout(()=>stopDemo(sc),9000)};return}
+  let t0=0;sc.demo={el:h,step(t){
+    if(!t0)t0=t;const u=(t-t0)/2600;if(u>=3){stopDemo(sc);sc.go(sc.home[0],sc.home[1]);return}
+    const a=Math.sin(u*TAU),v=u>=2;mv.style.transform=v?`translateY(${(-22*a).toFixed(1)}px)`:`translateX(${(80*a).toFixed(1)}px)`;
+    sc.th=sc.home[0]*D2R-(v?0:a*.8);sc.ph=sc.home[1]*D2R+(v?-a*.42:0);sc.dirty=true;
+  }};
+}
+function stopDemo(sc){const d=sc.demo;if(!d)return;sc.demo=null;clearTimeout(d.tm);d.el.classList.add('off');setTimeout(()=>d.el.remove(),320)}
 
 /* ================= Écrans ================= */
 SCR.home=()=>{
@@ -813,9 +933,9 @@ SCR.home=()=>{
       </form>
       <p class="small">Environ ${CFG.dur} minutes, seul ou à deux. Tu pourras changer de niveau à tout moment.</p>
     </div>
-    <div class="scene"><div class="stage"><canvas aria-label="Construction de cubes qui tourne"></canvas></div><div class="trio">${['face','dessus','droite'].map(v=>viewCard(cap(VN[v]),viewMat(parse(HOME),v),kindOf(v))).join('')}</div><p class="cap">Fais glisser la construction pour la faire tourner. Chaque côté a sa couleur.</p></div>
+    <div class="scene"><div class="stage"><canvas aria-label="Construction de cubes qui tourne"></canvas></div><div class="trio">${['face','dessus','droite'].map(v=>viewCard(cap(VN[v]),viewMat(parse(HOME),v),kindOf(v))).join('')}</div><p class="cap">${COARSE?'Glisse le doigt pour tourner.':'Reste appuyé et bouge la souris pour tourner.'} Chaque côté a sa couleur.</p></div>
   </section>`;
-  new Scene($('canvas',app),parse(HOME),{spin:true,labels:'all',zoom:1.22,th:25,ph:30});
+  new Scene($('canvas',app),parse(HOME),{spin:true,labels:'all',th:25,ph:30});
   let nv=CFG.niv;$$('[data-niv-set]',app).forEach(b=>b.onclick=()=>{nv=+b.dataset.nivSet;$$('[data-niv-set]',app).forEach(x=>x.setAttribute('aria-pressed',x===b));$('#nvt').textContent=NIV[nv].d});
   $('#f').onsubmit=e=>{e.preventDefault();const n=$('#names').value.trim();if(!n)return;S=Object.assign(fresh(),{names:n,t0:Date.now(),niv:nv});save();go('menu')};
 };
@@ -843,8 +963,8 @@ function street(){
 }
 SCR.menu=()=>{
   const lk=!unlocked(),co=cOpen(),closed='<span class="st todo">fermé</span>',lmsg=lk?'<p class="lockmsg">S’ouvre quand tu as fini la découverte et son petit quiz.</p>':'';
-  const img={A:m=>m.qcm?`<span class="views">${m.qcm.map(q=>mini(viewMat(parse(q.maps[q.ok]),q.v),q.v,7)).join('')}</span>`:iso(m.map),B:m=>`<span class="views">${m.cards.map(v=>mini(viewMat(parse(m.map),v),v,m.map.length>3?5.5:7)).join('')}</span>`};
-  const mis=(m,i,k)=>`<button class="mis${lk?' lk':''}" data-k="${k}" data-i="${i}"${lk?'':''}>${img[k](m)}<span><small>Mission ${i+1}</small>${m.title}</span>${lk?closed:stars(S.res[m.id])}</button>`;
+  const img={A:m=>m.qcm?`<span class="views">${m.qcm.map(q=>mini(viewMat(parse(q.maps[q.ok]),q.v),q.v,7)).join('')}</span>`:iso(m.map),B:m=>`<span class="views">${m.cards.map(v=>mini(viewMat(parse(m.map),v),v,m.map.length<3?9:7)).join('')}</span>`};
+  const mis=(m,i,k)=>`<button class="mis${lk?' lk':''}" data-k="${k}" data-i="${i}"${lk?'':''}>${img[k](m)}<span><small>Mission ${i+1}, ${m.map?`plateau ${m.map.length} sur ${m.map.length}`:'3 questions'}</small>${m.title}</span>${lk?closed:stars(S.res[m.id])}</button>`;
   app.innerHTML=`<div class="menu"><section class="welcome"><h2>Bonjour${S.names?' '+esc(S.names):''} !</h2><p>Avance à ton rythme : chaque mission rapporte jusqu’à 3 étoiles. ${lk?'<b>Commence par la découverte</b> : quand tu auras fini son petit quiz, les ateliers A et B s’ouvriront.':'Tu peux revenir à la découverte quand tu veux pour revoir les vues.'}</p><div class="nivbar"><b>Niveau</b>${nivBtns(niv())}<p class="nivt">${NIV[niv()].d}</p></div></section>
   <div class="parts">
     <article class="wide"><div class="pt"><h3>Découverte</h3><span class="dur">Environ 5 min</span></div><p>Ce qu’est une vue, où se place l’observateur, puis un petit quiz.</p><div class="list"><button class="mis" id="go-disc">${iso(DISC)}<span><small>Explications et quiz</small>C’est quoi, une vue ?</span>${stars(S.res.disc)}</button></div></article>
@@ -871,7 +991,7 @@ SCR.disc=()=>{
   const T=parse(DISC),V=['face','dessus','droite','gauche','derriere'];
   app.innerHTML=`${mhead('Découverte, environ 5 minutes','C’est quoi, une vue ?')}
   <div class="work">
-    <div><div class="stage"><canvas aria-label="Construction de cubes en 3D"></canvas>${ctrls(true)}</div><p class="cap">Fais glisser pour tourner. L’œil montre où se place l’observateur.</p></div>
+    <div><div class="stage"><canvas aria-label="Construction de cubes en 3D"></canvas>${ctrls(true)}</div><p class="cap">${COARSE?'Glisse le doigt pour tourner.':'Reste appuyé et bouge la souris pour tourner.'} L’œil montre où se place l’observateur.</p></div>
     <div class="panel">
       <p>Imagine un observateur placé bien en face d’un côté de la construction, assez loin. Ce qu’il voit, dessiné avec des carrés, s’appelle une <b>vue</b>. Choisis où il se place :</p>
       <div class="vbtns">${V.map(v=>`<button class="b alt" data-v="${v}" data-vue="${v}" aria-pressed="false">${cap(VN[v])}</button>`).join('')}<button class="b alt" data-v="3d" aria-pressed="false">Revenir en 3D</button></div>
@@ -898,9 +1018,9 @@ SCR.disc=()=>{
 };
 
 SCR.quiz=()=>{
-  const T=parse(QUIZ),Q=['droite','derriere','dessus','gauche'],O=['face','dessus','droite','gauche','derriere'];let i=0,score=0;
+  const T=parse(QUIZ),Q=['dessus','face','droite','derriere'],O=['face','dessus','droite','gauche','derriere'];let i=0,score=0;
   app.innerHTML=`${mhead('Découverte, petit quiz','Qui a vu ça ?')}
-  <div class="work"><div><div class="stage"><canvas aria-label="Construction de cubes en 3D"></canvas>${ctrls(true)}</div><p class="cap">Fais tourner la construction pour t’aider.</p></div><div class="panel" id="qp"></div></div><div id="end"></div>`;
+  <div class="work"><div><div class="stage"><canvas aria-label="Construction de cubes en 3D"></canvas>${ctrls(true)}</div><p class="cap">${COARSE?'Glisse le doigt pour tourner.':'Reste appuyé et bouge la souris pour tourner.'}</p></div><div class="panel" id="qp"></div></div><div id="end"></div>`;
   const sc=new Scene($('canvas',app),T,{labels:'all'});bindCommon(sc);
   const ask=()=>{
     const v=Q[i];sc.eye=null;sc.dirty=true;
@@ -955,7 +1075,7 @@ const ERRTXT=t=>`Un élève a dessiné la <b>${VN[t]}</b>. <b>Une seule case est
 function qcm(host,q,o){
   const N='ABCD',ms=q.maps.map(parse),out=new Set();let sel=-1,tries=0,done=false;
   host.innerHTML=`<div class="ask"><p>${o.kick?`<span class="kick">${o.kick}</span><br>`:''}Une seule de ces constructions a cette <b>${VN[q.v]}</b>. Laquelle ? Fais-les tourner pour vérifier.</p>${viewCard(cap(VN[q.v]),viewMat(ms[q.ok],q.v),kindOf(q.v))}</div>
-    <div class="optgrid">${ms.map((_,i)=>`<div class="opt" data-i="${i}"><div class="stage"><canvas aria-label="Construction ${N[i]}"></canvas></div><button class="b alt" aria-pressed="false">Construction ${N[i]}</button></div>`).join('')}</div>
+    <div class="optgrid n${ms.length}">${ms.map((_,i)=>`<div class="opt" data-i="${i}"><div class="stage"><canvas aria-label="Construction ${N[i]}"></canvas></div><button class="b alt" aria-pressed="false">Construction ${N[i]}</button></div>`).join('')}</div>
     <div class="after"><div class="row"><button class="b sun" id="chk" disabled>Vérifier</button><span class="row" id="helps" style="margin:0"></span></div><div class="fb" id="fb" aria-live="polite"></div><div class="row" id="qn"></div></div>`;
   const cards=$$('.opt',host),scs=cards.map((c,i)=>new Scene($('canvas',c),ms[i],{labels:niv()===1?'all':'devant',onTap:()=>choose(i)}));
   const fb=(c,h)=>{const f=$('#fb');f.className='fb '+c;f.innerHTML=h};
@@ -973,7 +1093,7 @@ function qcm(host,q,o){
     if(done||sel<0)return;
     if(sel===q.ok)return finish(tries===0?3:tries===1?2:1,`<b>${pick(BRAVO)}</b> C’est la construction ${N[q.ok]}. ${o.stars?stars(tries===0?3:tries===1?2:1):''}`);
     tries++;out.add(sel);cards[sel].classList.remove('sel');cards[sel].classList.add('no');$('.b',cards[sel]).disabled=true;const w=N[sel];sel=-1;$('#chk').disabled=true;
-    if(tries>=3)return finish(0,`C’était la construction ${N[q.ok]}. Regarde-la : elle s’est placée pour te montrer sa ${VN[q.v]}.`);
+    if(tries>=ms.length-1)return finish(0,`C’était la construction ${N[q.ok]}. Regarde-la : elle s’est placée pour te montrer sa ${VN[q.v]}.`);
     fb('no',`Non, la construction ${w} n’a pas cette ${VN[q.v]}. Tourne les autres et place-toi bien ${WHERE[q.v]}.`);helps();
   };
   helps();
@@ -1007,7 +1127,7 @@ SCR.A=mi=>{
   let ci=0,grid=null;
   app.innerHTML=`${mhead(`Atelier A, mission ${mi+1} sur ${A.length}`,M.title)}
   <div class="work">
-    <div><div class="stage"><canvas aria-label="Construction de cubes en 3D"></canvas>${ctrls(!M.fixed)}</div><p class="cap">${M.fixed?'Défi : la construction ne tourne pas.':'Fais glisser pour tourner. Descends tout en bas (▼) pour te placer exactement en face.'}</p></div>
+    <div><div class="stage"><canvas aria-label="Construction de cubes en 3D"></canvas>${ctrls(!M.fixed)}</div><p class="cap">${M.fixed?'Défi : la construction ne tourne pas.':`${COARSE?'Glisse le doigt':'Reste appuyé et bouge la souris'} pour tourner. Vers le haut, tu te places en face ; vers le bas, tu regardes de dessus.`}</p></div>
     <div class="panel">${M.intro?`<p class="note">${M.intro}</p>`:''}
       <div class="tabs" role="tablist" aria-label="Questions">${tk.map((k,i)=>`<button class="tab" role="tab" data-i="${i}"${k.t==='compte'?'':` data-vue="${k.t}"`}>${SHORT[k.t]}</button>`).join('')}</div>
       <div id="task"></div>
@@ -1070,12 +1190,13 @@ SCR.A=mi=>{
 SCR.B=mi=>{
   const M=B[mi],T=parse(M.map),Hm=maxH(T)+1,st=stats(T,M.cards);
   const hs=empty(T.W,T.D),undo=[];let tries=0,done=false;
+  const goalStrip=`<div class="goal">${M.cards.map(v=>viewCard(cap(VN[v]),viewMat(T,v),kindOf(v))).join('')}</div>`;
   app.innerHTML=`${mhead(`Atelier B, mission ${mi+1} sur ${B.length}`,M.title)}
   <div class="work">
-    <div><div class="stage build"><canvas aria-label="Plaque de construction en 3D"></canvas>
+    <div>${goalStrip}<div class="stage build wt"><canvas aria-label="Plaque de construction en 3D"></canvas>
       <div class="tools"><div class="seg" role="group" aria-label="Outil"><button class="sb" id="m-add" aria-pressed="true">Ajouter</button><button class="sb" id="m-rm" aria-pressed="false">Retirer</button></div><span class="count" id="count">0 cube</span></div>
       ${ctrls(true)}</div>
-      <p class="cap">${COARSE?'Touche une case ou un cube pour en poser un. Choisis « Retirer » pour enlever. Glisse le doigt pour tourner.':'Clic : poser un cube (le cube en pointillés montre où il va). Clic droit : retirer. Glisser : tourner.'}</p></div>
+      <p class="cap">${COARSE?'Touche une case ou un cube pour en poser un. Choisis « Retirer » pour enlever. Glisse le doigt pour tourner.':'Clic : poser un cube. Clic droit : retirer. Reste appuyé et bouge la souris : tourner.'}</p></div>
     <div class="panel">
       <p>${M.task}</p>
       <div class="cards">${M.cards.map(v=>viewCard(cap(VN[v]),viewMat(T,v),kindOf(v))).join('')}</div>
@@ -1134,10 +1255,10 @@ SCR.B=mi=>{
 /* ================= Atelier C : l'arcade des vues (le grand mélange) ================= */
 let CG=null;
 const rnd=n=>Math.floor(Math.random()*n);
-const LV=[null,{n:[4,6],h:2},{n:[5,8],h:3},{n:[6,9],h:3},{n:[7,11],h:4}];
-/* à partir du niveau 2, un défi sur trois environ se joue sur un plateau de 4 sur 4 */
+const LV=[null,{N:2,n:[3,4],h:2},{N:3,n:[4,6],h:2},{N:3,n:[5,8],h:3},{N:3,n:[7,9],h:3}];
+/* au niveau 4, un défi sur trois environ se joue sur un plateau de 4 sur 4 */
 function randMap(lv){
-  const L=LV[lv],N=lv>1&&Math.random()<.35?4:3,X=N>3?3:0;
+  const L=LV[lv],N=lv>3&&Math.random()<.35?4:L.N,X=N>3?2:0;
   for(let k=0;k<300;k++){
     const m=empty(N,N),n=L.n[0]+X+rnd(L.n[1]-L.n[0]+1);let c=0,g=0;
     while(c<n&&g++<500){const x=rnd(N),y=rnd(N);if(m.h[y][x]<L.h){m.h[y][x]++;c++}}
@@ -1210,7 +1331,7 @@ SCR.C=()=>{
     const t=c.t,H=maxH(T),top=t==='dessus'||t==='cote',cols=top||t==='face'||t==='derriere'?T.W:T.D,rows=top?T.D:Math.max(3,H+1);
     const instr=t==='cote'?'Complète le plan coté : sur chaque case de la vue de dessus, écris combien de cubes sont empilés. '+(COARSE?'Touche une case pour ajouter 1.':'Clic : +1, clic droit : −1.')+' Le devant est en bas.'
       :c.bad?ERRTXT(t)+(t==='dessus'?' Le devant est en bas de la grille.':''):DRAWTXT(t);
-    app.innerHTML=`${head}<div class="work"><div><div class="stage"><canvas aria-label="Construction de cubes en 3D"></canvas>${ctrls(true)}</div><p class="cap">Fais glisser pour tourner la construction.</p></div>
+    app.innerHTML=`${head}<div class="work"><div><div class="stage"><canvas aria-label="Construction de cubes en 3D"></canvas>${ctrls(true)}</div><p class="cap">${COARSE?'Glisse le doigt pour tourner.':'Reste appuyé et bouge la souris pour tourner.'}</p></div>
       <div class="panel"><p>${instr}</p><div id="gh"></div><div class="row"><button class="b alt" id="clr">${c.bad?'Remettre son dessin':'Effacer'}</button><button class="b sun" id="chk">Vérifier</button></div><div id="fb" class="fb" aria-live="polite"></div><div class="row" id="helps"></div></div></div>`;
     sc=new Scene($('canvas',app),T,{labels:niv()===1||g.lv<3&&niv()<3?'all':'devant'});sc.eye=niv()===3?null:t==='cote'?'dessus':t;sc.dirty=true;bindCommon(sc);
     $('#gh').dataset.vue=t;const grid=makeGrid($('#gh'),cols,rows,t==='cote'?'cote':top?'top':'elev',{vals:c.vals||null,l:'',r:'',max:H+2,change:v=>{c.vals=v}});
@@ -1220,9 +1341,10 @@ SCR.C=()=>{
     $('#chk').onclick=()=>{if(c.done)return;const r=checkA(T,t,grid.vals(),cols,rows);if(r.ok)return end(true);c.tries++;fb('no',r.msg);helps()};
   }else{
     const Hm=maxH(T)+1,hs=c.hs||(c.hs=empty(T.W,T.D)),undo=[];
-    app.innerHTML=`${head}<div class="work"><div><div class="stage build"><canvas aria-label="Plaque de construction en 3D"></canvas>
+    const goalStrip=`<div class="goal">${c.cards.map(v=>viewCard(cap(VN[v]),viewMat(T,v),kindOf(v))).join('')}</div>`;
+    app.innerHTML=`${head}<div class="work"><div>${goalStrip}<div class="stage build wt"><canvas aria-label="Plaque de construction en 3D"></canvas>
       <div class="tools"><div class="seg" role="group" aria-label="Outil"><button class="sb" id="m-add" aria-pressed="true">Ajouter</button><button class="sb" id="m-rm" aria-pressed="false">Retirer</button></div><span class="count" id="count">0 cube</span></div>${ctrls(true)}</div>
-      <p class="cap">${COARSE?'Touche une case ou un cube pour en poser un. « Retirer » pour enlever. Glisse le doigt pour tourner.':'Clic : poser un cube. Clic droit : retirer. Glisser : tourner.'}</p></div>
+      <p class="cap">${COARSE?'Touche une case ou un cube pour en poser un. « Retirer » pour enlever. Glisse le doigt pour tourner.':'Clic : poser un cube. Clic droit : retirer. Reste appuyé et bouge la souris : tourner.'}</p></div>
       <div class="panel"><p>Construis une construction qui a exactement ces vues. Toute construction qui convient est acceptée !</p>
       <div class="cards">${c.cards.map(v=>viewCard(cap(VN[v]),viewMat(T,v),kindOf(v))).join('')}</div>
       <div class="row"><button class="b alt" id="undo">Annuler</button><button class="b alt" id="wipe">Tout effacer</button><button class="b sun" id="chk">Vérifier</button></div>
@@ -1285,13 +1407,14 @@ $('#go-prof').onclick=()=>{
     <li><b>Déroulement conseillé (40 min)</b> : Découverte 5 min, Atelier A 15 min, Atelier B 15 min, Bilan 5 min. Un message s’affiche à la moitié du temps et 3 minutes avant la fin ; la durée se règle en mode prof.</li>
     <li><b>Trois niveaux</b>, au choix de l’élève : « Avec couleurs » (chaque côté a sa couleur, aide tout de suite), « Normal », « Expert » (ni œil ni aide pour se placer). Les étoiles se gagnent de la même façon.</li>
     <li><b>Découverte d’abord</b> : les ateliers A et B restent fermés tant que le petit quiz de la découverte n’est pas terminé (quel que soit le score).</li>
-    <li><b>Atelier A</b> : l’élève colorie les vues sur une grille. Après une erreur, un message ciblé (miroir, mauvaise vue, cubes cachés…) et une aide « me placer à … » ; après deux erreurs, la correction. Mission 2 : reconnaître la construction qui a la vue donnée. Mission 5 : trouver l’erreur dans un dessin.</li>
+    <li><b>Atelier A</b> : l’élève colorie les vues sur une grille. Après une erreur, un message ciblé (miroir, mauvaise vue, cubes cachés…) et une aide « me placer à … » ; après deux erreurs, la correction. Mission 3 : reconnaître la construction qui a la vue donnée. Mission 5 : trouver l’erreur dans un dessin.</li>
     <li><b>Atelier B</b> : l’élève construit à la souris. Toute construction qui a les bonnes vues est acceptée. Missions 4 et 5 : nombre minimum et maximum de cubes.</li>
-    <li><b>Plateaux de 4 sur 4</b> : missions 4 et 6 de l’atelier A, missions 3, 4 et 5 de l’atelier B, et environ un défi sur trois de l’atelier C à partir du niveau 2. Les autres restent en 3 sur 3.</li>
+    <li><b>Progression</b> : les deux ateliers commencent sur un plateau de 2 sur 2 et passent ensuite à 3 sur 3 (mission 4 de l’atelier A, mission 6 de l’atelier B).</li>
+    <li><b>Plateaux de 4 sur 4</b> : seulement à la fin de l’atelier C (niveau 4).</li>
     <li><b>Conventions</b> : la plaque indique le devant. Vue de dessus : le devant en bas du dessin. Vue de droite : l’observateur est à droite, le devant apparaît à gauche du dessin.</li>
     <li><b>Entre deux groupes</b> : Bilan, puis « Nouveau groupe ». La progression reste enregistrée si la page est rechargée.</li>
-    <li>Les élèves rapides trouvent un défi à la fin de chaque atelier (la dernière mission). Il est prévu en plus des 40 minutes.</li>
-    <li><b>Atelier C, le grand mélange (bonus)</b> : il s’ouvre quand toutes les missions de A et B sont terminées. Des défis sans fin, tirés au hasard, de quatre sortes : dessiner, construire, trouver l’erreur, reconnaître une construction. Le niveau monte tous les 3 défis réussis ; le bilan garde le record.</li>
+    <li>Les élèves rapides trouvent un défi à la fin de chaque atelier (les missions « Défi »). Il est prévu en plus des 40 minutes.</li>
+    <li><b>Atelier C, le grand mélange (bonus)</b> : il s’ouvre quand toutes les missions de A et B sont terminées. Des défis sans fin, tirés au hasard, de quatre sortes : dessiner, construire, trouver l’erreur, reconnaître une construction. Le premier niveau se joue en 2 sur 2. Le niveau monte tous les 3 défis réussis ; le bilan garde le record.</li>
   </ul>
   <div class="row"><button class="b alt" data-close>Fermer</button></div>`);
   const off=$('#pm-off',d.box);if(!PROF)$('#pm-c',d.box).focus();

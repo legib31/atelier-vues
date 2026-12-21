@@ -27,8 +27,11 @@ Pousser sur `main` = mettre en ligne pour les élèves : demander l'accord de l'
 
 - Public : 1re secondaire, environ 40 minutes, sur ordinateur. Textes en français, phrases courtes.
 - Un univers par atelier : planche à dessin et cubes en bois (A), rue de petites maisons (B), salle de gym et cubes en mousse (C). Style sobre, sans cartes arrondies, dégradés ni emojis.
-- Une construction est écrite comme son plan coté : première ligne = l'arrière, dernière ligne = le devant. Plateaux de 3 sur 3 ou de 4 sur 4.
+- Une construction est écrite comme son plan coté : première ligne = l'arrière, dernière ligne = le devant. Plateaux de 2 sur 2, puis 3 sur 3.
 - **La séance doit tenir en 40 minutes environ** (découverte 5, atelier A 15, atelier B 15, bilan 5), demande de l’enseignant. Un nouvel exercice remplace une question existante ; il ne s’ajoute pas. Les défis de fin d’atelier et l’atelier C sont pour les plus rapides.
+- **Difficulté très progressive**, demande de l’enseignant : commencer en 2 sur 2 avec 3 ou 4 cubes, puis 3 sur 3 avec 5 à 7 cubes. Pas de 4 sur 4 dans les missions (seulement au niveau 4 de l’atelier C). Une nouveauté à la fois.
+- **Le solide passe avant tout le reste à l’écran**, demande de l’enseignant : il occupe la plus grande place, il est visible sans défiler (aussi dans une petite fenêtre ou un écran agrandi) et aucun bouton ne passe dessus.
+- **Pas de flèches pour tourner** : on reste appuyé et on bouge la souris. Une animation (souris ou doigt dessiné, solide qui tourne vraiment) le montre jusqu’au premier geste réussi ; le bouton « Comment tourner ? » la relance.
 - Doit marcher à la souris **et** au doigt (tablette, GSM) : tester les deux.
 - Mode prof : le code n'est demandé qu'une fois par navigateur et par adresse.
 - Avant de pousser : ouvrir la page, faire une mission de chaque atelier, vérifier qu'il n'y a pas d'erreur.

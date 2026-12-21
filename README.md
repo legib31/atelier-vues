@@ -5,7 +5,7 @@
 Atelier de mathématiques pour la 1re secondaire (environ 40 minutes, par groupes de 8 élèves environ) : les vues d’une construction de cubes.
 
 - **Découverte** (≈ 5 min) : vue de face, de dessus, de droite, de gauche, de derrière, puis un petit quiz. Les ateliers A et B s’ouvrent quand ce quiz est terminé.
-- **Atelier A · Je vois, je dessine** (≈ 15 min) : l’élève fait tourner une construction en 3D et colorie ses vues sur une grille (7 missions : dessiner, reconnaître une construction parmi quatre, trouver l’erreur dans un dessin, le plan coté et un défi sans rotation).
+- **Atelier A · Je vois, je dessine** (≈ 15 min) : l’élève fait tourner une construction en 3D et colorie ses vues sur une grille (6 missions et 2 défis : dessiner, reconnaître une construction parmi quatre, trouver l’erreur dans un dessin, le plan coté et un défi sans rotation).
 - **Atelier B · Je lis les vues, je construis** (≈ 15 min) : à partir des vues, l’élève construit à la souris. Toute construction qui a les bonnes vues est acceptée ; missions sur le minimum et le maximum de cubes.
 - **Atelier C · Le grand mélange** (bonus pour les plus rapides) : s’ouvre quand toutes les missions de A et B sont terminées. Des défis sans fin, tirés au hasard, de quatre sortes : dessiner, construire, trouver l’erreur, reconnaître une construction ; niveaux, score, séries et record.
 - **Trois niveaux**, au choix de l’élève et modifiables à tout moment : « Avec couleurs », « Normal », « Expert ».
@@ -15,7 +15,7 @@ Atelier de mathématiques pour la 1re secondaire (environ 40 minutes, par groupe
 
 Chaque atelier a son univers : planche à dessin et cubes en bois (A), rue de petites maisons (B), salle de gym et cubes en mousse (C). Dans la découverte, chaque côté des cubes a sa couleur.
 
-La plupart des missions se jouent sur un plateau de 3 sur 3. Les missions 4 et 6 de l’atelier A, 3 à 5 de l’atelier B et environ un défi sur trois de l’atelier C (à partir du niveau 2) se jouent en 4 sur 4.
+**Progression** : tout commence sur un plateau de 2 sur 2, puis passe à 3 sur 3 (mission 4 de l’atelier A, mission 6 de l’atelier B). Les missions « Défi », en fin d’atelier, sont pour les plus rapides. Le 4 sur 4 n’apparaît qu’au niveau 4 de l’atelier C.
 
 ## Mise à jour
 
