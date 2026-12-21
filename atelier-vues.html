@@ -94,7 +94,7 @@ svg .nb{fill:var(--ink);font:700 15px var(--hf);text-anchor:middle;dominant-base
 .st i{font-style:normal;color:var(--line)}
 .st.todo{color:var(--mute);font-size:14px;font-weight:800;letter-spacing:0}
 .vbtns,.opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.vbtns .b[aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:none}
+.vbtns .b[aria-pressed=true],.opts .b[aria-checked=true]:not(:disabled){background:var(--blue);color:#fff;box-shadow:none}
 .vshow{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--soft);border-radius:16px;padding:12px 14px;min-height:110px}
 .vshow p{margin:0;flex:1 1 220px}
 .vshow .vc{background:var(--panel)}
@@ -630,17 +630,22 @@ SCR.quiz=()=>{
     const v=Q[i];sc.eye=null;sc.dirty=true;
     $('#qp').innerHTML=`<p class="kick">Question ${i+1} sur ${Q.length}</p><p>Un observateur a dessiné cette vue de la construction. <b>Où était-il placé ?</b></p>
       <div class="cards">${viewCard('',viewMat(T,v),kindOf(v))}</div>
-      <div class="opts">${O.map(o=>`<button class="b alt" data-o="${o}">${cap(WHERE[o])}</button>`).join('')}</div>
-      <div class="fb" id="fb" aria-live="polite"></div><div class="row" id="nx"></div>`;
+      <div class="opts" role="radiogroup" aria-label="Position de l’observateur">${O.map(o=>`<button class="b alt" data-o="${o}" role="radio" aria-checked="false">${cap(WHERE[o])}</button>`).join('')}</div>
+      <p class="small" id="qh">Clique sur ta réponse, puis sur « Valider ». Tu peux changer d’avis avant de valider.</p>
+      <div class="fb" id="fb" aria-live="polite"></div><div class="row" id="nx"><button class="b sun" id="val" disabled>Valider</button></div>`;
+    let sel=null;
     $$('[data-o]',app).forEach(b=>b.onclick=()=>{
-      const ok=b.dataset.o===v;if(ok)score++;
+      sel=b;$$('[data-o]',app).forEach(x=>x.setAttribute('aria-checked',x===b?'true':'false'));$('#val').disabled=false;
+    });
+    $('#val').onclick=()=>{
+      if(!sel)return;const b=sel,ok=b.dataset.o===v;if(ok)score++;$('#qh').hidden=true;
       $$('[data-o]',app).forEach(x=>{x.disabled=true;if(x.dataset.o===v)x.classList.add('good')});if(!ok)b.classList.add('bad');
       const fb=$('#fb');fb.className='fb '+(ok?'ok':'no');
       fb.innerHTML=ok?`<b>Oui !</b> C’est la ${VN[v]}. L’œil montre où était l’observateur.`:`<b>Non :</b> c’est la ${VN[v]}. Regarde où est l’œil sur l’image.`;
       sc.eye=v;sc.dirty=true;
       $('#nx').innerHTML=`<button class="b" id="nq">${i+1<Q.length?'Question suivante':'Voir mon résultat'}</button>`;
       $('#nq').onclick=()=>{i++;if(i<Q.length)ask();else end()};$('#nq').focus();
-    });
+    };
   };
   const end=()=>{
     const st=[0,0,1,2,3][score];best('disc',st);
