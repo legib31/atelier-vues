@@ -341,6 +341,58 @@ body.prof .work{scroll-margin-top:var(--pbh,0px)}
  #profbar [data-pg="-1"]{left:0}#profbar [data-pg="1"]{left:122px}
 }
 @media(max-width:880px){.stage:not(.wt):not(.build) .hint{top:14px}}
+/* ================= Accueil : quatre portes, une par étape ================= */
+.menu{padding-top:clamp(18px,2.6vw,36px)}
+.welcome h2{margin-bottom:2px}.welcome p{margin:0}
+.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,26px);margin:22px 0 30px}
+.door{display:flex;flex-direction:column;text-align:left;padding:0;background:#fff;border:3px solid var(--dc);color:var(--ink);font-weight:500;min-width:0;position:relative}
+.door:hover{outline:3px solid var(--dc);outline-offset:3px}
+.door .top{background:var(--dc);color:#fff;padding:9px 16px 11px;display:block}
+.door .top small{display:block;font-size:15px;line-height:1.3}
+.door .top b{font:700 clamp(27px,2.5vw,34px)/1.1 var(--hf)}
+.door .band{height:128px;border:0;border-bottom:2px solid var(--dc);justify-content:center;padding:0 10px 8px;background-color:#e6e8e2}
+.door.pA .band{background-color:#fffdfa}.door.pB .band{padding:0}.door.pC .band{justify-content:center;gap:12px;padding:0 10px 10px}
+.door .band svg{max-width:100%}
+.door .txt{padding:13px 16px 4px;display:block}.door .txt b{display:block;font-size:20px;line-height:1.25;margin-bottom:3px}
+.door .foot{margin-top:auto;padding:8px 16px 14px;display:block}
+.door .sq{display:flex;gap:4px;margin-bottom:7px}.door .sq i{width:17px;height:17px;border:2px solid var(--dc)}.door .sq i.on{background:var(--dc)}
+.door .foot small{color:var(--mute);font-size:15px;display:block}
+.door .go{display:block;background:var(--dc);color:#fff;font-weight:700;text-align:center;padding:10px;margin-top:10px}
+.door .tag{position:absolute;right:12px;top:-14px;background:var(--dessus);border:2px solid var(--ink);color:var(--ink);font-weight:700;font-size:15px;padding:1px 10px}
+.door.lk .top,.door.lk .go{background:#6c6c67}.door.lk{border-color:#6c6c67}.door.lk .band{opacity:.45}
+.dD{--dc:#1a1a1a}.dA,body[data-th=plan]{--dc:#7a4f1d}.dB,body[data-th=ville]{--dc:#a8402b}.dC{--dc:#16436b}
+@media(max-width:1000px){.doors{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}}
+@media(max-width:560px){.doors{grid-template-columns:minmax(0,1fr)}}
+.homebar{border-top:2px solid var(--ink);padding-top:18px;display:flex;flex-wrap:wrap;gap:14px 40px;justify-content:space-between;align-items:center}
+.homebar .nivbar{margin:0}
+/* A garde un en-tête à lui, comme B et C */
+body[data-th=plan] header{background:#7a4f1d;color:#fff}body[data-th=plan] :is(.chip,.hb){color:#fff}body[data-th=plan] .hb{text-decoration-color:#cfae84}
+/* ================= La page d'un atelier : seulement ses missions ================= */
+.room .band{height:104px;border-width:2px 0}
+.room{padding:0 0 48px}
+.room .in{max-width:1320px;margin:0 auto;padding:20px var(--pad) 0}
+.room .in>p{margin:0 0 6px}
+.grps{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:22px clamp(20px,2.6vw,40px);margin-top:14px}
+.grps h3{margin:0 0 8px;font-size:23px}.grps h3 small{display:block;font:500 15px/1.35 var(--bf);color:var(--mute)}
+.grps .list{border-top:3px solid var(--dc)}
+@media(max-width:900px){.grps{grid-template-columns:minmax(0,1fr)}}
+/* ================= Barre prof : un bouton par atelier, seul l'atelier ouvert montre ses numéros ================= */
+#profbar{flex-wrap:nowrap}
+#profbar .grp{gap:3px;padding:0}#profbar .grp.open{background:var(--gc);padding:4px 5px;margin:-4px 0}
+#profbar .gA{--gc:#8a5a22}#profbar .gB{--gc:#a8402b}#profbar .gD{--gc:#55554f}
+#profbar .open button{border-color:#ffffff73}
+#profbar>button,#profbar .grp>button{white-space:nowrap}
+@media(max-width:1320px){#profbar{overflow-x:auto;scrollbar-width:thin;gap:6px 9px}#profbar>*{flex:none}#profbar .pb-t{display:none}}
+.door .tag{top:-19px;right:10px}.doors{margin-top:32px}
+.room.pB .band{height:134px}.room.pB .band svg{width:50%}
+@media(max-width:1100px){.room.pB .band{height:104px}}
+@media(max-width:560px){.room.pB .band{height:90px}.room.pB .band svg{width:100%}.room.pB .band svg+svg{display:none}}
+@media(max-width:1179px){.grps{--n:3!important}}
+@media(min-width:1180px){.grps .two{grid-column:span 2}.grps .two .list{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(20px,3vw,44px)}}
+/* pas de texte ni de vide sous le dessin : il descend jusqu'en bas de l'écran (voir fit) */
+.work .cap{display:none}
+@media(min-width:600px){.work>div:first-child{top:var(--pbh,0px)!important}}
+@media(min-width:600px) and (max-width:880px) and (min-aspect-ratio:5/4){.work>div:first-child{position:sticky;align-self:start}}
 </style>
 </head>
 <body>
@@ -349,7 +401,7 @@ body.prof .work{scroll-margin-top:var(--pbh,0px)}
   <div class="hd">
     <span class="chip" id="who" hidden></span>
     <span class="chip" id="clock" hidden aria-label="Temps écoulé">0:00</span>
-    <button class="hb" id="go-menu" hidden>Parcours</button>
+    <button class="hb" id="go-menu" hidden>Accueil</button>
     <button class="hb" id="go-bilan" hidden>Bilan</button>
     <button class="hb" id="go-prof">Enseignant</button>
   </div>
@@ -823,18 +875,18 @@ const cOpen=()=>PROF||[...A,...B].every(m=>S.res[m.id]!==undefined&&S.res[m.id]!
 const SEQ=[['disc'],['quiz'],...A.map((_,i)=>['A',i]),...B.map((_,i)=>['B',i]),['C'],['bilan']];
 let CUR=['home'];
 const seqIx=()=>SEQ.findIndex(([n,a])=>n===CUR[0]&&(a===undefined||a===CUR[1]));
-function step(d){const i=seqIx(),j=i<0?(d>0?0:-1):i+d;if(j>=0&&j<SEQ.length)go(...SEQ[j])}
+const pos=()=>{const h={pA:'A',pB:'B'}[CUR[0]];return h?SEQ.findIndex(q=>q[0]===h)-.5:seqIx()};
+function step(d){const i=pos(),j=d>0?Math.floor(i)+1:Math.ceil(i)-1;if(j>=0&&j<SEQ.length)go(...SEQ[j])}
 function profbar(){
   const pb=$('#profbar');pb.hidden=!PROF;document.body.classList.toggle('prof',PROF);if(!PROF){pb.innerHTML='';return}
-  const cur=(n,a)=>CUR[0]===n&&(a===undefined||CUR[1]===a)?' aria-current="true"':'',ix=seqIx();
+  const cur=(n,a)=>CUR[0]===n&&(a===undefined||CUR[1]===a)?' aria-current="true"':'',ix=pos(),at=CUR[0];
   const nums=(L,k)=>L.map((m,i)=>`<button data-go="${k}" data-a="${i}" title="${k}${i+1} · ${m.title}"${cur(k,i)}>${i+1}</button>`).join('');
   pb.innerHTML=`<span class="pb-t">Mode prof</span>
-    <button data-pg="-1" aria-label="Activité précédente" title="Précédente (touche Page précédente)"${ix<=0?' disabled':''}>◀ Précédent</button>
+    <button data-pg="-1" aria-label="Activité précédente" title="Précédente (touche Page précédente)"${Math.ceil(ix)-1<0?' disabled':''}>◀ Précédent</button>
     <button data-pg="1" aria-label="Activité suivante" title="Suivante (touche Page suivante)"${ix>=SEQ.length-1?' disabled':''}>Suivant ▶</button>
-    <button data-go="menu"${cur('menu')}>Parcours</button>
-    <span class="grp"><span class="lbl">Découverte</span><button data-go="disc"${cur('disc')}>Explications</button><button data-go="quiz"${cur('quiz')}>Quiz</button></span>
-    <span class="grp"><span class="lbl">Atelier A</span>${nums(A,'A')}</span>
-    <span class="grp"><span class="lbl">Atelier B</span>${nums(B,'B')}</span>
+    <button data-go="menu"${cur('menu')}>Accueil</button>
+    <span class="grp gD${at==='disc'||at==='quiz'?' open':''}">${at==='disc'||at==='quiz'?`<button data-go="disc"${cur('disc')}>Découverte</button><button data-go="quiz"${cur('quiz')}>Quiz</button>`:'<button data-go="disc">Découverte</button>'}</span>
+    ${[['A',A],['B',B]].map(([k,L])=>{const o=at===k||at==='p'+k;return`<span class="grp g${k}${o?' open':''}"><button data-go="p${k}"${cur('p'+k)}>Atelier ${k}</button>${o?nums(L,k):''}</span>`}).join('')}
     <button data-go="C"${cur('C')}>Atelier C</button>
     <button data-go="bilan"${cur('bilan')}>Bilan</button>
     <button class="pb-x" id="pb-x" title="Quitter le mode prof">Quitter</button>`;
@@ -881,24 +933,37 @@ const COARSE=!!(window.matchMedia&&matchMedia('(pointer: coarse)').matches);
   document.addEventListener('click',()=>clearTimeout(tm),true);
 }
 const SCR={};
-const THEME={A:'plan',B:'ville',C:'gym'};
+const THEME={A:'plan',B:'ville',C:'gym',pA:'plan',pB:'ville'};
+/* page d'où l'on vient : la page de l'atelier pour ses missions, sinon l'accueil */
+const up=()=>CUR[0]==='A'?'pA':CUR[0]==='B'?'pB':'menu';
 function go(name,arg){
-  if((name==='A'||name==='B')&&!unlocked()){toast('Termine d’abord la découverte et son petit quiz : les ateliers A et B s’ouvriront ensuite.');name='menu';arg=undefined}
+  if(/^p?[AB]$/.test(name)&&!unlocked()){toast('Termine d’abord la découverte et son petit quiz : les ateliers A et B s’ouvriront ensuite.');name='menu';arg=undefined}
   if(name==='C'&&!cOpen()){toast('L’atelier C s’ouvre quand tu as fini toutes les missions des ateliers A et B.');name='menu';arg=undefined}
   for(const s of[...scenes])s.destroy();CUR=[name,arg];document.body.dataset.th=THEME[name]||'';document.body.dataset.niv=niv();SCR[name](arg);nav();window.scrollTo(0,0);place();
 }
+/* Le dessin remplit toute la hauteur visible, du haut de l'activité au bas de la fenêtre, aussi quand on fait défiler */
+function fit(){
+  const w=$('.work',app),st=w&&$('.stage',w),pn=w&&$('.panel',w);if(!st||!pn)return;
+  if(getComputedStyle(w).gridTemplateColumns.split(' ').length<2){st.style.height=st.style.minHeight='';return}
+  const pb=$('#profbar'),bar=pb.hidden?0:pb.offsetHeight,t=w.getBoundingClientRect().top+w.clientTop;
+  pn.style.alignSelf='start';const need=pn.offsetHeight;pn.style.alignSelf='';
+  const h=Math.round(Math.max(300,Math.min(innerHeight-Math.max(bar,t),Math.max(need,innerHeight-t-window.scrollY))))+'px';
+  if(st.style.height!==h){st.style.minHeight='0';st.style.height=h}
+}
+addEventListener('scroll',fit,{passive:true});addEventListener('resize',fit);new ResizeObserver(fit).observe(document.body);
 /* Petite fenêtre ou écran agrandi : on se place directement sur le solide */
 function place(){
   const w=$('.goal',app)&&getComputedStyle($('.goal',app)).display!=='none'?$('.goal',app):$('.work',app)||($('.optgrid',app)&&$('.optgrid',app).previousElementSibling);if(!w)return;
   const cu=$('#profbar [aria-current=true]');if(cu){const p=$('#profbar');p.scrollLeft=Math.max(0,cu.getBoundingClientRect().left-p.getBoundingClientRect().left+p.scrollLeft-p.clientWidth/2)}
   const pb=$('#profbar'),h=pb.hidden?0:pb.offsetHeight;document.documentElement.style.setProperty('--pbh',h+'px');
   if(innerWidth<=880||innerHeight<=640)window.scrollTo(0,Math.max(0,w.getBoundingClientRect().top+window.scrollY-h));
+  fit();
 }
-const mhead=(kick,title)=>`<div class="mhead"><button class="b alt" id="back">Retour au parcours</button><div><p class="kick">${kick}</p><h2>${title}</h2></div></div>`;
+const mhead=(kick,title)=>`<div class="mhead"><button class="b alt" id="back">${CUR[0]==='A'?'Retour à l’atelier A':CUR[0]==='B'?'Retour à l’atelier B':'Retour à l’accueil'}</button><div><p class="kick">${kick}</p><h2>${title}</h2></div></div>`;
 const ctrls=rot=>`<div class="ctrls">${rot?'<button class="ib" data-r="demo">Comment tourner ?</button>':''}<button class="ib" data-r="h">Recentrer</button></div>`;
 const turnTxt=()=>COARSE?'Pose le doigt sur le solide et glisse pour le faire tourner.':'Reste appuyé sur le bouton de la souris et bouge : le solide tourne.';
 function bindCommon(sc){
-  const back=$('#back');if(back)back.onclick=()=>go('menu');
+  const back=$('#back');if(back)back.onclick=()=>go(up());
   $$('.ib',app).forEach(b=>b.onclick=()=>{if(b.dataset.r==='h'){stopDemo(sc);sc.go(sc.home[0],sc.home[1])}else demo(sc)});
   if(sc.o.rot&&!S.turned)demo(sc);
 }
@@ -961,24 +1026,36 @@ function street(){
   });
   return`<svg viewBox="0 0 ${x} 138" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g stroke="#1a1a1a" stroke-width="1.4" stroke-linejoin="round">${o}</g><rect y="130" width="${x}" height="8" fill="#8d9498"/></svg>`;
 }
+const misImg={A:m=>m.qcm?`<span class="views">${m.qcm.map(q=>mini(viewMat(parse(q.maps[q.ok]),q.v),q.v,7)).join('')}</span>`:iso(m.map),B:m=>`<span class="views">${m.cards.map(v=>mini(viewMat(parse(m.map),v),v,m.map.length<3?9:7)).join('')}</span>`};
+const bandA=u=>iso(['011','121','231'],u)+['face','dessus','droite'].map(v=>mini(viewMat(parse(['011','121','231']),v),v,20)).join('');
+const isDefi=m=>/^Défi/.test(m.title),did=m=>S.res[m.id]!==undefined&&S.res[m.id]!==null;
+/* L'accueil ne montre que les quatre étapes. Les missions sont dans la page de chaque atelier. */
 SCR.menu=()=>{
-  const lk=!unlocked(),co=cOpen(),closed='<span class="st todo">fermé</span>',lmsg=lk?'<p class="lockmsg">S’ouvre quand tu as fini la découverte et son petit quiz.</p>':'';
-  const img={A:m=>m.qcm?`<span class="views">${m.qcm.map(q=>mini(viewMat(parse(q.maps[q.ok]),q.v),q.v,7)).join('')}</span>`:iso(m.map),B:m=>`<span class="views">${m.cards.map(v=>mini(viewMat(parse(m.map),v),v,m.map.length<3?9:7)).join('')}</span>`};
-  const mis=(m,i,k)=>`<button class="mis${lk?' lk':''}" data-k="${k}" data-i="${i}"${lk?'':''}>${img[k](m)}<span><small>Mission ${i+1}, ${m.map?`plateau ${m.map.length} sur ${m.map.length}`:'3 questions'}</small>${m.title}</span>${lk?closed:stars(S.res[m.id])}</button>`;
-  app.innerHTML=`<div class="menu"><section class="welcome"><h2>Bonjour${S.names?' '+esc(S.names):''} !</h2><p>Avance à ton rythme : chaque mission rapporte jusqu’à 3 étoiles. ${lk?'<b>Commence par la découverte</b> : quand tu auras fini son petit quiz, les ateliers A et B s’ouvriront.':'Tu peux revenir à la découverte quand tu veux pour revoir les vues.'}</p><div class="nivbar"><b>Niveau</b>${nivBtns(niv())}<p class="nivt">${NIV[niv()].d}</p></div></section>
-  <div class="parts">
-    <article class="wide"><div class="pt"><h3>Découverte</h3><span class="dur">Environ 5 min</span></div><p>Ce qu’est une vue, où se place l’observateur, puis un petit quiz.</p><div class="list"><button class="mis" id="go-disc">${iso(DISC)}<span><small>Explications et quiz</small>C’est quoi, une vue ?</span>${stars(S.res.disc)}</button></div></article>
-    <article class="pA"><div class="pt"><h3>Atelier A : je vois, je dessine</h3><span class="dur">Environ 15 min</span></div><p>Observe chaque construction et dessine ses vues.</p>${lmsg}<div class="band">${iso(['011','121','231'],92)}${['face','dessus','droite'].map(v=>mini(viewMat(parse(['011','121','231']),v),v,20)).join('')}</div><div class="list">${A.map((m,i)=>mis(m,i,'A')).join('')}</div></article>
-    <article class="pB"><div class="pt"><h3>Atelier B : je lis, je construis</h3><span class="dur">Environ 15 min</span></div><p>Lis les vues et reconstruis les petites maisons.</p>${lmsg}<div class="band">${street()}</div><div class="list">${B.map((m,i)=>mis(m,i,'B')).join('')}</div></article>
-    <article class="wide pC"><div class="pt"><h3>Atelier C : le grand mélange</h3><span class="dur">Bonus pour les plus rapides</span></div><p>Des défis sans fin, tirés au hasard : dessiner, construire, trouver l’erreur, reconnaître.</p>${co?'':'<p class="lockmsg">S’ouvre quand tu as fini toutes les missions des ateliers A et B.</p>'}<div class="band">${iso(['031','120','201'],92,1)}<span class="flip" aria-hidden="true"><b>0</b><b>${String(S.bonus&&S.bonus.best||0).padStart(2,'0').slice(-2,-1)}</b><b>${(S.bonus&&S.bonus.best||0)%10}</b></span>${iso(['112','013','002'],92,1)}</div><div class="list"><button class="mis${co?'':' lk'}" id="go-C"${co?'':''}>${iso(['010','120','201'],54,1)}<span><small>Défis en série</small>Jouer</span>${!co?closed:S.bonus&&S.bonus.best?`<span class="st todo">Record : ${S.bonus.best} point${S.bonus.best>1?'s':''}</span>`:'<span class="st todo">à faire</span>'}</button></div></article>
+  const lk=!unlocked(),co=cOpen(),nA=A.filter(did).length,nB=B.filter(did).length,base=L=>L.every(m=>isDefi(m)||did(m)),rec=S.bonus&&S.bonus.best||0;
+  const next=!discDone()?'disc':!base(A)?'pA':!base(B)?'pB':!A.every(did)?'pA':!B.every(did)?'pB':'C';
+  const sq=(L)=>`<span class="sq" aria-hidden="true">${L.map(m=>`<i${did(m)?' class="on"':''}></i>`).join('')}</span><small>${L.filter(did).length} mission${L.filter(did).length>1?'s':''} sur ${L.length}</small>`;
+  const door=(k,cl,et,nom,band,t,d,foot,lock)=>`<button class="door ${cl}${lock?' lk':''}" data-door="${k}">${next===k?`<span class="tag">${k==='disc'||k==='pA'&&!nA||k==='pB'&&!nB?'Commence ici':'Continue ici'}</span>`:''}<span class="top"><small>${et}</small><b>${nom}</b></span><span class="band">${band}</span><span class="txt"><b>${t}</b>${d}</span><span class="foot">${foot}<span class="go">${lock?'Fermé':'Entrer'}</span></span></button>`;
+  app.innerHTML=`<div class="menu"><section class="welcome"><h2>Bonjour${S.names?' '+esc(S.names):''} !</h2><p>${lk?'<b>Commence par la découverte</b> : quand tu auras fini son petit quiz, les ateliers A et B s’ouvriront.':'Choisis une étape pour y entrer.'}</p></section>
+  <div class="doors">
+    ${door('disc','dD','Étape 1, environ 5 min','Découverte',iso(DISC,92),'C’est quoi, une vue ?','Les explications, puis un petit quiz.',stars(S.res.disc))}
+    ${door('pA','pA dA','Étape 2, environ 15 min','Atelier A',iso(['011','121','231'],92)+mini(viewMat(parse(['011','121','231']),'face'),'face',20),'Je vois, je dessine','Observe une construction et dessine ses vues.',lk?'<small>S’ouvre après la découverte et son quiz.</small>':sq(A),lk)}
+    ${door('pB','pB dB','Étape 3, environ 15 min','Atelier B',street(),'Je lis, je construis','Lis les vues et reconstruis les petites maisons.',lk?'<small>S’ouvre après la découverte et son quiz.</small>':sq(B),lk)}
+    ${door('C','pC dC','Bonus, pour les plus rapides','Atelier C',iso(['031','120','201'],92,1),'Le grand mélange','Des défis sans fin, tirés au hasard.',co?`<small>${rec?`Record : ${rec} point${rec>1?'s':''}`:'Pas encore joué'}</small>`:'<small>S’ouvre quand les ateliers A et B sont finis.</small>',!co)}
   </div>
-  <div class="bar"><p>Quand le temps est écoulé, ouvre ton bilan et montre-le à ton professeur.</p><button class="b" id="tobil">Voir mon bilan</button></div></div>`;
-  $('#go-disc').onclick=()=>go('disc');
+  <div class="homebar"><div class="nivbar"><b>Niveau</b>${nivBtns(niv())}<p class="nivt">${NIV[niv()].d}</p></div><button class="b" id="tobil">Voir mon bilan</button></div></div>`;
+  $$('[data-door]',app).forEach(b=>b.onclick=()=>{const k=b.dataset.door;k==='disc'||(k==='C'?cOpen():unlocked())?go(k):closedBox(k)});
   $$('[data-niv-set]',app).forEach(b=>b.onclick=()=>{const y=window.scrollY;S.niv=+b.dataset.nivSet;save();go('menu');window.scrollTo(0,y)});
-  $('#go-C').onclick=()=>cOpen()?go('C'):closedBox('C');
-  $$('.mis[data-k]',app).forEach(b=>b.onclick=()=>unlocked()?go(b.dataset.k,+b.dataset.i):closedBox(b.dataset.k,+b.dataset.i));
   $('#tobil').onclick=()=>go('bilan');
 };
+/* La page d'un atelier : ses missions seulement, rangées de la plus simple à la plus difficile */
+const room=(k,L,titre,texte,band)=>{
+  const G=[['Pour commencer','Plateau de 2 sur 2',m=>!isDefi(m)&&(!m.map||m.map.length<3)],['Plus grand','Plateau de 3 sur 3',m=>!isDefi(m)&&m.map&&m.map.length>2],['Défis','En plus, si tu as le temps',isDefi]].map(([t,d,f])=>[t,d,L.map((m,i)=>[m,i]).filter(([m])=>f(m))]);
+  app.innerHTML=`<div class="room p${k}">${mhead(titre,`Atelier ${k}`)}<div class="band">${band}</div><div class="in"><p>${texte}</p><div class="grps" style="--n:${G.some(g=>g[2].length>3)?4:3}">${G.map(([t,d,l])=>`<section${l.length>3?' class="two"':''}><h3>${t}<small>${d}</small></h3><div class="list">${l.map(([m,i])=>`<button class="mis" data-k="${k}" data-i="${i}">${misImg[k](m)}<span><small>Mission ${i+1}</small>${m.title.replace(/^Défi : (.)/,(_,c)=>c.toUpperCase())}</span>${stars(S.res[m.id])}</button>`).join('')}</div></section>`).join('')}</div></div></div>`;
+  $('#back').onclick=()=>go('menu');
+  $$('.mis',app).forEach(b=>b.onclick=()=>go(k,+b.dataset.i));
+};
+SCR.pA=()=>room('A',A,'Je vois, je dessine','Observe chaque construction et dessine ses vues. Fais les missions dans l’ordre.',bandA(84));
+SCR.pB=()=>room('B',B,'Je lis, je construis','Lis les vues et reconstruis les petites maisons. Fais les missions dans l’ordre.',street()+street());
 
 const EXPL={
   face:'L’observateur est devant, les yeux à la hauteur de la construction. Il ne voit pas la profondeur : on dessine seulement des carrés. Un cube placé derrière se voit seulement s’il dépasse.',
@@ -1047,7 +1124,7 @@ SCR.quiz=()=>{
   const end=()=>{
     const st=[0,0,1,2,3][score],first=!discDone()&&!PROF;best('disc',st);if(score>=3||first)confetti();
     $('#qp').innerHTML=`<h3>Quiz terminé</h3><p>Tu as trouvé ${score} réponse${score>1?'s':''} sur ${Q.length}.</p>${stars(st)}${first?'<p class="note">Les ateliers A et B sont maintenant ouverts !</p>':''}<div class="row"><button class="b alt" id="rq">Refaire le quiz</button><button class="b" id="ga">Aller à l’atelier A</button></div>`;
-    $('#rq').onclick=()=>go('quiz');$('#ga').onclick=()=>go('A',0);
+    $('#rq').onclick=()=>go('quiz');$('#ga').onclick=()=>go('pA');
   };
   ask();
 };
@@ -1101,13 +1178,13 @@ function qcm(host,q,o){
 function endBar(st,mi){
   const last=mi+1>=A.length;
   $('#end').innerHTML=`<div class="done"><div><h3>Mission terminée !</h3>${stars(st)}</div><div class="row"><button class="b alt" id="again">Recommencer</button><button class="b" id="next">${last?'Passer à l’atelier B':'Mission suivante'}</button></div></div>`;
-  $('#again').onclick=()=>go('A',mi);$('#next').onclick=()=>last?go('B',0):go('A',mi+1);
+  $('#again').onclick=()=>go('A',mi);$('#next').onclick=()=>last?go('pB'):go('A',mi+1);
   $('#end').scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});
 }
 function qcmMission(mi){
   const M=A[mi];let i=0;const got=[];
   app.innerHTML=`${mhead(`Atelier A, mission ${mi+1} sur ${A.length}`,M.title)}<div id="qh"></div><div id="end"></div>`;
-  $('#back').onclick=()=>go('menu');
+  $('#back').onclick=()=>go(up());
   const ask=()=>{
     for(const x of[...scenes])x.destroy();
     qcm($('#qh'),M.qcm[i],{kick:`Question ${i+1} sur ${M.qcm.length}`,stars:true,done:st=>{
@@ -1322,7 +1399,7 @@ SCR.C=()=>{
     $('#helps').innerHTML=`<button class="b" id="nxc">Défi suivant</button>`;const nx=$('#nxc');nx.onclick=()=>go('C');nx.focus({preventScroll:true});
   }
   if(c.type==='choix'){
-    app.innerHTML=`${head}<div id="qh"></div>`;$('#back').onclick=()=>go('menu');
+    app.innerHTML=`${head}<div id="qh"></div>`;$('#back').onclick=()=>go(up());
     qcm($('#qh'),c.q,{done:(st,n)=>{const f=$('#fb').innerHTML;c.tries=n;end(st>0,f)}});
     if(PROF&&!c.done){const b=document.createElement('button');b.className='b alt';b.id='skp';b.textContent='Défi suivant (prof)';b.onclick=()=>{c.done=true;go('C')};$('#helps').after(b)}
     return;
@@ -1382,7 +1459,7 @@ SCR.bilan=()=>{
     <p>${doneN} mission${doneN>1?'s':''} terminée${doneN>1?'s':''} sur ${ids.length} ; temps passé : ${fmt(S.t0?Date.now()-S.t0:0)} ; niveau : ${NIV[niv()].n.toLowerCase()}</p>
     <div class="bl">${rows.map(([t,list])=>`<h3>${t}</h3>${list.map(m=>`<div class="br"><span>${m.title}</span>${stars(S.res[m.id])}</div>`).join('')}`).join('')}
       <h3>Atelier C : bonus</h3><div class="br"><span>Le grand mélange</span><span class="st todo">${S.bonus?`${S.bonus.ok} défi${S.bonus.ok>1?'s':''} réussi${S.bonus.ok>1?'s':''} · record : ${S.bonus.best} point${S.bonus.best>1?'s':''}`:'pas encore joué'}</span></div></div>
-    <div class="row"><button class="b alt" id="tomenu">Retour au parcours</button><button class="b" id="newg">Nouveau groupe</button></div>
+    <div class="row"><button class="b alt" id="tomenu">Retour à l’accueil</button><button class="b" id="newg">Nouveau groupe</button></div>
   </section>`;
   if(got>0)confetti();
   $('#tomenu').onclick=()=>go('menu');
@@ -1402,7 +1479,7 @@ $('#go-prof').onclick=()=>{
     :`<p>Tapez votre code une seule fois : toutes les activités s’ouvrent et le restent sur cet ordinateur.</p>${codeForm('Tout ouvrir')}`}</div>
   <h3>Pour l’enseignant·e</h3>
   <ul>
-    <li><b>Mode prof</b> : tout est ouvert. La barre en haut mène à n’importe quelle activité, et « Précédent » / « Suivant » passent d’un exercice à l’autre, sans devoir les terminer (ou les touches Page précédente / Page suivante, aussi avec une télécommande de présentation). Les aides et corrections sont disponibles tout de suite et les étoiles ne sont pas enregistrées. Le code n’est demandé qu’une fois : le mode prof reste activé sur cet ordinateur, même si on ferme la page, jusqu’au bouton « Quitter ». Pensez à le quitter sur les PC des élèves.</li>
+    <li><b>Mode prof</b> : tout est ouvert. La barre en haut mène à chaque atelier ; une fois dans un atelier, elle montre les numéros de ses missions. « Précédent » / « Suivant » passent d’un exercice à l’autre, sans devoir les terminer (ou les touches Page précédente / Page suivante, aussi avec une télécommande de présentation). Les aides et corrections sont disponibles tout de suite et les étoiles ne sont pas enregistrées. Le code n’est demandé qu’une fois : le mode prof reste activé sur cet ordinateur, même si on ferme la page, jusqu’au bouton « Quitter ». Pensez à le quitter sur les PC des élèves.</li>
     <li><b>Aucune installation.</b> Ouvrez ce fichier dans Edge, Chrome ou Firefox. Il fonctionne sans connexion internet : copiez-le sur chaque PC (clé USB, dossier partagé).</li>
     <li><b>Déroulement conseillé (40 min)</b> : Découverte 5 min, Atelier A 15 min, Atelier B 15 min, Bilan 5 min. Un message s’affiche à la moitié du temps et 3 minutes avant la fin ; la durée se règle en mode prof.</li>
     <li><b>Trois niveaux</b>, au choix de l’élève : « Avec couleurs » (chaque côté a sa couleur, aide tout de suite), « Normal », « Expert » (ni œil ni aide pour se placer). Les étoiles se gagnent de la même façon.</li>

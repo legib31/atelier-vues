@@ -31,6 +31,8 @@ Pousser sur `main` = mettre en ligne pour les élèves : demander l'accord de l'
 - **La séance doit tenir en 40 minutes environ** (découverte 5, atelier A 15, atelier B 15, bilan 5), demande de l’enseignant. Un nouvel exercice remplace une question existante ; il ne s’ajoute pas. Les défis de fin d’atelier et l’atelier C sont pour les plus rapides.
 - **Difficulté très progressive**, demande de l’enseignant : commencer en 2 sur 2 avec 3 ou 4 cubes, puis 3 sur 3 avec 5 à 7 cubes. Pas de 4 sur 4 dans les missions (seulement au niveau 4 de l’atelier C). Une nouveauté à la fois.
 - **Le solide passe avant tout le reste à l’écran**, demande de l’enseignant : il occupe la plus grande place, il est visible sans défiler (aussi dans une petite fenêtre ou un écran agrandi) et aucun bouton ne passe dessus.
+- **Ateliers bien séparés**, demande de l’enseignant : l’accueil ne montre que quatre portes (Découverte, Atelier A, Atelier B, Atelier C), chacune avec sa couleur. Les missions d’un atelier ne sont visibles que dans la page de cet atelier, rangées en « Pour commencer », « Plus grand » et « Défis ». La barre prof suit la même règle : les numéros n’apparaissent que pour l’atelier ouvert.
+- **Rien sous le dessin** : pas de texte ni de vide, il descend jusqu’au bas de l’écran, aussi quand on fait défiler (fonction `fit`).
 - **Pas de flèches pour tourner** : on reste appuyé et on bouge la souris. Une animation (souris ou doigt dessiné, solide qui tourne vraiment) le montre jusqu’au premier geste réussi ; le bouton « Comment tourner ? » la relance.
 - Doit marcher à la souris **et** au doigt (tablette, GSM) : tester les deux.
 - Mode prof : le code n'est demandé qu'une fois par navigateur et par adresse.
