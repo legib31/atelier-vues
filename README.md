@@ -2,10 +2,11 @@
 
 Atelier de mathématiques pour la 1re secondaire (environ 40 minutes, par groupes de 8 élèves environ) : les vues d’une construction de cubes.
 
-- **Découverte** (≈ 5 min) : vue de face, de dessus, de droite, de gauche, de derrière, puis un petit quiz.
+- **Découverte** (≈ 5 min) : vue de face, de dessus, de droite, de gauche, de derrière, puis un petit quiz. Les ateliers A et B s’ouvrent quand ce quiz est terminé.
 - **Atelier A · Je vois, je dessine** (≈ 15 min) : l’élève fait tourner une construction en 3D et colorie ses vues sur une grille (6 missions, dont le plan coté et un défi sans rotation).
 - **Atelier B · Je lis les vues, je construis** (≈ 15 min) : à partir des vues, l’élève construit à la souris. Toute construction qui a les bonnes vues est acceptée ; missions sur le minimum et le maximum de cubes.
 - **Bilan** : étoiles par mission et temps passé ; bouton « Nouveau groupe » entre deux groupes.
+- **Mode prof** (bouton « Enseignant », avec un code) : tout est ouvert, une barre permet d’aller directement à chaque activité ou mission (◀ ▶ ou touches Page précédente / Page suivante), les corrections sont disponibles tout de suite et les étoiles ne sont pas enregistrées.
 
 ## Utilisation
 
