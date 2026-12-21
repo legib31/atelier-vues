@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier des vues</title>
+<meta name="claude:search" content="Atelier de mathématiques interactif sur les vues d’une construction de cubes : vue de face, de dessus, de droite, de gauche, de derrière et plan coté. L’élève fait tourner une construction en 3D, colorie ses vues sur une grille, puis construit à la souris une construction qui correspond à des vues données. Parcours avec découverte, quiz, missions notées en étoiles et bilan, sur un fond de cahier quadrillé avec des cubes orange.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--paper:#e8edf8;--ink:#15203a;--mute:#56617d;--panel:#ffffff;--soft:#edf1fb;--line:#d3dbee;--blue:#2350d8;--cube:#f2542d;--cube2:#7d2511;--sun:#ffbf1f;--ok:#178a50;--okbg:#dff5e9;--bad:#c9352b;--badbg:#fde8e6;--plate:#dfe6f4;--plate2:#b4c0da;--grid:#a3b2d3;--stage:#f5f7fd;--cs:clamp(30px,7vw,40px);--hf:Fredoka,"Trebuchet MS","Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1430;--paper:#17214a;--ink:#eef2ff;--mute:#a9b3d6;--panel:#141d40;--soft:#1d2852;--line:#2c3a6b;--blue:#4a72ff;--cube:#ff6a45;--cube2:#5a1806;--ok:#3fcf86;--okbg:#12392a;--bad:#ff7b6e;--badbg:#3d1714;--plate:#2b3870;--plate2:#1c2654;--grid:#4b5c99;--stage:#10183a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1430;--paper:#17214a;--ink:#eef2ff;--mute:#a9b3d6;--panel:#141d40;--soft:#1d2852;--line:#2c3a6b;--blue:#4a72ff;--cube:#ff6a45;--cube2:#5a1806;--ok:#3fcf86;--okbg:#12392a;--bad:#ff7b6e;--badbg:#3d1714;--plate:#2b3870;--plate2:#1c2654;--grid:#4b5c99;--stage:#10183a}}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;font:16px/1.55 Nunito,"Segoe UI",system-ui,sans-serif;color:var(--ink);background-color:var(--bg);background-image:linear-gradient(var(--paper) 1px,transparent 1px),linear-gradient(90deg,var(--paper) 1px,transparent 1px);background-size:26px 26px;overflow-x:clip}
+header{background:var(--blue);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px max(16px,3vw)}
+.brand{display:flex;align-items:center;gap:10px;font:600 23px/1 var(--hf)}
+.hd{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{background:rgba(255,255,255,.16);padding:6px 12px;border-radius:999px;font-weight:800}
+.hb{font:800 15px Nunito,"Segoe UI",sans-serif;color:#fff;background:transparent;border:2px solid rgba(255,255,255,.55);border-radius:12px;min-height:42px;padding:6px 12px;cursor:pointer}
+.hb:hover{background:rgba(255,255,255,.14)}
+main{max-width:1240px;margin:0 auto;padding:20px max(16px,3vw) 56px}
+h1,h2,h3{font-family:var(--hf);font-weight:600;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(38px,6vw,52px)}h2{font-size:clamp(26px,4vw,36px)}h3{font-size:21px}
+p{margin:0 0 .8em}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.b{font-weight:800;border:0;border-radius:14px;min-height:46px;padding:10px 18px;background:var(--blue);color:#fff}
+.b.alt{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.b.sun{background:var(--sun);color:#1b1400}
+.b:disabled{opacity:.45;cursor:default}
+.b.good{background:var(--ok);color:#fff;box-shadow:none;opacity:1}
+.b.bad{background:var(--bad);color:#fff;box-shadow:none;opacity:1}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.row:empty{display:none}
+.kick{margin:0 0 4px;color:var(--mute);font-weight:800}
+.small{font-size:14px;color:var(--mute)}
+.note{background:var(--soft);border-radius:14px;padding:10px 14px;font-weight:700}
+label{display:block;font-weight:800;margin:18px 0 6px}
+input{font:inherit;font-size:17px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);width:100%;max-width:360px;min-height:46px}
+input[type=number]{max-width:140px;font-size:22px;font-weight:800}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:center;min-height:calc(100vh - 150px)}
+.lead{font-size:19px;max-width:32em}
+.hero .stage{height:clamp(320px,64vh,600px)}
+.mhead{display:flex;align-items:center;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+.mhead h2{margin:0}
+.work{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:880px){.work,.hero{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}}
+.stage{position:relative;height:clamp(340px,62vh,600px);background:var(--stage);border:2px solid var(--line);border-radius:20px;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}
+.stage canvas:active{cursor:grabbing}
+.stage.build canvas{cursor:crosshair}
+.cap{font-size:14px;color:var(--mute);margin:6px 6px 0;font-weight:700}
+.ctrls{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap}
+.ib{min-width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font-size:19px;font-weight:800;padding:0 10px}
+.ib.t{font-size:15px}
+.tools{position:absolute;left:10px;top:10px;right:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.seg{display:flex;border-radius:12px;overflow:hidden;border:2px solid var(--line)}
+.sb{min-height:42px;padding:6px 14px;border:0;background:var(--panel);color:var(--ink);font-weight:800}
+.sb[aria-pressed=true]{background:var(--blue);color:#fff}
+.count{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:7px 12px;font-weight:800}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:18px 20px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.tab{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;min-height:44px;padding:6px 15px;font-weight:800}
+.tab[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.ck{color:var(--ok)}.tab[aria-selected=true] .ck{color:#fff}
+.gw{display:inline-block;margin:4px 0 0}
+.grid{display:grid;border:2px solid var(--mute);background:var(--panel);touch-action:none;user-select:none;-webkit-user-select:none;width:max-content}
+.cell{width:var(--cs);height:var(--cs);border:1px solid var(--line);background:transparent;padding:0;font:700 19px/1 var(--hf);color:var(--ink);border-radius:0}
+.cell.on{background:var(--cube);border-color:var(--cube2)}
+.cote .cell.on{background:var(--soft);border-color:var(--line)}
+.gw.ok .cell.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.gw.locked .cell{opacity:.55}
+.gfoot{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute);font-weight:800;padding-top:3px}
+.gfoot span{flex:1}.gfoot span:nth-child(2){text-align:center}.gfoot span:last-child{text-align:right}
+.elev .gfoot{border-top:5px solid var(--ink);margin:0 -10px;padding-inline:10px}
+.fb{border-radius:14px;padding:12px 14px;margin:12px 0;background:var(--soft)}
+.fb:empty{display:none}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
+.cards{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0;align-items:flex-end}
+.vc{margin:0;background:var(--soft);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.vc figcaption{font-weight:800;font-size:15px}
+.vc.okc{box-shadow:inset 0 0 0 3px var(--ok)}.vc.noc{box-shadow:inset 0 0 0 3px var(--bad)}
+.cmp{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+svg .sq{fill:var(--cube);stroke:var(--cube2);stroke-width:1.5}
+svg .cc{fill:var(--panel);stroke:var(--mute);stroke-width:1.5}
+svg .gl{stroke:var(--ink);stroke-width:4}
+svg .lb{fill:var(--mute);font:800 12px Nunito,"Segoe UI",sans-serif;text-anchor:middle}
+svg .nb{fill:var(--ink);font:700 15px var(--hf);text-anchor:middle;dominant-baseline:central}
+.st{color:var(--sun);font-size:21px;letter-spacing:1px;white-space:nowrap}
+.st i{font-style:normal;color:var(--line)}
+.st.todo{color:var(--mute);font-size:14px;font-weight:800;letter-spacing:0}
+.vbtns,.opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.vbtns .b[aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:none}
+.vshow{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--soft);border-radius:16px;padding:12px 14px;min-height:110px}
+.vshow p{margin:0;flex:1 1 220px}
+.vshow .vc{background:var(--panel)}
+.ret{margin-top:16px}.ret ul{margin:0;padding-left:20px}.ret li{margin:4px 0}
+.look{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.look span{font-weight:800;font-size:14px;color:var(--mute);width:100%}
+.look .b{min-height:42px;padding:6px 12px}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:18px}
+.part{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:18px}
+.pt{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}
+.pt h3{margin:0}
+.dur{color:var(--mute);font-weight:800;font-size:14px}
+.mis{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:var(--soft);border:0;border-radius:12px;min-height:50px;padding:8px 12px;margin-top:8px;color:var(--ink);font-weight:800}
+.mis small{display:block;font-weight:700;color:var(--mute);font-size:13px}
+.mis:hover{box-shadow:inset 0 0 0 2px var(--blue)}
+.welcome{display:flex;flex-wrap:wrap;gap:18px;align-items:end;justify-content:space-between}
+.welcome p{max-width:40em}
+.bar{margin-top:18px;background:var(--blue);color:#fff;border-radius:20px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.bar p{margin:0;font-weight:700}
+.bar .b,.done .b{background:var(--sun);color:#1b1400}
+.done{margin-top:18px;background:var(--blue);color:#fff;border-radius:20px;padding:18px 22px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.done h3{margin:0 0 4px}
+.done .b.alt{background:rgba(255,255,255,.15);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.done .st i{color:rgba(255,255,255,.35)}
+.bil{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:24px clamp(16px,4vw,32px);max-width:780px;margin:0 auto}
+.score{font:700 clamp(46px,9vw,68px)/1 var(--hf);color:var(--blue);margin:6px 0}
+.score small{font-size:22px;color:var(--mute)}
+.bl h3{margin:20px 0 6px}
+.br{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-weight:700}
+.bignum{font:700 28px var(--hf)}
+#modal{position:fixed;inset:0;background:rgba(10,15,35,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+#modal.on{display:flex}
+#modal .box{background:var(--panel);color:var(--ink);border-radius:20px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:22px 24px}
+#modal ul{padding-left:20px}#modal li{margin:6px 0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:14px 20px;border-radius:14px;font-weight:800;width:max-content;max-width:min(92vw,560px);z-index:11;display:none;cursor:pointer}
+#toast.on{display:block}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3 27 9.5 15 16 3 9.5Z" fill="#ffd36b"/><path d="M3 9.5 15 16v12L3 21.5Z" fill="#ff8a63"/><path d="M27 9.5 15 16v12l12-6.5Z" fill="#f2542d"/></svg><span>Atelier des vues</span></div>
+  <div class="hd">
+    <span class="chip" id="who" hidden></span>
+    <span class="chip" id="clock" hidden aria-label="Temps écoulé">0:00</span>
+    <button class="hb" id="go-menu" hidden>Parcours</button>
+    <button class="hb" id="go-bilan" hidden>Bilan</button>
+    <button class="hb" id="go-prof">Enseignant</button>
+  </div>
+</header>
+<main id="app"><noscript>Active JavaScript pour utiliser l’atelier.</noscript></main>
+<div id="modal"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+'use strict';
+const D2R=Math.PI/180, TAU=Math.PI*2;
+const reduced=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const key=x=>JSON.stringify(x);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ================= Constructions =================
+   Une construction est écrite comme son plan coté :
+   la première ligne est l'arrière, la dernière est le devant. */
+const HOME=['0110','1221','2342','1231'];
+const DISC=['002','011','113'];
+const QUIZ=['100','110','321'];
+const A=[
+  {id:'A1',title:'Premiers pas',map:['000','100','120'],tasks:['face','dessus','droite'],hints:true,
+   intro:'Observe la construction. L’œil montre où se place l’observateur pour chaque vue.'},
+  {id:'A2',title:'L’escalier',map:['000','100','321'],tasks:['face','dessus','droite'],hints:true},
+  {id:'A3',title:'La tour cachée',map:['030','010','120'],tasks:['face','droite','dessus'],
+   intro:'Attention : certains cubes sont derrière d’autres. Fais bien le tour !'},
+  {id:'A4',title:'Effet miroir',map:['001','011','312'],tasks:['face','derriere','gauche'],
+   intro:'Vue de derrière, vue de gauche : mets-toi vraiment à la place de l’observateur.'},
+  {id:'A5',title:'Le plan coté',map:['120','231','110'],tasks:['cote','compte'],
+   intro:'Un plan coté, c’est une vue de dessus où l’on écrit, dans chaque case, combien de cubes sont empilés.'},
+  {id:'A6',title:'Défi : sans tourner',map:['231','120','100'],tasks:['face','droite','dessus'],fixed:true,
+   intro:'Cette fois, la construction ne tourne pas, comme dans un livre. Imagine les vues dans ta tête !'}
+];
+const B=[
+  {id:'B1',title:'Suivre le plan',map:['010','120','310'],cards:['cote'],goal:'any',
+   task:'Voici le plan coté d’une construction. Construis-la sur la plaque !',
+   hint:'Chaque nombre indique combien de cubes empiler sur cette case. Le bas du plan correspond au devant de la plaque.'},
+  {id:'B2',title:'Trois vues',map:['200','210','110'],cards:['face','dessus','droite'],goal:'any',
+   task:'Voici trois vues d’une construction. Construis une construction qui a exactement ces trois vues.',
+   hint:'Commence par la vue de dessus : pose un cube sur chaque case. Ensuite, monte les piles pour obtenir la vue de face et la vue de droite.'},
+  {id:'B3',title:'Plusieurs solutions',map:['012','011','121'],cards:['face','dessus','droite'],goal:'any',
+   task:'Ces trois vues peuvent correspondre à plusieurs constructions différentes. Construis-en une !',
+   hint:'Pose d’abord un cube sur chaque case de la vue de dessus. Puis, pour chaque colonne de la vue de face et de la vue de droite, trouve une pile qui atteint la bonne hauteur.'},
+  {id:'B4',title:'Le moins de cubes',map:['012','011','121'],cards:['face','dessus','droite'],goal:'min',
+   task:'Mêmes vues que la mission précédente. Cette fois, utilise <b>le moins de cubes possible</b>.',
+   hint:'Une pile haute peut compter à la fois pour la vue de face et pour la vue de droite. Cherche les piles qui ne servent à rien et baisse-les.'},
+  {id:'B5',title:'Le plus de cubes',map:['012','011','121'],cards:['face','dessus','droite'],goal:'max',
+   task:'Toujours les mêmes vues. Cette fois, utilise <b>le plus de cubes possible</b>.',
+   hint:'Sur chaque case de la vue de dessus, monte la pile le plus haut possible… sans dépasser ce que montrent la vue de face et la vue de droite.'},
+  {id:'B6',title:'Défi : deux vues seulement',map:['002','100','030'],cards:['face','droite'],goal:'min',
+   task:'Il n’y a que deux vues ! Construis une construction qui les respecte, avec <b>le moins de cubes possible</b>.',
+   hint:'Sans vue de dessus, tu peux laisser des cases vides. Place chaque pile pour qu’elle serve à la fois à la vue de face et à la vue de droite.'}
+];
+
+const parse=rows=>{const D=rows.length,W=rows[0].length;return{W,D,h:Array.from({length:D},(_,y)=>[...rows[D-1-y]].map(Number))}};
+const empty=(W,D)=>({W,D,h:Array.from({length:D},()=>Array(W).fill(0))});
+const clone=m=>({W:m.W,D:m.D,h:m.h.map(r=>r.slice())});
+const total=m=>m.h.flat().reduce((a,b)=>a+b,0);
+const maxH=m=>Math.max(0,...m.h.flat());
+
+const VN={face:'vue de face',dessus:'vue de dessus',droite:'vue de droite',gauche:'vue de gauche',derriere:'vue de derrière',cote:'plan coté'};
+const SHORT={face:'Face',dessus:'Dessus',droite:'Droite',gauche:'Gauche',derriere:'Derrière',cote:'Plan coté',compte:'Nombre de cubes'};
+const WHERE={face:'devant',dessus:'au-dessus',droite:'à droite',gauche:'à gauche',derriere:'derrière',cote:'au-dessus'};
+const CAM={face:[0,0],derriere:[180,0],droite:[90,0],gauche:[-90,0],dessus:[0,90],cote:[0,90]};
+const ELEV=['face','droite','gauche','derriere'];
+const kindOf=v=>v==='dessus'?'top':v==='cote'?'cote':'elev';
+
+/* Silhouette vue de face / derrière / droite / gauche : hauteur de chaque colonne du dessin */
+function sky(m,v){
+  const F=()=>Array.from({length:m.W},(_,x)=>Math.max(0,...m.h.map(r=>r[x])));
+  const R=()=>m.h.map(r=>Math.max(0,...r));
+  return v==='face'?F():v==='derriere'?F().reverse():v==='droite'?R():R().reverse();
+}
+/* Ce qu'on dessine si on ne garde que le premier cube rencontré dans chaque rangée (erreur fréquente) */
+function first(m,v){
+  const {W,D,h}=m, ys=[...Array(D).keys()], xs=[...Array(W).keys()];
+  if(v==='face'||v==='derriere'){
+    const o=v==='face'?ys:ys.slice().reverse();
+    const a=xs.map(x=>{for(const y of o) if(h[y][x]) return h[y][x]; return 0});
+    return v==='face'?a:a.reverse();
+  }
+  const o=v==='droite'?xs.slice().reverse():xs;
+  const a=ys.map(y=>{for(const x of o) if(h[y][x]) return h[y][x]; return 0});
+  return v==='droite'?a:a.reverse();
+}
+const topM=m=>Array.from({length:m.D},(_,r)=>m.h[m.D-1-r].map(v=>v?1:0));
+const coteM=m=>Array.from({length:m.D},(_,r)=>m.h[m.D-1-r].slice());
+function trimCols(R){
+  if(!R.length) return [];
+  const e=c=>R.every(r=>!r[c]); let a=0,b=R[0].length;
+  while(a<b&&e(a))a++; while(b>a&&e(b-1))b--;
+  return a>=b?[]:R.map(r=>r.slice(a,b));
+}
+function trimMat(M){let a=0,b=M.length;while(a<b&&!M[a].some(Boolean))a++;while(b>a&&!M[b-1].some(Boolean))b--;return trimCols(M.slice(a,b))}
+function trimElev(E){let b=E.length;while(b>0&&!E[b-1].some(Boolean))b--;return trimCols(E.slice(0,b))}
+const skyToE=S=>Array.from({length:Math.max(0,...S)},(_,z)=>S.map(s=>s>z?1:0));
+function viewMat(m,v){
+  if(v==='dessus') return trimMat(topM(m));
+  if(v==='cote') return trimMat(coteM(m));
+  return trimElev(skyToE(sky(m,v))).reverse();
+}
+const same=(a,b,v)=>key(viewMat(a,v))===key(viewMat(b,v));
+
+/* Toutes les constructions qui ont les vues données : minimum, maximum, nombre */
+function stats(T,cards){
+  const tot=total(T);
+  if(cards.includes('cote')) return {min:tot,max:tot,n:1,minSol:T,maxSol:T};
+  const F=sky(T,'face'),R=sky(T,'droite'),top=cards.includes('dessus'),cells=[];
+  for(let y=0;y<T.D;y++)for(let x=0;x<T.W;x++){
+    const mm=Math.min(F[x],R[y]);
+    if(top){if(T.h[y][x]) cells.push([x,y,1,mm])} else if(mm>0) cells.push([x,y,0,mm]);
+  }
+  const cur=empty(T.W,T.D),kF=key(F),kR=key(R); let n=0,min=1e9,max=-1,minSol=T,maxSol=T,steps=0;
+  (function rec(i){
+    if(++steps>400000) return;
+    if(i===cells.length){
+      if(key(sky(cur,'face'))===kF&&key(sky(cur,'droite'))===kR){
+        n++; const t=total(cur);
+        if(t<min){min=t;minSol=clone(cur)} if(t>max){max=t;maxSol=clone(cur)}
+      }
+      return;
+    }
+    const [x,y,lo,hi]=cells[i];
+    for(let v=lo;v<=hi;v++){cur.h[y][x]=v;rec(i+1)}
+    cur.h[y][x]=0;
+  })(0);
+  return {min,max,n,minSol,maxSol};
+}
+
+/* ================= Dessins 2D (cartes des vues) ================= */
+function svgView(M,kind,cs=24){
+  const R=M.length,C=R?M[0].length:0,p=8,foot=kind==='elev'?8:20;
+  if(!R) return `<svg viewBox="0 0 90 50" width="90" height="50" aria-hidden="true"><text x="45" y="28" class="lb">vide</text></svg>`;
+  const w=Math.max(C*cs+p*2,76),h=R*cs+p*2+foot,ox=(w-C*cs)/2;
+  let s=`<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">`;
+  M.forEach((row,r)=>row.forEach((v,c)=>{
+    if(!v) return; const x=ox+c*cs,y=p+r*cs;
+    s+=`<rect x="${x}" y="${y}" width="${cs}" height="${cs}" class="${kind==='cote'?'cc':'sq'}"/>`;
+    if(kind==='cote') s+=`<text x="${x+cs/2}" y="${y+cs/2}" class="nb">${v}</text>`;
+  }));
+  if(kind==='elev') s+=`<line x1="${ox-7}" x2="${ox+C*cs+7}" y1="${p+R*cs+2}" y2="${p+R*cs+2}" class="gl"/>`;
+  else s+=`<text x="${w/2}" y="${h-5}" class="lb">devant</text>`;
+  return s+'</svg>';
+}
+const viewCard=(title,M,kind,cls='')=>`<figure class="vc ${cls}">${title?`<figcaption>${title}</figcaption>`:''}${svgView(M,kind)}</figure>`;
+
+/* ================= Moteur 3D (projection orthogonale, peintre) ================= */
+const FACES=[
+  {n:[0,0,1],q:[[0,0,1],[1,0,1],[1,1,1],[0,1,1]]},
+  {n:[0,-1,0],q:[[0,0,0],[1,0,0],[1,0,1],[0,0,1]]},
+  {n:[0,1,0],q:[[0,1,0],[1,1,0],[1,1,1],[0,1,1]]},
+  {n:[1,0,0],q:[[1,0,0],[1,1,0],[1,1,1],[1,0,1]]},
+  {n:[-1,0,0],q:[[0,0,0],[0,1,0],[0,1,1],[0,0,1]]}
+];
+const LIGHT=[-0.3,-0.5,0.81];
+function rgb(hex){hex=(hex||'#f2542d').trim().replace('#','');if(hex.length===3)hex=[...hex].map(c=>c+c).join('');const n=parseInt(hex,16);return[n>>16&255,n>>8&255,n&255]}
+const mul=(c,f)=>`rgb(${c.map(v=>Math.min(255,Math.round(v*f))).join(',')})`;
+function inPoly(x,y,p){let r=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const[xi,yi]=p[i],[xj,yj]=p[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)r=!r}return r}
+
+const scenes=new Set();
+let lastT=0;
+function loop(t){const dt=lastT?Math.min(t-lastT,60):16;lastT=t;for(const s of scenes)s.tick(t,dt);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+class Scene{
+  constructor(cv,m,o={}){
+    this.cv=cv;this.ctx=cv.getContext('2d');this.m=m;
+    this.o=Object.assign({minP:10,maxP:78,rot:true,build:false,spin:false,labels:'devant',hm:0,maxZ:4,th:32,ph:28},o);
+    this.home=[this.o.th,this.o.ph];this.th=this.o.th*D2R;this.ph=this.o.ph*D2R;
+    this.eye=null;this.anim=null;this.hov=null;this.mode='add';this.dirty=true;this.faces=[];this.pd=null;this.drag=false;
+    this.ro=new ResizeObserver(()=>this.size());this.ro.observe(cv.parentElement);this.size();
+    this.bind();scenes.add(this);
+  }
+  destroy(){this.ro.disconnect();scenes.delete(this)}
+  size(){const p=this.cv.parentElement,r=window.devicePixelRatio||1;this.w=p.clientWidth;this.h=p.clientHeight;this.dpr=r;this.cv.width=Math.max(1,Math.round(this.w*r));this.cv.height=Math.max(1,Math.round(this.h*r));this.dirty=true}
+  tick(t,dt){
+    const a=this.anim;
+    if(a){if(!a.t0)a.t0=t;const k=Math.min(1,(t-a.t0)/a.dur),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;
+      this.th=a.th0+(a.th1-a.th0)*e;this.ph=a.ph0+(a.ph1-a.ph0)*e;if(k>=1)this.anim=null;this.dirty=true}
+    if(this.o.spin&&!this.pd&&!reduced){this.th+=dt*0.00035;this.dirty=true}
+    if(this.dirty){this.dirty=false;this.draw()}
+  }
+  go(thDeg,phDeg,dur=750){
+    let d=thDeg*D2R-this.th;d=((d%TAU)+TAU+Math.PI)%TAU-Math.PI;
+    this.anim={t0:0,th0:this.th,ph0:this.ph,th1:this.th+d,ph1:phDeg*D2R,dur:reduced?1:dur};this.o.spin=false;
+  }
+  rotBy(dth,dph){
+    this.anim=null;this.th+=dth;const lo=this.o.minP*D2R,hi=this.o.maxP*D2R;let p=this.ph+dph;
+    if(p<lo&&dph<0)p=Math.min(this.ph,lo);if(p>hi&&dph>0)p=Math.max(this.ph,hi);this.ph=p;this.dirty=true;
+  }
+  bind(){
+    const cv=this.cv;cv.tabIndex=0;
+    cv.addEventListener('contextmenu',e=>e.preventDefault());
+    cv.addEventListener('pointerdown',e=>{this.pd={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,b:e.button,moved:false,shift:e.shiftKey};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+    cv.addEventListener('pointermove',e=>{
+      const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,pd=this.pd;
+      if(pd){
+        if(!pd.moved&&Math.hypot(e.clientX-pd.x,e.clientY-pd.y)>5){pd.moved=true;this.o.spin=false;if(this.hov){this.hov=null;this.dirty=true}}
+        if(pd.moved&&this.o.rot){this.rotBy(-(e.clientX-pd.lx)*0.01,(e.clientY-pd.ly)*0.01)}
+        pd.lx=e.clientX;pd.ly=e.clientY;return;
+      }
+      if(this.o.build)this.hover(px,py,e.shiftKey);
+    });
+    cv.addEventListener('pointerup',e=>{
+      const pd=this.pd;this.pd=null;if(!pd)return;
+      if(!pd.moved&&this.o.build){const r=cv.getBoundingClientRect();this.click(e.clientX-r.left,e.clientY-r.top,pd.b===2||pd.shift)}
+    });
+    cv.addEventListener('pointercancel',()=>{this.pd=null});
+    cv.addEventListener('pointerleave',()=>{if(this.hov&&!this.pd){this.hov=null;this.dirty=true}});
+    cv.addEventListener('keydown',e=>{const k={ArrowLeft:[.15,0],ArrowRight:[-.15,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]}[e.key];if(k&&this.o.rot){e.preventDefault();this.rotBy(k[0],k[1])}});
+  }
+  pick(px,py){for(let i=this.faces.length-1;i>=0;i--){const f=this.faces[i];if(inPoly(px,py,f.p))return f}return null}
+  target(f,rm){
+    if(!f)return null;const{W,D,h}=this.m;
+    if(rm){if(f.k!=='c')return null;return{x:f.x,y:f.y,z:h[f.y][f.x]-1,rm:true}}
+    let x=f.x,y=f.y;if(f.k==='c'&&f.n[2]===0){x+=f.n[0];y+=f.n[1]}
+    if(x<0||y<0||x>=W||y>=D)return null;const z=h[y][x];if(z>=this.o.maxZ)return null;return{x,y,z};
+  }
+  hover(px,py,shift){const t=this.target(this.pick(px,py),shift||this.mode==='rm');if(key(t)!==key(this.hov)){this.hov=t;this.dirty=true}}
+  click(px,py,rm){
+    const t=this.target(this.pick(px,py),rm||this.mode==='rm');if(!t)return;
+    if(this.o.onEdit)this.o.onEdit(t.x,t.y,t.rm?-1:1);
+    this.hov=null;this.draw();this.hover(px,py,rm);this.dirty=true;
+  }
+  eyePos(v,W,D,H){const z=H*.55,e=1.7;return{face:[W/2,-e,z],derriere:[W/2,D+e,z],droite:[W+e,D/2,z],gauche:[-e,D/2,z],dessus:[W/2,D/2,H+1.4]}[v]}
+  drawEye(p,t,ink,blue,alpha){
+    const c=this.ctx,[x,y]=p,a=Math.atan2(t[1]-y,t[0]-x);
+    c.save();c.globalAlpha=alpha;c.translate(x,y);c.strokeStyle=ink;c.lineCap='round';c.lineJoin='round';
+    c.save();c.rotate(a);c.lineWidth=3.5;c.beginPath();c.moveTo(27,0);c.lineTo(50,0);c.moveTo(42,-7);c.lineTo(50,0);c.lineTo(42,7);c.stroke();c.restore();
+    c.beginPath();c.moveTo(-23,0);c.quadraticCurveTo(0,-20,23,0);c.quadraticCurveTo(0,20,-23,0);c.closePath();c.fillStyle='#fff';c.fill();c.lineWidth=2.5;c.stroke();
+    const ix=Math.cos(a)*6,iy=Math.sin(a)*3;
+    c.beginPath();c.arc(ix,iy,7.5,0,TAU);c.fillStyle=blue;c.fill();
+    c.beginPath();c.arc(ix,iy,3.4,0,TAU);c.fillStyle='#111';c.fill();
+    c.beginPath();c.arc(ix-2.6,iy-2.6,1.7,0,TAU);c.fillStyle='#fff';c.fill();
+    c.restore();
+  }
+  draw(){
+    const{ctx,w,h:hh,dpr,m}=this;if(!w||!hh)return;
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,hh);
+    const cs=getComputedStyle(document.documentElement),cvar=n=>cs.getPropertyValue(n).trim();
+    const W=m.W,D=m.D,H=Math.max(this.o.hm||0,maxH(m),2),h=m.h;
+    const ct=Math.cos(this.th),st=Math.sin(this.th),cp=Math.cos(this.ph),sp=Math.sin(this.ph);
+    const r0=ct,r1=st,u0=-st*sp,u1=ct*sp,u2=cp,d=[st*cp,-ct*cp,sp];
+    const s=Math.min(w,hh)/Math.hypot(W+2.4,D+2.4,H+.8)*1.16,c0=W/2,c1=D/2,c2=H/2;
+    const P=(x,y,z)=>{const a=x-c0,b=y-c1,e=z-c2;return[w/2+s*(a*r0+b*r1),hh/2-s*(a*u0+b*u1+e*u2)]};
+    const dep=(x,y,z)=>(x-c0)*d[0]+(y-c1)*d[1]+(z-c2)*d[2];
+    const dot=n=>n[0]*d[0]+n[1]*d[1]+n[2]*d[2];
+    const poly=(pts,fill,stroke,lw)=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1;ctx.lineJoin='round';ctx.stroke()}};
+    this.faces=[];
+    /* plaque */
+    const g=.25,t=.22,X0=-g,X1=W+g,Y0=-g,Y1=D+g;
+    const sides=[[[0,-1,0],[X0,Y0],[X1,Y0]],[[1,0,0],[X1,Y0],[X1,Y1]],[[0,1,0],[X1,Y1],[X0,Y1]],[[-1,0,0],[X0,Y1],[X0,Y0]]];
+    for(const[n,a,b]of sides)if(dot(n)>1e-4)poly([P(a[0],a[1],-t),P(b[0],b[1],-t),P(b[0],b[1],0),P(a[0],a[1],0)],cvar('--plate2'));
+    poly([P(X0,Y0,0),P(X1,Y0,0),P(X1,Y1,0),P(X0,Y1,0)],cvar('--plate'));
+    ctx.strokeStyle=cvar('--grid');ctx.lineWidth=1.2;ctx.beginPath();
+    for(let i=0;i<=W;i++){const a=P(i,0,0),b=P(i,D,0);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1])}
+    for(let j=0;j<=D;j++){const a=P(0,j,0),b=P(W,j,0);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1])}
+    ctx.stroke();
+    if(this.o.build)for(let y=0;y<D;y++)for(let x=0;x<W;x++)this.faces.push({k:'p',x,y,p:[P(x,y,0),P(x+1,y,0),P(x+1,y+1,0),P(x,y+1,0)]});
+    /* inscriptions sur le sol */
+    const L=this.o.labels,ink=cvar('--ink'),blue=cvar('--blue');
+    if(L!=='none'){
+      for(const[txt,o,main]of[['Devant',[0,-1],1],['Droite',[1,0],0],['Derrière',[0,1],0],['Gauche',[-1,0],0]]){
+        if(!main&&L!=='all')continue;
+        const bx=-o[1],by=o[0],A=P(W/2+o[0]*(W/2+g+.45),D/2+o[1]*(D/2+g+.45),0),k=.01;
+        const ex=[s*(bx*r0+by*r1),-s*(bx*u0+by*u1)],ey=[s*(o[0]*r0+o[1]*r1),-s*(o[0]*u0+o[1]*u1)];
+        ctx.save();ctx.setTransform(dpr*ex[0]*k,dpr*ex[1]*k,dpr*ey[0]*k,dpr*ey[1]*k,dpr*A[0],dpr*A[1]);
+        ctx.font=`${main?700:600} ${main?46:36}px Fredoka, "Trebuchet MS", sans-serif`;ctx.fillStyle=main?blue:cvar('--mute');
+        ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,0,0);ctx.restore();
+      }
+    }
+    /* cubes, cube fantôme et œil, du plus loin au plus proche */
+    const occ=(x,y,z)=>x>=0&&y>=0&&x<W&&y<D&&z>=0&&z<h[y][x];
+    const items=[];
+    for(let y=0;y<D;y++)for(let x=0;x<W;x++)for(let z=0;z<h[y][x];z++)items.push({k:'c',x,y,z,dp:dep(x+.5,y+.5,z+.5)});
+    const hv=this.hov;if(hv&&!hv.rm)items.push({k:'g',x:hv.x,y:hv.y,z:hv.z,dp:dep(hv.x+.5,hv.y+.5,hv.z+.5)});
+    let eyeIt=null;
+    if(this.eye){const e=this.eyePos(this.eye,W,D,H),v=[e[0]-c0,e[1]-c1,e[2]-c2],al=dot(v)/Math.hypot(...v);
+      if(al<.93){eyeIt={k:'e',e,dp:dep(...e)};items.push(eyeIt)}}
+    items.sort((a,b)=>a.dp-b.dp);
+    const base=rgb(cvar('--cube')),edge=mul(base,.33),target=P(c0,c1,Math.min(c2,H*.4));
+    for(const it of items){
+      if(it.k==='e'){this.drawEye(P(...it.e),target,ink,blue,1);continue}
+      const{x,y,z}=it,ghost=it.k==='g',rmv=hv&&hv.rm&&hv.x===x&&hv.y===y&&hv.z===z&&!ghost;
+      for(const F of FACES){
+        if(dot(F.n)<=1e-4)continue;
+        if(!ghost&&occ(x+F.n[0],y+F.n[1],z+F.n[2]))continue;
+        const pts=F.q.map(q=>P(x+q[0],y+q[1],z+q[2]));
+        if(ghost){ctx.setLineDash([5,4]);poly(pts,'rgba(255,191,31,.55)','#a06d00',2);ctx.setLineDash([]);continue}
+        const lk=Math.max(0,F.n[0]*LIGHT[0]+F.n[1]*LIGHT[1]+F.n[2]*LIGHT[2]);
+        poly(pts,mul(base,.7+.4*lk),edge,1.5);
+        if(rmv)poly(pts,'rgba(214,40,40,.55)','#a01010',2.5);
+        if(this.o.build)this.faces.push({k:'c',x,y,z,n:F.n,p:pts});
+      }
+    }
+    /* l'œil reste visible en transparence s'il est caché derrière la construction */
+    if(eyeIt&&eyeIt.dp<0)this.drawEye(P(...eyeIt.e),target,ink,blue,.45);
+  }
+}
+
+/* ================= Grille de dessin ================= */
+function makeGrid(host,cols,rows,kind,o){
+  const v=o.vals?o.vals.slice():Array(cols*rows).fill(0),mx=o.max||5;let lock=false,paint=null;
+  const foot=`<span>${o.l||''}</span><span>${kind==='elev'?'sol':'devant'}</span><span>${o.r||''}</span>`;
+  host.innerHTML=`<div class="gw ${kind}"><div class="grid" style="grid-template-columns:repeat(${cols},var(--cs))">${v.map((_,i)=>`<button type="button" class="cell" data-i="${i}" aria-label="Case ligne ${Math.floor(i/cols)+1}, colonne ${i%cols+1}"></button>`).join('')}</div><div class="gfoot">${foot}</div></div>`;
+  const wrap=$('.gw',host),g=$('.grid',host),cells=$$('.cell',g);
+  const draw=i=>{const c=cells[i];if(kind==='cote'){c.textContent=v[i]||'';c.classList.toggle('on',v[i]>0)}else c.classList.toggle('on',!!v[i]);c.setAttribute('aria-pressed',v[i]?'true':'false')};
+  cells.forEach((_,i)=>draw(i));
+  const set=(i,x)=>{if(v[i]===x)return;v[i]=x;draw(i);if(o.change)o.change(v.slice())};
+  g.addEventListener('contextmenu',e=>e.preventDefault());
+  g.addEventListener('pointerdown',e=>{
+    const c=e.target.closest('.cell');if(!c||lock)return;e.preventDefault();const i=+c.dataset.i;
+    if(kind==='cote'){set(i,e.button===2?Math.max(0,v[i]-1):(v[i]+1)%(mx+1));return}
+    paint=v[i]?0:1;set(i,paint);try{g.setPointerCapture(e.pointerId)}catch(_){}
+  });
+  g.addEventListener('pointermove',e=>{if(paint===null)return;const el=document.elementFromPoint(e.clientX,e.clientY),c=el&&el.closest&&el.closest('.cell');if(c&&g.contains(c))set(+c.dataset.i,paint)});
+  const end=()=>{paint=null};g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
+  g.addEventListener('click',e=>{if(e.detail!==0||lock)return;const c=e.target.closest('.cell');if(!c)return;const i=+c.dataset.i;set(i,kind==='cote'?(v[i]+1)%(mx+1):(v[i]?0:1))});
+  g.addEventListener('keydown',e=>{if(kind!=='cote'||lock)return;const c=e.target.closest('.cell');if(c&&/^[0-9]$/.test(e.key)){e.preventDefault();set(+c.dataset.i,Math.min(+e.key,mx))}});
+  return{vals:()=>v.slice(),clear(){if(!lock)v.forEach((_,i)=>set(i,0))},lock(cls){lock=true;wrap.classList.add(cls);cells.forEach(c=>c.tabIndex=-1)}};
+}
+
+/* ================= Correction des dessins (atelier A) ================= */
+function countMsg(got,want){
+  const a=got.flat().filter(Boolean).length,b=want.flat().filter(Boolean).length;
+  if(a===b)return 'Tu as le bon nombre de carrés, mais ils ne sont pas tous bien placés. Regarde encore la construction.';
+  return `Pas encore. Indice : la bonne vue compte ${b} carré${b>1?'s':''} (tu en as colorié ${a}).`;
+}
+function checkA(T,t,vals,cols,rows){
+  if(t==='compte'){
+    const n=parseInt(vals,10),tot=total(T);
+    if(isNaN(n))return{msg:'Écris un nombre dans la case.'};
+    if(n===tot)return{ok:true};
+    return{msg:n<tot?'Il en manque. Pense aux cubes cachés sous ou derrière les autres : le plan coté peut t’aider !':'C’est trop. Attention à ne pas compter deux fois le même cube.'};
+  }
+  const M=Array.from({length:rows},(_,r)=>vals.slice(r*cols,(r+1)*cols));
+  if(t==='cote'){
+    const want=trimMat(coteM(T)),got=trimMat(M);
+    if(!got.length)return{msg:'Ton plan est vide. Clique sur une case pour y écrire un nombre.'};
+    if(key(got)===key(want))return{ok:true};
+    if(key(got)===key(want.slice().reverse()))return{msg:'Ton plan est à l’envers : le devant de la construction doit être en bas du plan.'};
+    if(key(trimMat(M.map(r=>r.map(x=>x?1:0))))!==key(trimMat(topM(T))))return{msg:'Les cases remplies ne correspondent pas à la vue de dessus. Repère d’abord les cases où il y a au moins un cube.'};
+    return{msg:'Les bonnes cases sont remplies, mais certains nombres sont faux. Compte bien les cubes de chaque pile.'};
+  }
+  if(t==='dessus'){
+    const want=trimMat(topM(T)),got=trimMat(M);
+    if(!got.length)return{msg:'Ta grille est vide.'};
+    if(key(got)===key(want))return{ok:true};
+    if(key(got)===key(want.slice().reverse()))return{msg:'Ton dessin est retourné : sur une vue de dessus, le devant de la construction est en bas du dessin.'};
+    if(key(got)===key(want.map(r=>r.slice().reverse())))return{msg:'Ton dessin est inversé gauche-droite. Repère bien le côté gauche et le côté droit de la plaque.'};
+    return{msg:countMsg(got,want)};
+  }
+  const E=Array.from({length:rows},(_,z)=>M[rows-1-z]),got=trimElev(E);
+  if(!got.length)return{msg:'Ta grille est vide.'};
+  if(!got[0].some(Boolean))return{msg:'Ton dessin flotte en l’air ! Une vue commence toujours sur le sol (le trait épais).'};
+  const want=trimElev(skyToE(sky(T,t)));
+  if(key(got)===key(want))return{ok:true};
+  const mir=trimElev(skyToE(sky(T,t).reverse()));
+  if(key(got)===key(mir))return{msg:'C’est le dessin en miroir ! Mets-toi vraiment à la place de l’observateur : qu’est-ce qui est à sa gauche ? à sa droite ?'};
+  for(const v of ELEV)if(v!==t&&key(got)===key(trimElev(skyToE(sky(T,v)))))return{msg:`Tu as dessiné la ${VN[v]}, pas la ${VN[t]}.`};
+  const fp=trimElev(skyToE(first(T,t)));
+  if(key(fp)!==key(want)&&key(got)===key(fp))return{msg:'Tu as dessiné seulement les cubes du premier rang. Un cube placé plus loin se voit aussi s’il dépasse !'};
+  return{msg:countMsg(got,want)};
+}
+
+/* ================= État et sauvegarde ================= */
+const STORE='atelier-vues-v1';
+const fresh=()=>({names:'',t0:0,res:{},toast:{}});
+let S=fresh();
+function save(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(_){}}
+function load(){try{return JSON.parse(localStorage.getItem(STORE)||'null')}catch(_){return null}}
+const stars=n=>n===undefined||n===null?'<span class="st todo">à faire</span>':`<span class="st" role="img" aria-label="${n} étoile${n>1?'s':''} sur 3">${'★'.repeat(n)}<i>${'★'.repeat(3-n)}</i></span>`;
+const best=(id,n)=>{S.res[id]=Math.max(S.res[id]??-1,n);save()};
+const fmt=t=>{const s=Math.max(0,Math.floor(t/1000));return`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+const BRAVO=['Bravo !','Exact !','Parfait !','Super !','Bien vu !'];
+
+let toastT=0;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),10000)}
+$('#toast').onclick=()=>$('#toast').classList.remove('on');
+function modal(html){
+  const m=$('#modal');m.innerHTML=`<div class="box" role="dialog" aria-modal="true">${html}</div>`;m.classList.add('on');
+  const close=()=>m.classList.remove('on');$$('[data-close]',m).forEach(b=>b.onclick=close);m.onclick=e=>{if(e.target===m)close()};
+  const f=$('button',m);if(f)f.focus();return{box:$('.box',m),close};
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('on')});
+
+function tick(){
+  if(!S.t0)return;const t=Date.now()-S.t0;$('#clock').textContent=fmt(t);
+  if(t>20*60000&&!S.toast.a){S.toast.a=1;save();toast('20 minutes déjà ! Si ce n’est pas encore fait, passe à l’atelier B : je lis les vues, je construis.')}
+  if(t>37*60000&&!S.toast.b){S.toast.b=1;save();toast('Plus que 3 minutes : termine ta mission, puis ouvre ton bilan.')}
+}
+function nav(){const on=!!S.t0;['#who','#clock','#go-menu','#go-bilan'].forEach(s=>$(s).hidden=!on);$('#who').textContent=S.names;tick()}
+
+const SCR={};
+function go(name,arg){for(const s of[...scenes])s.destroy();SCR[name](arg);nav();window.scrollTo(0,0)}
+const mhead=(kick,title)=>`<div class="mhead"><button class="b alt" id="back">← Parcours</button><div><p class="kick">${kick}</p><h2>${title}</h2></div></div>`;
+const ctrls=rot=>`<div class="ctrls">${rot?`<button class="ib" data-r="l" aria-label="Tourner vers la gauche" title="Tourner">↺</button><button class="ib" data-r="r" aria-label="Tourner vers la droite" title="Tourner">↻</button><button class="ib" data-r="u" aria-label="Regarder plus d’en haut" title="Plus haut">▲</button><button class="ib" data-r="d" aria-label="Regarder plus de côté" title="Plus bas">▼</button>`:''}<button class="ib t" data-r="h">Recentrer</button></div>`;
+function bindCommon(sc){
+  const back=$('#back');if(back)back.onclick=()=>go('menu');
+  $$('.ib',app).forEach(b=>b.onclick=()=>{
+    const r=b.dataset.r,th=sc.th/D2R,ph=sc.ph/D2R,lo=sc.o.minP,hi=sc.o.maxP;
+    if(r==='h')sc.go(sc.home[0],sc.home[1]);else if(r==='l')sc.go(th-45,ph);else if(r==='r')sc.go(th+45,ph);
+    else if(r==='u')sc.go(th,Math.min(hi,Math.max(lo,ph+15)));else sc.go(th,Math.max(lo,Math.min(hi,ph-15)));
+  });
+}
+
+/* ================= Écrans ================= */
+SCR.home=()=>{
+  app.innerHTML=`<section class="hero">
+    <div>
+      <h1>Atelier des vues</h1>
+      <p class="lead">Devant, dessus, droite, gauche, derrière : apprends à voir une construction de cubes sous tous ses angles, puis à la reconstruire à partir de ses vues.</p>
+      <form id="f">
+        <label for="names">Prénom(s) de l’équipe</label>
+        <input id="names" name="names" autocomplete="off" maxlength="60" placeholder="Par exemple : Lina et Noah" required>
+        <div class="row"><button class="b">Commencer l’atelier</button></div>
+      </form>
+      <p class="small">Environ 40 minutes, seul ou à deux sur un ordinateur.</p>
+    </div>
+    <div><div class="stage"><canvas aria-label="Construction de cubes qui tourne"></canvas></div><p class="cap">Clique et fais glisser pour la faire tourner.</p></div>
+  </section>`;
+  new Scene($('canvas',app),parse(HOME),{spin:true,labels:'devant',th:25,ph:30});
+  $('#f').onsubmit=e=>{e.preventDefault();const n=$('#names').value.trim();if(!n)return;S=Object.assign(fresh(),{names:n,t0:Date.now()});save();go('menu')};
+};
+
+SCR.menu=()=>{
+  const mis=(m,i,k)=>`<button class="mis" data-k="${k}" data-i="${i}"><span><small>Mission ${i+1}</small>${m.title}</span>${stars(S.res[m.id])}</button>`;
+  app.innerHTML=`<section class="welcome"><div><h2>Bonjour ${esc(S.names)} !</h2><p>Voici ton parcours. Avance à ton rythme : chaque mission rapporte jusqu’à 3 étoiles. Commence par la découverte si tu ne te souviens plus bien des vues.</p></div></section>
+  <div class="parts">
+    <article class="part"><div class="pt"><h3>Découverte</h3><span class="dur">≈ 5 min</span></div><p>Ce qu’est une vue, où se place l’observateur, puis un petit quiz.</p><button class="mis" id="go-disc"><span><small>Explications et quiz</small>C’est quoi, une vue ?</span>${stars(S.res.disc)}</button></article>
+    <article class="part"><div class="pt"><h3>Atelier A · Je vois, je dessine</h3><span class="dur">≈ 15 min</span></div><p>Observe une construction et dessine ses vues sur une grille.</p>${A.map((m,i)=>mis(m,i,'A')).join('')}</article>
+    <article class="part"><div class="pt"><h3>Atelier B · Je lis les vues, je construis</h3><span class="dur">≈ 15 min</span></div><p>À partir des vues, construis la construction avec la souris.</p>${B.map((m,i)=>mis(m,i,'B')).join('')}</article>
+  </div>
+  <div class="bar"><p>Quand le temps est écoulé, ouvre ton bilan et montre-le à ton professeur.</p><button class="b" id="tobil">Voir mon bilan</button></div>`;
+  $('#go-disc').onclick=()=>go('disc');
+  $$('.mis[data-k]',app).forEach(b=>b.onclick=()=>go(b.dataset.k,+b.dataset.i));
+  $('#tobil').onclick=()=>go('bilan');
+};
+
+const EXPL={
+  face:'L’observateur est devant, les yeux à la hauteur de la construction. Il ne voit pas la profondeur : on dessine seulement des carrés. Un cube placé derrière se voit seulement s’il dépasse.',
+  dessus:'L’observateur regarde d’en haut, comme un oiseau. Sur le dessin, le devant de la construction est en bas. On voit où sont les piles, mais pas leur hauteur.',
+  droite:'L’observateur se place à droite de la construction. Pour lui, le devant est à sa gauche : sur le dessin, le devant est donc à gauche.',
+  gauche:'L’observateur se place à gauche. Pour lui, le devant est à sa droite. C’est la vue de droite retournée, comme dans un miroir.',
+  derriere:'L’observateur fait le tour et regarde de derrière. C’est la vue de face retournée, comme dans un miroir : ce qui était à gauche passe à droite.'
+};
+SCR.disc=()=>{
+  const T=parse(DISC),V=['face','dessus','droite','gauche','derriere'];
+  app.innerHTML=`${mhead('Découverte · environ 5 minutes','C’est quoi, une vue ?')}
+  <div class="work">
+    <div><div class="stage"><canvas aria-label="Construction de cubes en 3D"></canvas>${ctrls(true)}</div><p class="cap">Fais glisser pour tourner. L’œil montre où se place l’observateur.</p></div>
+    <div class="panel">
+      <p>Imagine un observateur placé bien en face d’un côté de la construction, assez loin. Ce qu’il voit, dessiné avec des carrés, s’appelle une <b>vue</b>. Choisis où il se place :</p>
+      <div class="vbtns">${V.map(v=>`<button class="b alt" data-v="${v}" aria-pressed="false">${cap(VN[v])}</button>`).join('')}<button class="b alt" data-v="3d" aria-pressed="false">Revenir en 3D</button></div>
+      <div class="vshow" id="vs"><p>Clique sur une vue : la construction tourne pour te montrer exactement ce que voit l’observateur.</p></div>
+      <div class="ret"><h3>À retenir</h3><ul>
+        <li>Une vue se dessine avec des carrés, sans perspective.</li>
+        <li>Un cube caché derrière un autre ne change pas la vue de face… sauf s’il dépasse.</li>
+        <li>Vue de derrière = vue de face en miroir. Vue de gauche = vue de droite en miroir.</li>
+      </ul></div>
+      <div class="row"><button class="b" id="toquiz">Faire le petit quiz</button></div>
+    </div>
+  </div>`;
+  const sc=new Scene($('canvas',app),T,{labels:'all',minP:0,maxP:90});
+  bindCommon(sc);let tm=0;
+  $$('[data-v]',app).forEach(b=>b.onclick=()=>{
+    const v=b.dataset.v;$$('[data-v]',app).forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));clearTimeout(tm);
+    if(v==='3d'){sc.go(sc.home[0],sc.home[1]);return}
+    sc.eye=v;sc.dirty=true;sc.go(sc.home[0]+(v==='gauche'||v==='derriere'?-80:0),sc.home[1],500);
+    tm=setTimeout(()=>sc.go(...CAM[v]),650);
+    $('#vs').innerHTML=`${viewCard(cap(VN[v]),viewMat(T,v),kindOf(v))}<p>${EXPL[v]}</p>`;
+  });
+  $('#toquiz').onclick=()=>go('quiz');
+};
+
+SCR.quiz=()=>{
+  const T=parse(QUIZ),Q=['droite','derriere','dessus','gauche'],O=['face','dessus','droite','gauche','derriere'];let i=0,score=0;
+  app.innerHTML=`${mhead('Découverte · petit quiz','Qui a vu ça ?')}
+  <div class="work"><div><div class="stage"><canvas aria-label="Construction de cubes en 3D"></canvas>${ctrls(true)}</div><p class="cap">Fais tourner la construction pour t’aider.</p></div><div class="panel" id="qp"></div></div><div id="end"></div>`;
+  const sc=new Scene($('canvas',app),T,{labels:'all'});bindCommon(sc);
+  const ask=()=>{
+    const v=Q[i];sc.eye=null;sc.dirty=true;
+    $('#qp').innerHTML=`<p class="kick">Question ${i+1} sur ${Q.length}</p><p>Un observateur a dessiné cette vue de la construction. <b>Où était-il placé ?</b></p>
+      <div class="cards">${viewCard('',viewMat(T,v),kindOf(v))}</div>
+      <div class="opts">${O.map(o=>`<button class="b alt" data-o="${o}">${cap(WHERE[o])}</button>`).join('')}</div>
+      <div class="fb" id="fb" aria-live="polite"></div><div class="row" id="nx"></div>`;
+    $$('[data-o]',app).forEach(b=>b.onclick=()=>{
+      const ok=b.dataset.o===v;if(ok)score++;
+      $$('[data-o]',app).forEach(x=>{x.disabled=true;if(x.dataset.o===v)x.classList.add('good')});if(!ok)b.classList.add('bad');
+      const fb=$('#fb');fb.className='fb '+(ok?'ok':'no');
+      fb.innerHTML=ok?`<b>Oui !</b> C’est la ${VN[v]}. L’œil montre où était l’observateur.`:`<b>Non :</b> c’est la ${VN[v]}. Regarde où est l’œil sur l’image.`;
+      sc.eye=v;sc.dirty=true;
+      $('#nx').innerHTML=`<button class="b" id="nq">${i+1<Q.length?'Question suivante':'Voir mon résultat'}</button>`;
+      $('#nq').onclick=()=>{i++;if(i<Q.length)ask();else end()};$('#nq').focus();
+    });
+  };
+  const end=()=>{
+    const st=[0,0,1,2,3][score];best('disc',st);
+    $('#qp').innerHTML=`<h3>Quiz terminé</h3><p>Tu as trouvé ${score} réponse${score>1?'s':''} sur ${Q.length}.</p>${stars(st)}<div class="row"><button class="b alt" id="rq">Refaire le quiz</button><button class="b" id="ga">Aller à l’atelier A</button></div>`;
+    $('#rq').onclick=()=>go('quiz');$('#ga').onclick=()=>go('A',0);
+  };
+  ask();
+};
+
+SCR.A=mi=>{
+  const M=A[mi],T=parse(M.map),H=maxH(T);
+  const tk=M.tasks.map(t=>({t,vals:null,tries:0,help:false,done:false,corr:false,stars:0,msg:'',cls:''}));
+  let ci=0,grid=null;
+  app.innerHTML=`${mhead(`Atelier A · Je vois, je dessine · mission ${mi+1} sur ${A.length}`,M.title)}
+  <div class="work">
+    <div><div class="stage"><canvas aria-label="Construction de cubes en 3D"></canvas>${ctrls(!M.fixed)}</div><p class="cap">${M.fixed?'Défi : la construction ne tourne pas.':'Fais glisser pour tourner la construction (ou utilise les flèches).'}</p></div>
+    <div class="panel">${M.intro?`<p class="note">${M.intro}</p>`:''}
+      <div class="tabs" role="tablist" aria-label="Questions">${tk.map((k,i)=>`<button class="tab" role="tab" data-i="${i}">${SHORT[k.t]}</button>`).join('')}</div>
+      <div id="task"></div>
+    </div>
+  </div><div id="end"></div>`;
+  const sc=new Scene($('canvas',app),T,{rot:!M.fixed,labels:M.hints?'all':'devant',th:M.fixed?36:32,ph:M.fixed?32:28});
+  bindCommon(sc);
+  $$('.tab',app).forEach(b=>b.onclick=()=>show(+b.dataset.i));
+  const dims=t=>t==='dessus'?[T.W+1,T.D+1]:t==='cote'?[T.W,T.D]:[Math.max(T.W,T.D)+1,Math.max(4,H+1)];
+  const SIDE={face:['gauche','droite'],derriere:['droite','gauche'],droite:['devant','derrière'],gauche:['derrière','devant'],dessus:['gauche','droite'],cote:['gauche','droite']};
+  const tabs=()=>$$('.tab',app).forEach((b,i)=>{b.setAttribute('aria-selected',i===ci?'true':'false');b.innerHTML=`${SHORT[tk[i].t]}${tk[i].done?' <span class="ck">✓</span>':''}`});
+  function show(i){
+    ci=i;const k=tk[i],t=k.t;tabs();sc.eye=t==='compte'?null:t==='cote'?'dessus':t;sc.dirty=true;
+    const[cols,rows]=dims(t);
+    const instr=t==='compte'?'Combien de cubes compte cette construction en tout ? Pense aux cubes cachés !'
+      :t==='cote'?'Complète le plan coté : sur chaque case de la vue de dessus, écris combien de cubes sont empilés. Clique sur une case pour ajouter 1 (clic droit pour enlever 1). Le devant est en bas.'
+      :`Dessine la <b>${VN[t]}</b> : ce que voit l’observateur placé <b>${WHERE[t]}</b> (l’œil sur l’image). Clique ou glisse sur les cases pour les colorier.${t==='dessus'?' Le devant est en bas de la grille.':''}`;
+    $('#task').innerHTML=`<p>${instr}</p><div id="gh"></div><div class="row"><button class="b alt" id="clr">Effacer</button><button class="b sun" id="chk">Vérifier</button></div><div id="fb" class="fb ${k.cls}" aria-live="polite">${k.msg}</div><div class="row" id="helps"></div>`;
+    if(t==='compte'){
+      $('#gh').innerHTML=`<label for="cnt">Nombre de cubes</label><input id="cnt" type="number" min="0" max="99" inputmode="numeric" value="${esc(k.vals??'')}">`;
+      grid=null;const inp=$('#cnt');inp.oninput=()=>{k.vals=inp.value};inp.onkeydown=e=>{if(e.key==='Enter')check()};inp.disabled=k.done;
+    }else{
+      const sd=M.hints?SIDE[t]:['',''];
+      grid=makeGrid($('#gh'),cols,rows,t==='cote'?'cote':t==='dessus'?'top':'elev',{vals:k.vals,l:sd[0],r:sd[1],max:H+2,change:v=>{k.vals=v}});
+      if(k.done)grid.lock(k.corr?'locked':'ok');
+    }
+    $('#clr').onclick=()=>{if(k.done)return;if(grid)grid.clear();else{$('#cnt').value='';k.vals=''}};
+    $('#chk').onclick=check;$('#clr').disabled=$('#chk').disabled=k.done;
+    helps();
+  }
+  function helps(){
+    const k=tk[ci],h=$('#helps');let s='';
+    if(k.done){const nx=tk.findIndex(x=>!x.done);if(nx>=0)s=`<button class="b" id="nxt">Question suivante : ${SHORT[tk[nx].t]}</button>`;h.innerHTML=s;if(nx>=0)$('#nxt').onclick=()=>show(nx);return}
+    if(k.tries>=1&&k.t!=='compte')s+=`<button class="b alt" id="hp">Aide : me placer ${WHERE[k.t]}${k.help?'':' (−1 étoile)'}</button>`;
+    if(k.tries>=2)s+=`<button class="b alt" id="cor">Voir la correction</button>`;
+    h.innerHTML=s;
+    const hp=$('#hp');if(hp)hp.onclick=()=>{k.help=true;sc.go(...CAM[k.t]);hp.textContent=`Aide : me placer ${WHERE[k.t]}`;
+      const fb=$('#fb');fb.className='fb';fb.innerHTML=k.msg=`Tu vois maintenant exactement ce que voit l’observateur. Corrige ton dessin, puis clique sur « Recentrer » pour revenir en 3D.`;k.cls='';};
+    const cor=$('#cor');if(cor)cor.onclick=()=>{
+      k.done=true;k.corr=true;k.stars=0;k.cls='';
+      k.msg=`Voici la bonne réponse. Compare-la avec ${k.t==='compte'?'ta réponse':'ton dessin'} :<div class="cards">${k.t==='compte'?`<span class="bignum">${total(T)} cubes</span>`:viewCard(cap(VN[k.t]),viewMat(T,k.t),kindOf(k.t))}</div>`;
+      show(ci);finish();
+    };
+  }
+  function check(){
+    const k=tk[ci];if(k.done)return;const[cols,rows]=dims(k.t);
+    const r=checkA(T,k.t,grid?grid.vals():(k.vals??''),cols,rows);
+    if(r.ok){k.done=true;k.stars=k.help?1:k.tries===0?3:k.tries===1?2:1;k.cls='ok';k.msg=`<b>${pick(BRAVO)}</b> ${stars(k.stars)}`}
+    else{k.tries++;k.cls='no';k.msg=r.msg+(k.tries===1&&k.t!=='compte'?' Tu peux aussi utiliser l’aide ci-dessous.':'')}
+    show(ci);if(r.ok)finish();
+  }
+  function finish(){
+    if(!tk.every(k=>k.done))return;
+    const st=Math.round(tk.reduce((a,k)=>a+k.stars,0)/tk.length);best(M.id,st);
+    const last=mi+1>=A.length;
+    $('#end').innerHTML=`<div class="done"><div><h3>Mission terminée !</h3>${stars(st)}</div><div class="row"><button class="b alt" id="again">Recommencer</button><button class="b" id="next">${last?'Passer à l’atelier B':'Mission suivante'}</button></div></div>`;
+    $('#again').onclick=()=>go('A',mi);$('#next').onclick=()=>last?go('B',0):go('A',mi+1);
+    $('#end').scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});
+  }
+  show(0);
+};
+
+SCR.B=mi=>{
+  const M=B[mi],T=parse(M.map),P=Math.max(T.W,T.D)+1,Hm=maxH(T)+1,st=stats(T,M.cards);
+  const hs=empty(P,P),undo=[];let tries=0,done=false;
+  app.innerHTML=`${mhead(`Atelier B · Je lis les vues, je construis · mission ${mi+1} sur ${B.length}`,M.title)}
+  <div class="work">
+    <div><div class="stage build"><canvas aria-label="Plaque de construction en 3D"></canvas>
+      <div class="tools"><div class="seg" role="group" aria-label="Outil"><button class="sb" id="m-add" aria-pressed="true">Ajouter</button><button class="sb" id="m-rm" aria-pressed="false">Retirer</button></div><span class="count" id="count">0 cube</span></div>
+      ${ctrls(true)}</div>
+      <p class="cap">Clic : poser un cube (le cube jaune montre où il va). Clic droit : retirer. Glisser : tourner.</p></div>
+    <div class="panel">
+      <p>${M.task}</p>
+      <div class="cards">${M.cards.map(v=>viewCard(cap(VN[v]),viewMat(T,v),kindOf(v))).join('')}</div>
+      <div class="row"><button class="b alt" id="undo">Annuler</button><button class="b alt" id="wipe">Tout effacer</button><button class="b sun" id="chk">Vérifier</button></div>
+      <div id="fb" class="fb" aria-live="polite"></div>
+      <div class="look"><span>Pour vérifier, regarde ta construction :</span>${['face','dessus','droite'].map(v=>`<button class="b alt" data-l="${v}">${cap(WHERE[v])}</button>`).join('')}<button class="b alt" data-l="3d">En 3D</button></div>
+      <div class="row" id="helps"></div>
+    </div>
+  </div><div id="end"></div>`;
+  const cnt=()=>{const n=total(hs);$('#count').textContent=`${n} cube${n>1?'s':''}`};
+  const sc=new Scene($('canvas',app),hs,{build:true,maxZ:Hm,hm:Hm,labels:'all',minP:0,maxP:90,
+    onEdit:(x,y,d)=>{if(done)return;const v=hs.h[y][x]+d;if(v<0||v>Hm)return;undo.push(hs.h.map(r=>r.slice()));hs.h[y][x]=v;cnt();sc.dirty=true}});
+  bindCommon(sc);
+  const mode=m=>{sc.mode=m;$('#m-add').setAttribute('aria-pressed',m==='add');$('#m-rm').setAttribute('aria-pressed',m==='rm');sc.hov=null;sc.dirty=true};
+  $('#m-add').onclick=()=>mode('add');$('#m-rm').onclick=()=>mode('rm');
+  $('#undo').onclick=()=>{if(done||!undo.length)return;hs.h=undo.pop();cnt();sc.dirty=true};
+  $('#wipe').onclick=()=>{if(done||!total(hs))return;undo.push(hs.h.map(r=>r.slice()));hs.h.forEach(r=>r.fill(0));cnt();sc.dirty=true};
+  $$('[data-l]',app).forEach(b=>b.onclick=()=>{const v=b.dataset.l;if(v==='3d')sc.go(sc.home[0],sc.home[1]);else sc.go(...CAM[v])});
+  const fb=(cls,html)=>{const f=$('#fb');f.className='fb '+cls;f.innerHTML=html};
+  function helps(){
+    let s='';if(!done&&tries>=2)s+=`<p class="note">Indice : ${M.hint}</p>`;
+    if(!done&&tries>=3)s+=`<button class="b alt" id="sol">Voir une solution</button>`;
+    $('#helps').innerHTML=s;const b=$('#sol');if(b)b.onclick=solution;
+  }
+  function lockB(){done=true;sc.o.build=false;sc.hov=null;sc.dirty=true;['#undo','#wipe','#chk','#m-add','#m-rm'].forEach(s=>$(s).disabled=true);$('.stage',app).classList.remove('build')}
+  function solution(){
+    const sol=M.goal==='max'?st.maxSol:st.minSol;hs.h.forEach(r=>r.fill(0));
+    for(let y=0;y<sol.D;y++)for(let x=0;x<sol.W;x++)hs.h[y][x]=sol.h[y][x];
+    cnt();lockB();fb('',`Voici une solution${M.goal==='min'?` avec le moins de cubes (${st.min})`:M.goal==='max'?` avec le plus de cubes (${st.max})`:''}. Fais-la tourner et compare avec les vues.`);
+    helps();end(0);
+  }
+  function end(n){
+    best(M.id,n);const last=mi+1>=B.length;
+    $('#end').innerHTML=`<div class="done"><div><h3>Mission terminée !</h3>${stars(n)}</div><div class="row"><button class="b alt" id="again">Recommencer</button><button class="b" id="next">${last?'Voir mon bilan':'Mission suivante'}</button></div></div>`;
+    $('#again').onclick=()=>go('B',mi);$('#next').onclick=()=>last?go('bilan'):go('B',mi+1);
+    $('#end').scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});
+  }
+  $('#chk').onclick=()=>{
+    if(done)return;const n=total(hs);
+    if(!n){fb('no','Pose d’abord des cubes sur la plaque : clique sur une case.');return}
+    const res=M.cards.map(v=>({v,ok:same(hs,T,v)}));
+    if(res.every(r=>r.ok)){
+      if(M.goal==='min'&&n>st.min){tries++;fb('no',`Tes vues sont toutes correctes ! Mais tu utilises ${n} cubes : on peut faire avec moins. Quels cubes ne servent à rien ?`);helps();return}
+      if(M.goal==='max'&&n<st.max){tries++;fb('no',`Tes vues sont toutes correctes ! Mais tu utilises ${n} cubes : on peut en mettre plus sans changer les vues.`);helps();return}
+      const k=tries===0?3:tries===1?2:1;
+      const extra=M.goal==='min'?`C’est bien le minimum : ${st.min} cubes.`:M.goal==='max'?`C’est bien le maximum : ${st.max} cubes.`:st.n>1?`Il existe ${st.n} constructions différentes qui ont ces vues. La tienne en est une !`:'';
+      lockB();fb('ok',`<b>${pick(BRAVO)}</b> ${stars(k)} ${extra}`);helps();end(k);return;
+    }
+    tries++;
+    fb('no',`Pas encore : regarde les vues en rouge.<div class="cmp">${res.map(r=>r.ok?viewCard(`${cap(VN[r.v])} ✓`,viewMat(hs,r.v),kindOf(r.v),'okc'):viewCard(`Ta ${VN[r.v]}`,viewMat(hs,r.v),kindOf(r.v),'noc')).join('')}</div>`);
+    helps();
+  };
+  cnt();
+};
+
+SCR.bilan=()=>{
+  const rows=[['Découverte',[{id:'disc',title:'C’est quoi, une vue ?'}]],['Atelier A · Je vois, je dessine',A],['Atelier B · Je lis les vues, je construis',B]];
+  const ids=['disc',...A.map(m=>m.id),...B.map(m=>m.id)],got=ids.reduce((a,id)=>a+(S.res[id]>0?S.res[id]:0),0),doneN=ids.filter(id=>S.res[id]!==undefined).length;
+  app.innerHTML=`<section class="bil">
+    <p class="kick">Bilan de l’équipe</p><h2>${esc(S.names||'Équipe')}</h2>
+    <p class="score">${got} <small>étoiles sur ${ids.length*3}</small></p>
+    <p>${doneN} mission${doneN>1?'s':''} terminée${doneN>1?'s':''} sur ${ids.length} · temps passé : ${fmt(Date.now()-S.t0)}</p>
+    <div class="bl">${rows.map(([t,list])=>`<h3>${t}</h3>${list.map(m=>`<div class="br"><span>${m.title}</span>${stars(S.res[m.id])}</div>`).join('')}`).join('')}</div>
+    <div class="row"><button class="b alt" id="tomenu">Retour au parcours</button><button class="b" id="newg">Nouveau groupe</button></div>
+  </section>`;
+  $('#tomenu').onclick=()=>go('menu');
+  $('#newg').onclick=()=>{
+    const d=modal(`<h3>Nouveau groupe ?</h3><p>La progression de « ${esc(S.names)} » sera effacée de cet ordinateur. Pensez à noter le bilan avant.</p><div class="row"><button class="b alt" data-close>Annuler</button><button class="b" id="ok">Oui, nouveau groupe</button></div>`);
+    $('#ok',d.box).onclick=()=>{S=fresh();save();d.close();go('home')};
+  };
+};
+
+$('#go-menu').onclick=()=>go('menu');
+$('#go-bilan').onclick=()=>go('bilan');
+$('#go-prof').onclick=()=>modal(`<h3>Pour l’enseignant·e</h3>
+  <ul>
+    <li><b>Aucune installation.</b> Ouvrez ce fichier dans Edge, Chrome ou Firefox. Il fonctionne sans connexion internet : copiez-le sur chaque PC (clé USB, dossier partagé).</li>
+    <li><b>Déroulement conseillé (40 min)</b> : Découverte 5 min, Atelier A 15 min, Atelier B 15 min, Bilan 5 min. Un message s’affiche à 20 et à 37 minutes.</li>
+    <li><b>Atelier A</b> : l’élève colorie les vues sur une grille. Après une erreur, un message ciblé (miroir, mauvaise vue, cubes cachés…) et une aide « me placer à … » ; après deux erreurs, la correction.</li>
+    <li><b>Atelier B</b> : l’élève construit à la souris. Toute construction qui a les bonnes vues est acceptée. Missions 4 et 5 : nombre minimum et maximum de cubes.</li>
+    <li><b>Conventions</b> : la plaque indique le devant. Vue de dessus : le devant en bas du dessin. Vue de droite : l’observateur est à droite, le devant apparaît à gauche du dessin.</li>
+    <li><b>Entre deux groupes</b> : Bilan, puis « Nouveau groupe ». La progression reste enregistrée si la page est rechargée.</li>
+    <li>Les élèves rapides trouvent un défi à la fin de chaque atelier (mission 6).</li>
+  </ul>
+  <div class="row"><button class="b" data-close>Fermer</button></div>`);
+
+/* ================= Démarrage ================= */
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>S);
+const start=d=>{
+  const saved=d&&d.t0?d:load();
+  if(saved&&saved.t0)S=Object.assign(fresh(),saved);
+  go(S.t0?'menu':'home');setInterval(tick,1000);
+};
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
+}
+</script>
+</body>
+</html>
