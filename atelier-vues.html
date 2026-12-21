@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atelier des vues</title>
-<meta name="claude:search" content="Atelier de mathématiques interactif sur les vues d’une construction de cubes : vue de face, de dessus, de droite, de gauche, de derrière et plan coté. L’élève fait tourner une construction en 3D, colorie ses vues sur une grille, puis construit à la souris une construction qui correspond à des vues données. Parcours avec découverte, quiz, missions notées en étoiles et bilan, sur un fond de cahier quadrillé avec des cubes orange.">
+<meta name="claude:search" content="Atelier de mathématiques interactif sur les vues d’une construction de cubes : vue de face, de dessus, de droite, de gauche, de derrière et plan coté. L’élève fait tourner une construction en 3D, colorie ses vues sur une grille, puis construit à la souris une construction qui correspond à des vues données. Parcours avec découverte, quiz, missions notées en étoiles et bilan ; chaque partie a son univers : un chantier de blocs colorés, un bureau d’architecte sur plan bleu et une ville miniature d’immeubles.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#ffffff;--paper:#e8edf8;--ink:#15203a;--mute:#56617d;--panel:#ffffff;--soft:#edf1fb;--line:#d3dbee;--blue:#2350d8;--cube:#f2542d;--cube2:#7d2511;--sun:#ffbf1f;--ok:#178a50;--okbg:#dff5e9;--bad:#c9352b;--badbg:#fde8e6;--plate:#dfe6f4;--plate2:#b4c0da;--grid:#a3b2d3;--stage:#f5f7fd;--cs:clamp(30px,7vw,40px);--hf:Fredoka,"Trebuchet MS","Segoe UI",sans-serif}
+:root{color-scheme:light dark;--bg:#ffffff;--paper:#e8edf8;--ink:#15203a;--mute:#56617d;--panel:#ffffff;--soft:#edf1fb;--line:#d3dbee;--blue:#2350d8;--cube:#f2542d;--cube2:#7d2511;--sun:#ffbf1f;--ok:#178a50;--okbg:#dff5e9;--bad:#c9352b;--badbg:#fde8e6;--plate:#dfe6f4;--plate2:#b4c0da;--grid:#a3b2d3;--stage:#f5f7fd;--sq:var(--cube);--sq2:var(--cube2);--lab:var(--blue);--lab2:var(--mute);--cstyle:plain;--win:#d6efff;--cs:clamp(30px,7vw,40px);--hf:Fredoka,"Trebuchet MS","Segoe UI",sans-serif}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0d1430;--paper:#17214a;--ink:#eef2ff;--mute:#a9b3d6;--panel:#141d40;--soft:#1d2852;--line:#2c3a6b;--blue:#4a72ff;--cube:#ff6a45;--cube2:#5a1806;--ok:#3fcf86;--okbg:#12392a;--bad:#ff7b6e;--badbg:#3d1714;--plate:#2b3870;--plate2:#1c2654;--grid:#4b5c99;--stage:#10183a}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1430;--paper:#17214a;--ink:#eef2ff;--mute:#a9b3d6;--panel:#141d40;--soft:#1d2852;--line:#2c3a6b;--blue:#4a72ff;--cube:#ff6a45;--cube2:#5a1806;--ok:#3fcf86;--okbg:#12392a;--bad:#ff7b6e;--badbg:#3d1714;--plate:#2b3870;--plate2:#1c2654;--grid:#4b5c99;--stage:#10183a}}
@@ -70,7 +70,7 @@ input[type=number]{max-width:140px;font-size:22px;font-weight:800}
 .gw{display:inline-block;margin:4px 0 0}
 .grid{display:grid;border:2px solid var(--mute);background:var(--panel);touch-action:none;user-select:none;-webkit-user-select:none;width:max-content}
 .cell{width:var(--cs);height:var(--cs);border:1px solid var(--line);background:transparent;padding:0;font:700 19px/1 var(--hf);color:var(--ink);border-radius:0}
-.cell.on{background:var(--cube);border-color:var(--cube2)}
+.cell.on{background:var(--sq);border-color:var(--sq2)}
 .cote .cell.on{background:var(--soft);border-color:var(--line)}
 .gw.ok .cell.on{background:var(--ok);border-color:var(--ok);color:#fff}
 .gw.locked .cell{opacity:.55}
@@ -85,7 +85,7 @@ input[type=number]{max-width:140px;font-size:22px;font-weight:800}
 .vc figcaption{font-weight:800;font-size:15px}
 .vc.okc{box-shadow:inset 0 0 0 3px var(--ok)}.vc.noc{box-shadow:inset 0 0 0 3px var(--bad)}
 .cmp{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-svg .sq{fill:var(--cube);stroke:var(--cube2);stroke-width:1.5}
+svg .sq{fill:var(--sq);stroke:var(--sq2);stroke-width:1.5}
 svg .cc{fill:var(--panel);stroke:var(--mute);stroke-width:1.5}
 svg .gl{stroke:var(--ink);stroke-width:4}
 svg .lb{fill:var(--mute);font:800 12px Nunito,"Segoe UI",sans-serif;text-anchor:middle}
@@ -131,6 +131,57 @@ svg .nb{fill:var(--ink);font:700 15px var(--hf);text-anchor:middle;dominant-base
 #modal ul{padding-left:20px}#modal li{margin:6px 0}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:14px 20px;border-radius:14px;font-weight:800;width:max-content;max-width:min(92vw,560px);z-index:11;display:none;cursor:pointer}
 #toast.on{display:block}
+/* ================= Thèmes : un monde par partie ================= */
+header{position:relative}
+.stage.toy{--cstyle:multi;--cubes:#ef4444,#2f7df6,#ffc21a,#ff8a1f}
+/* Découverte : le chantier des vues */
+body[data-th=chantier]{--blue:#26262b;--bg:#fff6df;--paper:#f0d58c;--stage:#fffbef;--plate:#d8d4cc;--plate2:#a59f94;--grid:#b4ad9f;--cstyle:multi;--cubes:#ef4444,#2f7df6,#ffc21a,#ff8a1f;--sq:#ef5a2f;--sq2:#7d2511;--lab:#26262b;--lab2:#7a7368;--soft:#fff0c4;--line:#efdba3;background-image:radial-gradient(var(--paper) 1.6px,transparent 1.9px);background-size:20px 20px}
+body[data-th=chantier] header{background:#1f1f22;margin-bottom:10px}
+body[data-th=chantier] header::after{content:'';position:absolute;left:0;right:0;bottom:-10px;height:10px;background:repeating-linear-gradient(-45deg,#ffc21a 0 14px,#1f1f22 14px 28px)}
+/* Atelier A : le bureau d'architecte (plan bleu, maquette en plâtre) */
+body[data-th=plan]{--blue:#1f4fa3;--bg:#1f4fa3;--stage:#173f86;--plate:#2d62c0;--plate2:#123571;--grid:#9cc0ff;--cstyle:plaster;--cube:#f3f7ff;--cube2:#12306b;--sq:#1f4fa3;--sq2:#0f2c66;--lab:#ffffff;--lab2:#bcd3ff;background-image:linear-gradient(rgba(255,255,255,.2) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.2) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+body[data-th=plan] header{background:#163d82;box-shadow:0 1px 0 rgba(255,255,255,.3)}
+body[data-th=plan] .mhead h2,body[data-th=plan] .cap{color:#fff}
+body[data-th=plan] .mhead .kick{color:#cfe0ff}
+body[data-th=plan] .stage{border-color:rgba(255,255,255,.45);background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:24px 24px}
+body[data-th=plan] .panel{--panel:#f8fbff;--ink:#15203a;--mute:#56617d;--soft:#e6efff;--line:#c6d6f3;--ok:#178a50;--okbg:#dff5e9;--bad:#c9352b;--badbg:#fde8e6;background:var(--panel);color:var(--ink);border-color:#163d82;box-shadow:8px 8px 0 rgba(6,24,66,.35)}
+/* Atelier B : la ville miniature */
+body[data-th=ville]{--blue:#e0603f;--bg:#bfe5ff;--plate:#8fd16e;--plate2:#7a5636;--grid:rgba(255,255,255,.65);--road:#7d8594;--cstyle:ville;--cubes:#f2a65a,#e07a5f,#7aa6e0,#b48ee0,#f2cc8f;--sq:#e0603f;--sq2:#7a2a14;--lab:#1d3557;--lab2:#4a5f80;--win:#d6efff;background-image:radial-gradient(circle 26px at 92% 9%,#ffe27a 95%,transparent),radial-gradient(70px 22px at 9% 14%,#fff 95%,transparent),radial-gradient(90px 28px at 15% 17%,#fff 95%,transparent),radial-gradient(90px 24px at 72% 9%,#fff 95%,transparent),radial-gradient(110px 30px at 79% 12%,#fff 95%,transparent),radial-gradient(80px 20px at 48% 30%,rgba(255,255,255,.75) 95%,transparent),linear-gradient(#93d0ff,#e6f5ff 70%);background-size:auto;background-attachment:fixed}
+body[data-th=ville] header{background:#1d7fc4}
+body[data-th=ville] .stage{background:linear-gradient(#bfe6ff,#f3fbff)}
+/* les mêmes mondes, la nuit */
+:root[data-theme=dark] body[data-th=chantier]{--bg:#1b1812;--paper:#3b3322;--stage:#221f18;--plate:#4b473f;--plate2:#2d2a24;--grid:#6e685d;--lab:#ffd34d;--lab2:#b3ab98;--soft:#2c2718;--line:#4a4130;--blue:#d9480f}
+:root[data-theme=dark] body[data-th=plan]{--bg:#0f2a5c;--stage:#0c2250;--plate:#1d4a9a;--plate2:#0a1f47}
+:root[data-theme=dark] body[data-th=ville]{--bg:#0c1431;--plate:#2e5a3a;--plate2:#2b1d12;--grid:rgba(255,255,255,.25);--road:#3a4050;--cubes:#a8643a,#9c4f3c,#3f5f99,#6a4f99,#a88a55;--win:#ffd96b;--lab:#ffe9a8;--lab2:#a9b4d6;background-image:radial-gradient(circle 22px at 90% 10%,#fff6c9 95%,transparent),radial-gradient(circle 1.6px at 8% 12%,#fff 95%,transparent),radial-gradient(circle 1.2px at 22% 30%,#fff 95%,transparent),radial-gradient(circle 1.8px at 40% 8%,#fff 95%,transparent),radial-gradient(circle 1.2px at 63% 22%,#fff 95%,transparent),radial-gradient(circle 1.6px at 76% 5%,#fff 95%,transparent),radial-gradient(circle 1.3px at 55% 14%,#fff 95%,transparent),linear-gradient(#070d24,#1a2756 80%)}
+:root[data-theme=dark] body[data-th=ville] .stage{background:linear-gradient(#070d24,#1b2a5c)}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme=light]) body[data-th=chantier]{--bg:#1b1812;--paper:#3b3322;--stage:#221f18;--plate:#4b473f;--plate2:#2d2a24;--grid:#6e685d;--lab:#ffd34d;--lab2:#b3ab98;--soft:#2c2718;--line:#4a4130;--blue:#d9480f}
+:root:not([data-theme=light]) body[data-th=plan]{--bg:#0f2a5c;--stage:#0c2250;--plate:#1d4a9a;--plate2:#0a1f47}
+:root:not([data-theme=light]) body[data-th=ville]{--bg:#0c1431;--plate:#2e5a3a;--plate2:#2b1d12;--grid:rgba(255,255,255,.25);--road:#3a4050;--cubes:#a8643a,#9c4f3c,#3f5f99,#6a4f99,#a88a55;--win:#ffd96b;--lab:#ffe9a8;--lab2:#a9b4d6;background-image:radial-gradient(circle 22px at 90% 10%,#fff6c9 95%,transparent),radial-gradient(circle 1.6px at 8% 12%,#fff 95%,transparent),radial-gradient(circle 1.2px at 22% 30%,#fff 95%,transparent),radial-gradient(circle 1.8px at 40% 8%,#fff 95%,transparent),radial-gradient(circle 1.2px at 63% 22%,#fff 95%,transparent),radial-gradient(circle 1.6px at 76% 5%,#fff 95%,transparent),radial-gradient(circle 1.3px at 55% 14%,#fff 95%,transparent),linear-gradient(#070d24,#1a2756 80%)}
+:root:not([data-theme=light]) body[data-th=ville] .stage{background:linear-gradient(#070d24,#1b2a5c)}
+}
+/* cartes du parcours, chacune dans son monde */
+.part{overflow:hidden}
+.part .art{display:block;width:calc(100% + 36px);max-width:none;height:100px;margin:-18px -18px 14px}
+.part.chantier{background:#fff6df;border-color:#efd58a;color:#26262b;--soft:#fff;--ink:#26262b;--mute:#6b6458}
+.part.plan{background-color:#1f4fa3;background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:24px 24px;border-color:#163d82;color:#fff;--soft:rgba(255,255,255,.95);--ink:#15203a;--mute:#cfe0ff}
+.part.plan .mis{--mute:#56617d}
+.part.ville{background:linear-gradient(#e6f5ff,#ffffff);border-color:#9cc9ea;color:#1d3557;--soft:rgba(255,255,255,.92);--ink:#1d3557;--mute:#4a5f80}
+.part.ville .mis{box-shadow:inset 0 0 0 2px #cfe6f7}
+:root[data-theme=dark] .part.chantier{background:#241f15;border-color:#4a4130;color:#f3ead2;--soft:#332b1c;--ink:#f3ead2;--mute:#c2b79c}
+:root[data-theme=dark] .part.ville{background:linear-gradient(#101a3d,#141d40);border-color:#2c3a6b;color:#eef2ff;--soft:rgba(255,255,255,.1);--ink:#eef2ff;--mute:#a9b4d6}
+:root[data-theme=dark] .part.ville .mis{box-shadow:none}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme=light]) .part.chantier{background:#241f15;border-color:#4a4130;color:#f3ead2;--soft:#332b1c;--ink:#f3ead2;--mute:#c2b79c}
+:root:not([data-theme=light]) .part.ville{background:linear-gradient(#101a3d,#141d40);border-color:#2c3a6b;color:#eef2ff;--soft:rgba(255,255,255,.1);--ink:#eef2ff;--mute:#a9b4d6}
+:root:not([data-theme=light]) .part.ville .mis{box-shadow:none}
+}
+.part h3 small{display:block;font:800 15px Nunito,"Segoe UI",sans-serif;opacity:.8;margin-top:4px}
+/* confettis de fin de mission */
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.confetti i{position:absolute;top:-24px;width:10px;height:15px;border-radius:2px;animation:fall 2s cubic-bezier(.25,.6,.45,1) forwards}
+@keyframes fall{to{transform:translate(var(--dx),112vh) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}}
 </style>
 </head>
 <body>
@@ -168,7 +219,7 @@ const DISC=['002','011','113'];
 const QUIZ=['100','110','321'];
 const A=[
   {id:'A1',title:'Premiers pas',map:['000','100','120'],tasks:['face','dessus','droite'],hints:true,
-   intro:'Observe la construction. L’œil montre où se place l’observateur pour chaque vue.'},
+   intro:'Bienvenue au bureau d’architecte ! Ta mission : dessiner les plans de chaque maquette. L’œil montre où se place l’observateur.'},
   {id:'A2',title:'L’escalier',map:['000','100','321'],tasks:['face','dessus','droite'],hints:true},
   {id:'A3',title:'La tour cachée',map:['030','010','120'],tasks:['face','droite','dessus'],
    intro:'Attention : certains cubes sont derrière d’autres. Fais bien le tour !'},
@@ -181,13 +232,13 @@ const A=[
 ];
 const B=[
   {id:'B1',title:'Suivre le plan',map:['010','120','310'],cards:['cote'],goal:'any',
-   task:'Voici le plan coté d’une construction. Construis-la sur la plaque !',
+   task:'Bienvenue dans la ville miniature ! Voici le plan coté d’un immeuble. Construis-le sur le terrain.',
    hint:'Chaque nombre indique combien de cubes empiler sur cette case. Le bas du plan correspond au devant de la plaque.'},
   {id:'B2',title:'Trois vues',map:['200','210','110'],cards:['face','dessus','droite'],goal:'any',
-   task:'Voici trois vues d’une construction. Construis une construction qui a exactement ces trois vues.',
+   task:'L’architecte a dessiné trois vues de ce bâtiment. Construis un bâtiment qui a exactement ces trois vues.',
    hint:'Commence par la vue de dessus : pose un cube sur chaque case. Ensuite, monte les piles pour obtenir la vue de face et la vue de droite.'},
   {id:'B3',title:'Plusieurs solutions',map:['012','011','121'],cards:['face','dessus','droite'],goal:'any',
-   task:'Ces trois vues peuvent correspondre à plusieurs constructions différentes. Construis-en une !',
+   task:'Ces trois vues peuvent correspondre à plusieurs bâtiments différents. Construis-en un !',
    hint:'Pose d’abord un cube sur chaque case de la vue de dessus. Puis, pour chaque colonne de la vue de face et de la vue de droite, trouve une pile qui atteint la bonne hauteur.'},
   {id:'B4',title:'Le moins de cubes',map:['012','011','121'],cards:['face','dessus','droite'],goal:'min',
    task:'Mêmes vues que la mission précédente. Cette fois, utilise <b>le moins de cubes possible</b>.',
@@ -382,7 +433,7 @@ class Scene{
     const c=this.ctx,[x,y]=p,a=Math.atan2(t[1]-y,t[0]-x);
     c.save();c.globalAlpha=alpha;c.translate(x,y);c.strokeStyle=ink;c.lineCap='round';c.lineJoin='round';
     c.save();c.rotate(a);c.lineWidth=3.5;c.beginPath();c.moveTo(27,0);c.lineTo(50,0);c.moveTo(42,-7);c.lineTo(50,0);c.lineTo(42,7);c.stroke();c.restore();
-    c.beginPath();c.moveTo(-23,0);c.quadraticCurveTo(0,-20,23,0);c.quadraticCurveTo(0,20,-23,0);c.closePath();c.fillStyle='#fff';c.fill();c.lineWidth=2.5;c.stroke();
+    c.beginPath();c.moveTo(-23,0);c.quadraticCurveTo(0,-20,23,0);c.quadraticCurveTo(0,20,-23,0);c.closePath();c.fillStyle='#fff';c.fill();c.lineWidth=2.5;c.strokeStyle='#15203a';c.stroke();
     const ix=Math.cos(a)*6,iy=Math.sin(a)*3;
     c.beginPath();c.arc(ix,iy,7.5,0,TAU);c.fillStyle=blue;c.fill();
     c.beginPath();c.arc(ix,iy,3.4,0,TAU);c.fillStyle='#111';c.fill();
@@ -392,7 +443,9 @@ class Scene{
   draw(){
     const{ctx,w,h:hh,dpr,m}=this;if(!w||!hh)return;
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,hh);
-    const cs=getComputedStyle(document.documentElement),cvar=n=>cs.getPropertyValue(n).trim();
+    const cs=getComputedStyle(this.cv),cvar=n=>cs.getPropertyValue(n).trim();
+    const style=cvar('--cstyle')||'plain',pal=cvar('--cubes').split(',').map(s=>s.trim()).filter(Boolean).map(rgb),road=cvar('--road'),win=cvar('--win')||'#d6efff';
+    const lab=cvar('--lab')||cvar('--blue'),lab2=cvar('--lab2')||cvar('--mute');
     const W=m.W,D=m.D,H=Math.max(this.o.hm||0,maxH(m),2),h=m.h;
     const ct=Math.cos(this.th),st=Math.sin(this.th),cp=Math.cos(this.ph),sp=Math.sin(this.ph);
     const r0=ct,r1=st,u0=-st*sp,u1=ct*sp,u2=cp,d=[st*cp,-ct*cp,sp];
@@ -403,24 +456,25 @@ class Scene{
     const poly=(pts,fill,stroke,lw)=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1;ctx.lineJoin='round';ctx.stroke()}};
     this.faces=[];
     /* plaque */
-    const g=.25,t=.22,X0=-g,X1=W+g,Y0=-g,Y1=D+g;
+    const g=road?.55:.25,t=.22,X0=-g,X1=W+g,Y0=-g,Y1=D+g;
     const sides=[[[0,-1,0],[X0,Y0],[X1,Y0]],[[1,0,0],[X1,Y0],[X1,Y1]],[[0,1,0],[X1,Y1],[X0,Y1]],[[-1,0,0],[X0,Y1],[X0,Y0]]];
     for(const[n,a,b]of sides)if(dot(n)>1e-4)poly([P(a[0],a[1],-t),P(b[0],b[1],-t),P(b[0],b[1],0),P(a[0],a[1],0)],cvar('--plate2'));
-    poly([P(X0,Y0,0),P(X1,Y0,0),P(X1,Y1,0),P(X0,Y1,0)],cvar('--plate'));
+    poly([P(X0,Y0,0),P(X1,Y0,0),P(X1,Y1,0),P(X0,Y1,0)],road||cvar('--plate'));
+    if(road){const r=-.27;ctx.setLineDash([6,6]);poly([P(r,r,0),P(W-r,r,0),P(W-r,D-r,0),P(r,D-r,0)],null,'rgba(255,255,255,.75)',1.5);ctx.setLineDash([]);poly([P(0,0,0),P(W,0,0),P(W,D,0),P(0,D,0)],cvar('--plate'))}
     ctx.strokeStyle=cvar('--grid');ctx.lineWidth=1.2;ctx.beginPath();
     for(let i=0;i<=W;i++){const a=P(i,0,0),b=P(i,D,0);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1])}
     for(let j=0;j<=D;j++){const a=P(0,j,0),b=P(W,j,0);ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1])}
     ctx.stroke();
     if(this.o.build)for(let y=0;y<D;y++)for(let x=0;x<W;x++)this.faces.push({k:'p',x,y,p:[P(x,y,0),P(x+1,y,0),P(x+1,y+1,0),P(x,y+1,0)]});
     /* inscriptions sur le sol */
-    const L=this.o.labels,ink=cvar('--ink'),blue=cvar('--blue');
+    const L=this.o.labels;
     if(L!=='none'){
       for(const[txt,o,main]of[['Devant',[0,-1],1],['Droite',[1,0],0],['Derrière',[0,1],0],['Gauche',[-1,0],0]]){
         if(!main&&L!=='all')continue;
         const bx=-o[1],by=o[0],A=P(W/2+o[0]*(W/2+g+.45),D/2+o[1]*(D/2+g+.45),0),k=.01;
         const ex=[s*(bx*r0+by*r1),-s*(bx*u0+by*u1)],ey=[s*(o[0]*r0+o[1]*r1),-s*(o[0]*u0+o[1]*u1)];
         ctx.save();ctx.setTransform(dpr*ex[0]*k,dpr*ex[1]*k,dpr*ey[0]*k,dpr*ey[1]*k,dpr*A[0],dpr*A[1]);
-        ctx.font=`${main?700:600} ${main?46:36}px Fredoka, "Trebuchet MS", sans-serif`;ctx.fillStyle=main?blue:cvar('--mute');
+        ctx.font=`${main?700:600} ${main?46:36}px Fredoka, "Trebuchet MS", sans-serif`;ctx.fillStyle=main?lab:lab2;
         ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,0,0);ctx.restore();
       }
     }
@@ -433,9 +487,14 @@ class Scene{
     if(this.eye){const e=this.eyePos(this.eye,W,D,H),v=[e[0]-c0,e[1]-c1,e[2]-c2],al=dot(v)/Math.hypot(...v);
       if(al<.93){eyeIt={k:'e',e,dp:dep(...e)};items.push(eyeIt)}}
     items.sort((a,b)=>a.dp-b.dp);
-    const base=rgb(cvar('--cube')),edge=mul(base,.33),target=P(c0,c1,Math.min(c2,H*.4));
+    const base=rgb(cvar('--cube')),blue=cvar('--blue'),target=P(c0,c1,Math.min(c2,H*.4));
+    /* couleur d'un cube selon le monde : blocs de chantier, maquette en plâtre ou immeubles */
+    const colOf=(x,y,z)=>!pal.length?base:style==='multi'?pal[(x*7+y*3+z*5)%pal.length]:style==='ville'?pal[(x*2+y*3)%pal.length]:base;
+    const edgeOf=col=>style==='plaster'?cvar('--cube2'):mul(col,.33);
+    const lerp=(p,u,v)=>[p[0][0]+u*(p[1][0]-p[0][0])+v*(p[3][0]-p[0][0]),p[0][1]+u*(p[1][1]-p[0][1])+v*(p[3][1]-p[0][1])];
+    const inset=(p,k)=>{const cx=(p[0][0]+p[1][0]+p[2][0]+p[3][0])/4,cy=(p[0][1]+p[1][1]+p[2][1]+p[3][1])/4;return p.map(q=>[cx+(q[0]-cx)*(1-k),cy+(q[1]-cy)*(1-k)])};
     for(const it of items){
-      if(it.k==='e'){this.drawEye(P(...it.e),target,ink,blue,1);continue}
+      if(it.k==='e'){this.drawEye(P(...it.e),target,lab,blue,1);continue}
       const{x,y,z}=it,ghost=it.k==='g',rmv=hv&&hv.rm&&hv.x===x&&hv.y===y&&hv.z===z&&!ghost;
       for(const F of FACES){
         if(dot(F.n)<=1e-4)continue;
@@ -443,13 +502,19 @@ class Scene{
         const pts=F.q.map(q=>P(x+q[0],y+q[1],z+q[2]));
         if(ghost){ctx.setLineDash([5,4]);poly(pts,'rgba(255,191,31,.55)','#a06d00',2);ctx.setLineDash([]);continue}
         const lk=Math.max(0,F.n[0]*LIGHT[0]+F.n[1]*LIGHT[1]+F.n[2]*LIGHT[2]);
-        poly(pts,mul(base,.7+.4*lk),edge,1.5);
+        const col=colOf(x,y,z),f=style==='plaster'?.8+.22*lk:.7+.4*lk;
+        poly(pts,mul(col,f),edgeOf(col),1.5);
+        if(style==='multi'&&F.n[2]===1)poly(inset(pts,.24),mul(col,f*1.12),'rgba(255,255,255,.5)',1);
+        if(style==='ville'){
+          if(F.n[2]===0)for(const[u0,u1]of[[.17,.42],[.58,.83]])poly([lerp(pts,u0,.34),lerp(pts,u1,.34),lerp(pts,u1,.74),lerp(pts,u0,.74)],win,mul(col,.4),1);
+          else poly(inset(pts,.16),mul(col,f*.86),null);
+        }
         if(rmv)poly(pts,'rgba(214,40,40,.55)','#a01010',2.5);
         if(this.o.build)this.faces.push({k:'c',x,y,z,n:F.n,p:pts});
       }
     }
     /* l'œil reste visible en transparence s'il est caché derrière la construction */
-    if(eyeIt&&eyeIt.dp<0)this.drawEye(P(...eyeIt.e),target,ink,blue,.45);
+    if(eyeIt&&eyeIt.dp<0)this.drawEye(P(...eyeIt.e),target,lab,blue,.45);
   }
 }
 
@@ -547,7 +612,8 @@ function tick(){
 function nav(){const on=!!S.t0;['#who','#clock','#go-menu','#go-bilan'].forEach(s=>$(s).hidden=!on);$('#who').textContent=S.names;tick()}
 
 const SCR={};
-function go(name,arg){for(const s of[...scenes])s.destroy();SCR[name](arg);nav();window.scrollTo(0,0)}
+const THEME={disc:'chantier',quiz:'chantier',A:'plan',B:'ville'};
+function go(name,arg){for(const s of[...scenes])s.destroy();document.body.dataset.th=THEME[name]||'';SCR[name](arg);nav();window.scrollTo(0,0)}
 const mhead=(kick,title)=>`<div class="mhead"><button class="b alt" id="back">← Parcours</button><div><p class="kick">${kick}</p><h2>${title}</h2></div></div>`;
 const ctrls=rot=>`<div class="ctrls">${rot?`<button class="ib" data-r="l" aria-label="Tourner vers la gauche" title="Tourner">↺</button><button class="ib" data-r="r" aria-label="Tourner vers la droite" title="Tourner">↻</button><button class="ib" data-r="u" aria-label="Regarder plus d’en haut" title="Plus haut">▲</button><button class="ib" data-r="d" aria-label="Regarder plus de côté" title="Plus bas">▼</button>`:''}<button class="ib t" data-r="h">Recentrer</button></div>`;
 function bindCommon(sc){
@@ -572,19 +638,36 @@ SCR.home=()=>{
       </form>
       <p class="small">Environ 40 minutes, seul ou à deux sur un ordinateur.</p>
     </div>
-    <div><div class="stage"><canvas aria-label="Construction de cubes qui tourne"></canvas></div><p class="cap">Clique et fais glisser pour la faire tourner.</p></div>
+    <div><div class="stage toy"><canvas aria-label="Construction de cubes qui tourne"></canvas></div><p class="cap">Clique et fais glisser pour la faire tourner.</p></div>
   </section>`;
   new Scene($('canvas',app),parse(HOME),{spin:true,labels:'devant',th:25,ph:30});
   $('#f').onsubmit=e=>{e.preventDefault();const n=$('#names').value.trim();if(!n)return;S=Object.assign(fresh(),{names:n,t0:Date.now()});save();go('menu')};
 };
 
+/* petites illustrations des trois mondes */
+const ART={
+  chantier:`<svg class="art" viewBox="0 0 300 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><pattern id="hz" width="20" height="16" patternUnits="userSpaceOnUse" patternTransform="skewX(-45)"><rect width="10" height="16" fill="#ffc21a"/><rect x="10" width="10" height="16" fill="#26262b"/></pattern></defs><rect width="300" height="100" fill="#ffe39a"/><g stroke="#26262b" stroke-width="2"><rect x="40" y="62" width="22" height="22" fill="#ef4444"/><rect x="62" y="62" width="22" height="22" fill="#2f7df6"/><rect x="84" y="62" width="22" height="22" fill="#ffc21a"/><rect x="62" y="40" width="22" height="22" fill="#ff8a1f"/><rect x="84" y="40" width="22" height="22" fill="#ef4444"/><rect x="84" y="18" width="22" height="22" fill="#2f7df6"/><path d="M214 84V14M196 14h86M214 14l-18 14M214 34l62-20" fill="none" stroke-width="3"/><path d="M262 14v22" fill="none"/><rect x="252" y="36" width="20" height="20" fill="#ff8a1f"/></g><rect y="84" width="300" height="16" fill="url(#hz)"/></svg>`,
+  plan:`<svg class="art" viewBox="0 0 300 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="300" height="100" fill="#163d82"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M150 14 184 31 150 48 116 31Z M116 31V67L150 84V48 M184 31V67L150 84" /><path d="M36 84h66M36 84V62h22v22M58 84V40h22v44M80 84V62h22v22" opacity=".9"/><path d="M200 86h70M200 80v12M270 80v12" opacity=".7"/><path d="M226 20l34-10 6 6-34 10z" fill="#ffc21a" stroke="#ffc21a"/></g><text x="235" y="80" fill="#cfe0ff" font-size="12" font-family="Nunito,sans-serif" font-weight="800">3 cubes</text></svg>`,
+  ville(){
+    const b=[[24,40,46,'#f2a65a'],[66,30,64,'#e07a5f'],[98,44,36,'#7aa6e0'],[146,32,56,'#b48ee0'],[180,40,42,'#f2cc8f'],[224,34,60,'#e07a5f'],[260,30,34,'#7aa6e0']];
+    let s=`<svg class="art" viewBox="0 0 300 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0ff"/><stop offset="1" stop-color="#e6f5ff"/></linearGradient></defs><rect width="300" height="100" fill="url(#sk)"/><circle cx="268" cy="20" r="11" fill="#ffe27a"/><ellipse cx="60" cy="18" rx="24" ry="7" fill="#fff"/><ellipse cx="78" cy="22" rx="18" ry="6" fill="#fff"/><ellipse cx="190" cy="14" rx="20" ry="6" fill="#fff"/>`;
+    for(const[x,w,h,c]of b){const y=88-h;s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" stroke="#5a2e1e" stroke-opacity=".5"/>`;for(let wy=y+7;wy<84;wy+=12)for(let wx=x+5;wx<x+w-8;wx+=11)s+=`<rect x="${wx}" y="${wy}" width="6" height="7" fill="#d6efff"/>`}
+    return s+`<rect y="88" width="300" height="12" fill="#8fd16e"/></svg>`;
+  }
+};
+function confetti(){
+  if(reduced)return;const c=document.createElement('div');c.className='confetti';c.setAttribute('aria-hidden','true');
+  const cols=['#ef4444','#2f7df6','#ffc21a','#ff8a1f','#b48ee0','#3fcf86'];
+  c.innerHTML=Array.from({length:70},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;background:${pick(cols)};animation-delay:${(Math.random()*.45).toFixed(2)}s;--dx:${Math.round((Math.random()-.5)*180)}px;--r:${Math.round(Math.random()*900-450)}deg"></i>`).join('');
+  document.body.appendChild(c);setTimeout(()=>c.remove(),2800);
+}
 SCR.menu=()=>{
   const mis=(m,i,k)=>`<button class="mis" data-k="${k}" data-i="${i}"><span><small>Mission ${i+1}</small>${m.title}</span>${stars(S.res[m.id])}</button>`;
   app.innerHTML=`<section class="welcome"><div><h2>Bonjour ${esc(S.names)} !</h2><p>Voici ton parcours. Avance à ton rythme : chaque mission rapporte jusqu’à 3 étoiles. Commence par la découverte si tu ne te souviens plus bien des vues.</p></div></section>
   <div class="parts">
-    <article class="part"><div class="pt"><h3>Découverte</h3><span class="dur">≈ 5 min</span></div><p>Ce qu’est une vue, où se place l’observateur, puis un petit quiz.</p><button class="mis" id="go-disc"><span><small>Explications et quiz</small>C’est quoi, une vue ?</span>${stars(S.res.disc)}</button></article>
-    <article class="part"><div class="pt"><h3>Atelier A · Je vois, je dessine</h3><span class="dur">≈ 15 min</span></div><p>Observe une construction et dessine ses vues sur une grille.</p>${A.map((m,i)=>mis(m,i,'A')).join('')}</article>
-    <article class="part"><div class="pt"><h3>Atelier B · Je lis les vues, je construis</h3><span class="dur">≈ 15 min</span></div><p>À partir des vues, construis la construction avec la souris.</p>${B.map((m,i)=>mis(m,i,'B')).join('')}</article>
+    <article class="part chantier">${ART.chantier}<div class="pt"><h3>Le chantier des vues<small>Découverte</small></h3><span class="dur">≈ 5 min</span></div><p>Ce qu’est une vue, où se place l’observateur, puis un petit quiz.</p><button class="mis" id="go-disc"><span><small>Explications et quiz</small>C’est quoi, une vue ?</span>${stars(S.res.disc)}</button></article>
+    <article class="part plan">${ART.plan}<div class="pt"><h3>Le bureau d’architecte<small>Atelier A · Je vois, je dessine</small></h3><span class="dur">≈ 15 min</span></div><p>Tu es architecte : observe chaque maquette et dessine ses plans.</p>${A.map((m,i)=>mis(m,i,'A')).join('')}</article>
+    <article class="part ville">${ART.ville()}<div class="pt"><h3>La ville miniature<small>Atelier B · Je lis les vues, je construis</small></h3><span class="dur">≈ 15 min</span></div><p>Tu es bâtisseur : lis les plans et construis les immeubles.</p>${B.map((m,i)=>mis(m,i,'B')).join('')}</article>
   </div>
   <div class="bar"><p>Quand le temps est écoulé, ouvre ton bilan et montre-le à ton professeur.</p><button class="b" id="tobil">Voir mon bilan</button></div>`;
   $('#go-disc').onclick=()=>go('disc');
@@ -601,7 +684,7 @@ const EXPL={
 };
 SCR.disc=()=>{
   const T=parse(DISC),V=['face','dessus','droite','gauche','derriere'];
-  app.innerHTML=`${mhead('Découverte · environ 5 minutes','C’est quoi, une vue ?')}
+  app.innerHTML=`${mhead('Le chantier des vues · découverte, environ 5 minutes','C’est quoi, une vue ?')}
   <div class="work">
     <div><div class="stage"><canvas aria-label="Construction de cubes en 3D"></canvas>${ctrls(true)}</div><p class="cap">Fais glisser pour tourner. L’œil montre où se place l’observateur.</p></div>
     <div class="panel">
@@ -630,7 +713,7 @@ SCR.disc=()=>{
 
 SCR.quiz=()=>{
   const T=parse(QUIZ),Q=['droite','derriere','dessus','gauche'],O=['face','dessus','droite','gauche','derriere'];let i=0,score=0;
-  app.innerHTML=`${mhead('Découverte · petit quiz','Qui a vu ça ?')}
+  app.innerHTML=`${mhead('Le chantier des vues · petit quiz','Qui a vu ça ?')}
   <div class="work"><div><div class="stage"><canvas aria-label="Construction de cubes en 3D"></canvas>${ctrls(true)}</div><p class="cap">Fais tourner la construction pour t’aider.</p></div><div class="panel" id="qp"></div></div><div id="end"></div>`;
   const sc=new Scene($('canvas',app),T,{labels:'all'});bindCommon(sc);
   const ask=()=>{
@@ -655,7 +738,7 @@ SCR.quiz=()=>{
     };
   };
   const end=()=>{
-    const st=[0,0,1,2,3][score];best('disc',st);
+    const st=[0,0,1,2,3][score];best('disc',st);if(score>=3)confetti();
     $('#qp').innerHTML=`<h3>Quiz terminé</h3><p>Tu as trouvé ${score} réponse${score>1?'s':''} sur ${Q.length}.</p>${stars(st)}<div class="row"><button class="b alt" id="rq">Refaire le quiz</button><button class="b" id="ga">Aller à l’atelier A</button></div>`;
     $('#rq').onclick=()=>go('quiz');$('#ga').onclick=()=>go('A',0);
   };
@@ -666,7 +749,7 @@ SCR.A=mi=>{
   const M=A[mi],T=parse(M.map),H=maxH(T);
   const tk=M.tasks.map(t=>({t,vals:null,tries:0,help:false,done:false,corr:false,stars:0,msg:'',cls:''}));
   let ci=0,grid=null;
-  app.innerHTML=`${mhead(`Atelier A · Je vois, je dessine · mission ${mi+1} sur ${A.length}`,M.title)}
+  app.innerHTML=`${mhead(`Le bureau d’architecte · atelier A, mission ${mi+1} sur ${A.length}`,M.title)}
   <div class="work">
     <div><div class="stage"><canvas aria-label="Construction de cubes en 3D"></canvas>${ctrls(!M.fixed)}</div><p class="cap">${M.fixed?'Défi : la construction ne tourne pas.':'Fais glisser pour tourner. Descends tout en bas (▼) pour te placer exactement en face.'}</p></div>
     <div class="panel">${M.intro?`<p class="note">${M.intro}</p>`:''}
@@ -722,7 +805,7 @@ SCR.A=mi=>{
   }
   function finish(){
     if(!tk.every(k=>k.done))return;
-    const st=Math.round(tk.reduce((a,k)=>a+k.stars,0)/tk.length);best(M.id,st);
+    const st=Math.round(tk.reduce((a,k)=>a+k.stars,0)/tk.length);best(M.id,st);if(st>0)confetti();
     const last=mi+1>=A.length;
     $('#end').innerHTML=`<div class="done"><div><h3>Mission terminée !</h3>${stars(st)}</div><div class="row"><button class="b alt" id="again">Recommencer</button><button class="b" id="next">${last?'Passer à l’atelier B':'Mission suivante'}</button></div></div>`;
     $('#again').onclick=()=>go('A',mi);$('#next').onclick=()=>last?go('B',0):go('A',mi+1);
@@ -734,7 +817,7 @@ SCR.A=mi=>{
 SCR.B=mi=>{
   const M=B[mi],T=parse(M.map),P=Math.max(T.W,T.D)+1,Hm=maxH(T)+1,st=stats(T,M.cards);
   const hs=empty(P,P),undo=[];let tries=0,done=false;
-  app.innerHTML=`${mhead(`Atelier B · Je lis les vues, je construis · mission ${mi+1} sur ${B.length}`,M.title)}
+  app.innerHTML=`${mhead(`La ville miniature · atelier B, mission ${mi+1} sur ${B.length}`,M.title)}
   <div class="work">
     <div><div class="stage build"><canvas aria-label="Plaque de construction en 3D"></canvas>
       <div class="tools"><div class="seg" role="group" aria-label="Outil"><button class="sb" id="m-add" aria-pressed="true">Ajouter</button><button class="sb" id="m-rm" aria-pressed="false">Retirer</button></div><span class="count" id="count">0 cube</span></div>
@@ -786,7 +869,7 @@ SCR.B=mi=>{
       if(M.goal==='max'&&n<st.max){tries++;fb('no',`Tes vues sont toutes correctes ! Mais tu utilises ${n} cubes : on peut en mettre plus sans changer les vues.`);helps();return}
       const k=tries===0?3:tries===1?2:1;
       const extra=M.goal==='min'?`C’est bien le minimum : ${st.min} cubes.`:M.goal==='max'?`C’est bien le maximum : ${st.max} cubes.`:st.n>1?`Il existe ${st.n} constructions différentes qui ont ces vues. La tienne en est une !`:'';
-      lockB();fb('ok',`<b>${pick(BRAVO)}</b> ${stars(k)} ${extra}`);helps();end(k);return;
+      lockB();confetti();fb('ok',`<b>${pick(BRAVO)}</b> ${stars(k)} ${extra}`);helps();end(k);return;
     }
     tries++;
     fb('no',`Pas encore : regarde les vues en rouge.<div class="cmp">${res.map(r=>r.ok?viewCard(`${cap(VN[r.v])} ✓`,viewMat(hs,r.v),kindOf(r.v),'okc'):viewCard(`Ta ${VN[r.v]}`,viewMat(hs,r.v),kindOf(r.v),'noc')).join('')}</div>`);
@@ -796,7 +879,7 @@ SCR.B=mi=>{
 };
 
 SCR.bilan=()=>{
-  const rows=[['Découverte',[{id:'disc',title:'C’est quoi, une vue ?'}]],['Atelier A · Je vois, je dessine',A],['Atelier B · Je lis les vues, je construis',B]];
+  const rows=[['Le chantier des vues · découverte',[{id:'disc',title:'C’est quoi, une vue ?'}]],['Le bureau d’architecte · atelier A',A],['La ville miniature · atelier B',B]];
   const ids=['disc',...A.map(m=>m.id),...B.map(m=>m.id)],got=ids.reduce((a,id)=>a+(S.res[id]>0?S.res[id]:0),0),doneN=ids.filter(id=>S.res[id]!==undefined).length;
   app.innerHTML=`<section class="bil">
     <p class="kick">Bilan de l’équipe</p><h2>${esc(S.names||'Équipe')}</h2>
@@ -805,6 +888,7 @@ SCR.bilan=()=>{
     <div class="bl">${rows.map(([t,list])=>`<h3>${t}</h3>${list.map(m=>`<div class="br"><span>${m.title}</span>${stars(S.res[m.id])}</div>`).join('')}`).join('')}</div>
     <div class="row"><button class="b alt" id="tomenu">Retour au parcours</button><button class="b" id="newg">Nouveau groupe</button></div>
   </section>`;
+  if(got>0)confetti();
   $('#tomenu').onclick=()=>go('menu');
   $('#newg').onclick=()=>{
     const d=modal(`<h3>Nouveau groupe ?</h3><p>La progression de « ${esc(S.names)} » sera effacée de cet ordinateur. Pensez à noter le bilan avant.</p><div class="row"><button class="b alt" data-close>Annuler</button><button class="b" id="ok">Oui, nouveau groupe</button></div>`);
