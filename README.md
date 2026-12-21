@@ -13,6 +13,10 @@ Chaque atelier a son univers : planche à dessin et cubes en bois (A), rue de pe
 
 La plupart des missions se jouent sur un plateau de 3 sur 3. Les missions 4 et 5 de l’atelier A, 3 à 5 de l’atelier B et environ un défi sur trois de l’atelier C (à partir du niveau 2) se jouent en 4 sur 4.
 
+## Mise à jour
+
+Ce dépôt est la seule source de l'atelier. Un push sur `main` met à jour https://legib31.github.io/atelier-vues/ **et** https://www.mathiscn.be/atelier-vues, qui affiche ce fichier en direct : rien à recopier. Ne pas renommer `atelier-vues.html`. Détails dans [CLAUDE.md](CLAUDE.md).
+
 ## Utilisation
 
 Un seul fichier, sans installation et sans connexion internet : ouvrir `atelier-vues.html` dans Edge, Chrome ou Firefox (copie sur chaque PC par clé USB ou dossier partagé). Le bouton « Enseignant » de la page résume le déroulement.
