@@ -1,17 +1,21 @@
-# Atelier des vues
+# Atelier math : différentes vues d’un solide
+
+(dépôt et adresse : « atelier-vues »)
 
 Atelier de mathématiques pour la 1re secondaire (environ 40 minutes, par groupes de 8 élèves environ) : les vues d’une construction de cubes.
 
 - **Découverte** (≈ 5 min) : vue de face, de dessus, de droite, de gauche, de derrière, puis un petit quiz. Les ateliers A et B s’ouvrent quand ce quiz est terminé.
-- **Atelier A · Je vois, je dessine** (≈ 15 min) : l’élève fait tourner une construction en 3D et colorie ses vues sur une grille (6 missions, dont le plan coté et un défi sans rotation).
+- **Atelier A · Je vois, je dessine** (≈ 15 min) : l’élève fait tourner une construction en 3D et colorie ses vues sur une grille (7 missions : dessiner, reconnaître une construction parmi quatre, trouver l’erreur dans un dessin, le plan coté et un défi sans rotation).
 - **Atelier B · Je lis les vues, je construis** (≈ 15 min) : à partir des vues, l’élève construit à la souris. Toute construction qui a les bonnes vues est acceptée ; missions sur le minimum et le maximum de cubes.
-- **Atelier C · Le grand mélange** (bonus pour les plus rapides) : s’ouvre quand toutes les missions de A et B sont terminées. Des défis sans fin, tirés au hasard, qui alternent « je dessine une vue » et « je construis à partir des vues » ; niveaux, score, séries et record.
+- **Atelier C · Le grand mélange** (bonus pour les plus rapides) : s’ouvre quand toutes les missions de A et B sont terminées. Des défis sans fin, tirés au hasard, de quatre sortes : dessiner, construire, trouver l’erreur, reconnaître une construction ; niveaux, score, séries et record.
+- **Trois niveaux**, au choix de l’élève et modifiables à tout moment : « Avec couleurs », « Normal », « Expert ».
+- **Durée** : 40 minutes par défaut. Rappels à la moitié du temps et 3 minutes avant la fin. En mode prof, « Enseignant » permet de changer la durée et donne un lien pour toute la classe, par exemple `?duree=50&aide=2` (aide : 1 = avec couleurs, 2 = normal, 3 = expert).
 - **Bilan** : étoiles par mission et temps passé ; bouton « Nouveau groupe » entre deux groupes.
 - **Mode prof** (bouton « Enseignant », avec un code) : tout est ouvert, une barre permet d’aller directement à chaque activité ou mission (« Précédent » / « Suivant » ou touches Page précédente / Page suivante), le code n’est demandé qu’une fois par ordinateur jusqu’au bouton « Quitter », les corrections sont disponibles tout de suite et les étoiles ne sont pas enregistrées.
 
 Chaque atelier a son univers : planche à dessin et cubes en bois (A), rue de petites maisons (B), salle de gym et cubes en mousse (C). Dans la découverte, chaque côté des cubes a sa couleur.
 
-La plupart des missions se jouent sur un plateau de 3 sur 3. Les missions 4 et 5 de l’atelier A, 3 à 5 de l’atelier B et environ un défi sur trois de l’atelier C (à partir du niveau 2) se jouent en 4 sur 4.
+La plupart des missions se jouent sur un plateau de 3 sur 3. Les missions 4 et 6 de l’atelier A, 3 à 5 de l’atelier B et environ un défi sur trois de l’atelier C (à partir du niveau 2) se jouent en 4 sur 4.
 
 ## Mise à jour
 
