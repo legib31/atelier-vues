@@ -313,7 +313,7 @@ requestAnimationFrame(loop);
 class Scene{
   constructor(cv,m,o={}){
     this.cv=cv;this.ctx=cv.getContext('2d');this.m=m;
-    this.o=Object.assign({minP:10,maxP:78,rot:true,build:false,spin:false,labels:'devant',hm:0,maxZ:4,th:32,ph:28},o);
+    this.o=Object.assign({minP:0,maxP:90,rot:true,build:false,spin:false,labels:'devant',hm:0,maxZ:4,th:32,ph:28},o);
     this.home=[this.o.th,this.o.ph];this.th=this.o.th*D2R;this.ph=this.o.ph*D2R;
     this.eye=null;this.anim=null;this.hov=null;this.mode='add';this.dirty=true;this.faces=[];this.pd=null;this.drag=false;
     this.ro=new ResizeObserver(()=>this.size());this.ro.observe(cv.parentElement);this.size();
@@ -331,6 +331,12 @@ class Scene{
   go(thDeg,phDeg,dur=750){
     let d=thDeg*D2R-this.th;d=((d%TAU)+TAU+Math.PI)%TAU-Math.PI;
     this.anim={t0:0,th0:this.th,ph0:this.ph,th1:this.th+d,ph1:phDeg*D2R,dur:reduced?1:dur};this.o.spin=false;
+  }
+  /* « aimant » : près d'une vue exacte (en face, de côté, de dessus), on s'y cale exactement */
+  snapTo(thDeg,phDeg,dur=300){
+    let p=phDeg<7?0:phDeg>83?90:phDeg,t=thDeg;
+    if(p===0||p===90){const q=Math.round(thDeg/90)*90;if(Math.abs(thDeg-q)<12)t=q}
+    this.go(t,p,dur);
   }
   rotBy(dth,dph){
     this.anim=null;this.th+=dth;const lo=this.o.minP*D2R,hi=this.o.maxP*D2R;let p=this.ph+dph;
@@ -351,6 +357,7 @@ class Scene{
     });
     cv.addEventListener('pointerup',e=>{
       const pd=this.pd;this.pd=null;if(!pd)return;
+      if(pd.moved&&this.o.rot){this.snapTo(this.th/D2R,this.ph/D2R);return}
       if(!pd.moved&&this.o.build){const r=cv.getBoundingClientRect();this.click(e.clientX-r.left,e.clientY-r.top,pd.b===2||pd.shift)}
     });
     cv.addEventListener('pointercancel',()=>{this.pd=null});
@@ -547,8 +554,8 @@ function bindCommon(sc){
   const back=$('#back');if(back)back.onclick=()=>go('menu');
   $$('.ib',app).forEach(b=>b.onclick=()=>{
     const r=b.dataset.r,th=sc.th/D2R,ph=sc.ph/D2R,lo=sc.o.minP,hi=sc.o.maxP;
-    if(r==='h')sc.go(sc.home[0],sc.home[1]);else if(r==='l')sc.go(th-45,ph);else if(r==='r')sc.go(th+45,ph);
-    else if(r==='u')sc.go(th,Math.min(hi,Math.max(lo,ph+15)));else sc.go(th,Math.max(lo,Math.min(hi,ph-15)));
+    if(r==='h')sc.go(sc.home[0],sc.home[1]);else if(r==='l')sc.snapTo(th-45,ph,750);else if(r==='r')sc.snapTo(th+45,ph,750);
+    else if(r==='u')sc.snapTo(th,Math.min(hi,Math.max(lo,ph+15)),750);else sc.snapTo(th,Math.max(lo,Math.min(hi,ph-15)),750);
   });
 }
 
@@ -661,7 +668,7 @@ SCR.A=mi=>{
   let ci=0,grid=null;
   app.innerHTML=`${mhead(`Atelier A · Je vois, je dessine · mission ${mi+1} sur ${A.length}`,M.title)}
   <div class="work">
-    <div><div class="stage"><canvas aria-label="Construction de cubes en 3D"></canvas>${ctrls(!M.fixed)}</div><p class="cap">${M.fixed?'Défi : la construction ne tourne pas.':'Fais glisser pour tourner la construction (ou utilise les flèches).'}</p></div>
+    <div><div class="stage"><canvas aria-label="Construction de cubes en 3D"></canvas>${ctrls(!M.fixed)}</div><p class="cap">${M.fixed?'Défi : la construction ne tourne pas.':'Fais glisser pour tourner. Descends tout en bas (▼) pour te placer exactement en face.'}</p></div>
     <div class="panel">${M.intro?`<p class="note">${M.intro}</p>`:''}
       <div class="tabs" role="tablist" aria-label="Questions">${tk.map((k,i)=>`<button class="tab" role="tab" data-i="${i}">${SHORT[k.t]}</button>`).join('')}</div>
       <div id="task"></div>
@@ -695,7 +702,7 @@ SCR.A=mi=>{
   function helps(){
     const k=tk[ci],h=$('#helps');let s='';
     if(k.done){const nx=tk.findIndex(x=>!x.done);if(nx>=0)s=`<button class="b" id="nxt">Question suivante : ${SHORT[tk[nx].t]}</button>`;h.innerHTML=s;if(nx>=0)$('#nxt').onclick=()=>show(nx);return}
-    if(k.tries>=1&&k.t!=='compte')s+=`<button class="b alt" id="hp">Aide : me placer ${WHERE[k.t]}${k.help?'':' (−1 étoile)'}</button>`;
+    if(k.tries>=1&&k.t!=='compte')s+=`<button class="b alt" id="hp">Aide : me placer ${WHERE[k.t]}</button>`;
     if(k.tries>=2)s+=`<button class="b alt" id="cor">Voir la correction</button>`;
     h.innerHTML=s;
     const hp=$('#hp');if(hp)hp.onclick=()=>{k.help=true;sc.go(...CAM[k.t]);hp.textContent=`Aide : me placer ${WHERE[k.t]}`;
@@ -709,7 +716,7 @@ SCR.A=mi=>{
   function check(){
     const k=tk[ci];if(k.done)return;const[cols,rows]=dims(k.t);
     const r=checkA(T,k.t,grid?grid.vals():(k.vals??''),cols,rows);
-    if(r.ok){k.done=true;k.stars=k.help?1:k.tries===0?3:k.tries===1?2:1;k.cls='ok';k.msg=`<b>${pick(BRAVO)}</b> ${stars(k.stars)}`}
+    if(r.ok){k.done=true;k.stars=k.tries===0?3:k.tries===1?2:1;k.cls='ok';k.msg=`<b>${pick(BRAVO)}</b> ${stars(k.stars)}`}
     else{k.tries++;k.cls='no';k.msg=r.msg+(k.tries===1&&k.t!=='compte'?' Tu peux aussi utiliser l’aide ci-dessous.':'')}
     show(ci);if(r.ok)finish();
   }
