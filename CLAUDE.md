@@ -21,6 +21,7 @@ Pousser sur `main` = mettre en ligne pour les élèves : demander l'accord de l'
 
 - Ne pas renommer ni déplacer `atelier-vues.html`, ne pas renommer le dépôt, ne pas couper GitHub Pages. Si c'est indispensable, corriger aussi l'adresse dans `vercel.json` de `ISCN-DicoMath`, sinon le lien de mathiscn ne marche plus.
 - Garder **un seul fichier autonome** : styles, script et polices sont dans `atelier-vues.html`. Un fichier séparé (image, script) chargé par un chemin relatif ne serait pas trouvé depuis mathiscn, et l'atelier ne marcherait plus sans internet.
+- Garder le fichier `.nojekyll` : GitHub publie alors les fichiers tels quels. Sans lui, une étape inutile (Jekyll) peut échouer et l’ancienne version reste en ligne. Si la nouvelle version n’apparaît pas, regarder l’onglet « Actions » du dépôt.
 - `index.html` ne fait que renvoyer vers `atelier-vues.html`.
 
 ## Le projet en bref
