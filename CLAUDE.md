@@ -34,7 +34,8 @@ Pousser sur `main` = mettre en ligne pour les élèves : demander l'accord de l'
 - **Le solide passe avant tout le reste à l’écran**, demande de l’enseignant : il occupe la plus grande place, il est visible sans défiler (aussi dans une petite fenêtre ou un écran agrandi) et aucun bouton ne passe dessus.
 - **Ateliers bien séparés**, demande de l’enseignant : l’accueil ne montre que quatre portes (Découverte, Atelier A, Atelier B, Atelier C), chacune avec sa couleur. Les missions d’un atelier ne sont visibles que dans la page de cet atelier, rangées en « Pour commencer », « Plus grand » et « Défis ». La barre prof suit la même règle : les numéros n’apparaissent que pour l’atelier ouvert.
 - **Rien sous le dessin** : pas de texte ni de vide, il descend jusqu’au bas de l’écran, aussi quand on fait défiler (fonction `fit`).
-- **Pas de flèches pour tourner** : on reste appuyé et on bouge la souris. Une animation (souris ou doigt dessiné, solide qui tourne vraiment) le montre jusqu’au premier geste réussi ; le bouton « Comment tourner ? » la relance.
+- **Pas de flèches pour tourner** : on reste appuyé et on bouge la souris. Une animation (souris ou doigt dessiné, solide qui tourne vraiment) le montre jusqu’au premier geste réussi ; le bouton « Comment faire ? » la relance.
+- **Zoom**, demande de l’enseignant : molette, flèches ↑ ↓ du clavier, boutons − et +, deux doigts sur écran tactile. La deuxième partie de l’animation l’explique. Le zoom choisi est gardé d’une mission à l’autre ; « Recentrer » le remet à zéro.
 - Doit marcher à la souris **et** au doigt (tablette, GSM) : tester les deux.
 - Mode prof : le code n'est demandé qu'une fois par navigateur et par adresse.
 - Avant de pousser : ouvrir la page, faire une mission de chaque atelier, vérifier qu'il n'y a pas d'erreur.

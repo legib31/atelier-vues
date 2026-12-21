@@ -393,6 +393,12 @@ body[data-th=plan] header{background:#7a4f1d;color:#fff}body[data-th=plan] :is(.
 .work .cap{display:none}
 @media(min-width:600px){.work>div:first-child{top:var(--pbh,0px)!important}}
 @media(min-width:600px) and (max-width:880px) and (min-aspect-ratio:5/4){.work>div:first-child{position:sticky;align-self:start}}
+/* ================= Zoom ================= */
+.ctrls .zm{min-width:46px;padding-inline:0;font:700 26px/1 var(--hf)}
+.ctrls{gap:6px}.ctrls .zm+.zm{margin-left:-8px}
+.work .stage canvas{touch-action:none}
+@media(max-width:880px){.ctrls .ib{padding-inline:9px;font-size:15px}.ctrls .zm{min-width:42px;padding-inline:0;font-size:24px}}
+.hint .mv:has(.w2){width:90px}.hint svg.w2{width:90px}.hint .cr{transition:none}
 </style>
 </head>
 <body>
@@ -604,13 +610,14 @@ class Scene{
     this.home=[this.o.th,this.o.ph];this.th=this.o.th*D2R;this.ph=this.o.ph*D2R;
     this.eye=null;this.anim=null;this.hov=null;this.mode='add';this.dirty=true;this.faces=[];this.pd=null;this.drag=false;
     this.ro=new ResizeObserver(()=>this.size());this.ro.observe(cv.parentElement);this.size();
-    this.bind();scenes.add(this);
+    this.zm=!!cv.closest('.work');this.Z=this.zm?S.zoom||1:1;this.dz=1;this.pts=new Map();this.pin=null;this.bind();scenes.add(this);
   }
   destroy(){this.ro.disconnect();scenes.delete(this)}
   size(){const p=this.cv.parentElement,r=window.devicePixelRatio||1;this.w=this.cv.clientWidth||p.clientWidth;this.h=this.cv.clientHeight||p.clientHeight;this.dpr=r;this.cv.width=Math.max(1,Math.round(this.w*r));this.cv.height=Math.max(1,Math.round(this.h*r));this.dirty=true}
   tick(t,dt){
     if(this.demo&&this.demo.step)this.demo.step(t);
     if(this.Hc!==undefined&&Math.abs(this.Hc-this.Hg)>.005){this.Hc+=(this.Hg-this.Hc)*Math.min(1,dt/140);this.dirty=true}
+    if(this.zm){const g=S.zoom||1;if(Math.abs(this.Z-g)>.002){this.Z+=(g-this.Z)*(reduced?1:Math.min(1,dt/90));this.dirty=true}else if(this.Z!==g){this.Z=g;this.dirty=true}}
     const a=this.anim;
     if(a){if(!a.t0)a.t0=t;const k=Math.min(1,(t-a.t0)/a.dur),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;
       this.th=a.th0+(a.th1-a.th0)*e;this.ph=a.ph0+(a.ph1-a.ph0)*e;if(k>=1)this.anim=null;this.dirty=true}
@@ -621,6 +628,8 @@ class Scene{
     let d=thDeg*D2R-this.th;d=((d%TAU)+TAU+Math.PI)%TAU-Math.PI;
     this.anim={t0:0,th0:this.th,ph0:this.ph,th1:this.th+d,ph1:phDeg*D2R,dur:reduced?1:dur};this.o.spin=false;
   }
+  /* zoom : 1 = le dessin remplit l'écran, plus petit = on s'éloigne. Gardé d'une mission à l'autre. */
+  zoom(f){if(!this.zm)return false;const o=S.zoom||1,z=Math.max(.4,Math.min(1.6,o*f));if(this.demo){stopDemo(this);this.go(this.home[0],this.home[1],200)}S.zoom=Math.abs(z-1)<.03?1:z;S.zv=1;clearTimeout(this.zs);this.zs=setTimeout(save,300);return Math.abs(z-o)>1e-4}
   /* « aimant » : près d'une vue exacte (en face, de côté, de dessus), on s'y cale exactement */
   snapTo(thDeg,phDeg,dur=300){
     let p=phDeg<7?0:phDeg>83?90:phDeg,t=thDeg;
@@ -634,26 +643,29 @@ class Scene{
   bind(){
     const cv=this.cv;cv.tabIndex=0;
     cv.addEventListener('contextmenu',e=>e.preventDefault());
-    cv.addEventListener('pointerdown',e=>{if(this.demo){stopDemo(this);this.go(this.home[0],this.home[1],200)}this.pd={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,b:e.button,moved:false,shift:e.shiftKey};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+    cv.addEventListener('wheel',e=>{if(!this.zm||!e.deltaY)return;const one=getComputedStyle(cv.closest('.work')).gridTemplateColumns.split(' ').length<2,d=Math.max(-240,Math.min(240,e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?200:1)*(e.ctrlKey?6:1))),ok=this.zoom(Math.exp(-d*.0012));if(ok||!one)e.preventDefault()},{passive:false});
+    cv.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&this.zm){this.pts.set(e.pointerId,[e.clientX,e.clientY]);if(this.pts.size===2){const q=[...this.pts.values()];this.pd=null;this.pin={d:Math.hypot(q[0][0]-q[1][0],q[0][1]-q[1][1]),z:S.zoom||1};try{cv.setPointerCapture(e.pointerId)}catch(_){}return}if(this.pts.size>2)return}if(this.demo){stopDemo(this);this.go(this.home[0],this.home[1],200)}this.pd={x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,b:e.button,moved:false,shift:e.shiftKey};try{cv.setPointerCapture(e.pointerId)}catch(_){}});
     cv.addEventListener('pointermove',e=>{
+      if(this.pts.has(e.pointerId)){this.pts.set(e.pointerId,[e.clientX,e.clientY]);if(this.pin){if(this.pts.size>1){const q=[...this.pts.values()];this.zoom(this.pin.z*Math.hypot(q[0][0]-q[1][0],q[0][1]-q[1][1])/Math.max(20,this.pin.d)/(S.zoom||1))}return}}
       const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top,pd=this.pd;
       if(pd){
         if(!pd.moved&&Math.hypot(e.clientX-pd.x,e.clientY-pd.y)>(e.pointerType==='mouse'?5:12)){pd.moved=true;this.o.spin=false;this.anim=null;if(this.o.rot&&!S.turned){S.turned=1;save()}if(this.hov){this.hov=null;this.dirty=true}}
         if(pd.moved&&this.o.rot){this.rotBy(-(e.clientX-pd.lx)*0.01,(e.clientY-pd.ly)*0.01)}
         pd.lx=e.clientX;pd.ly=e.clientY;return;
       }
-      if(this.demo&&this.demo.step&&this.o.build&&e.pointerType==='mouse'&&!this.anim){const d=this.demo;d.step=null;d.tm=setTimeout(()=>stopDemo(this),4000);$('.mv',d.el).style.transform='';this.go(this.home[0],this.home[1],250)}
+      if(this.demo&&this.demo.step&&this.o.build&&e.pointerType==='mouse'&&!this.anim){const d=this.demo;d.step=null;d.tm=setTimeout(()=>{S.zv=1;save();stopDemo(this)},8000);this.dz=1;$('.mv',d.el).style.transform='';$('p',d.el).textContent='Pour tourner : reste appuyé et bouge la souris. Pour zoomer : molette ou flèches ↑ ↓.';this.go(this.home[0],this.home[1],250)}
       if(this.o.build)this.hover(px,py,e.shiftKey);
     });
     cv.addEventListener('pointerup',e=>{
+      this.pts.delete(e.pointerId);if(this.pin){if(!this.pts.size)this.pin=null;this.pd=null;return}
       const pd=this.pd;this.pd=null;if(!pd)return;
       if(pd.moved&&this.o.rot){this.snapTo(this.th/D2R,this.ph/D2R);return}
       if(!pd.moved&&this.o.onTap)this.o.onTap();
       if(!pd.moved&&this.o.build){const r=cv.getBoundingClientRect();this.click(e.clientX-r.left,e.clientY-r.top,pd.b===2||pd.shift)}
     });
-    cv.addEventListener('pointercancel',()=>{this.pd=null});
+    cv.addEventListener('pointercancel',e=>{this.pts.delete(e.pointerId);if(!this.pts.size)this.pin=null;this.pd=null});
     cv.addEventListener('pointerleave',()=>{if(this.hov&&!this.pd){this.hov=null;this.dirty=true}});
-    cv.addEventListener('keydown',e=>{const k={ArrowLeft:[.15,0],ArrowRight:[-.15,0],ArrowUp:[0,.12],ArrowDown:[0,-.12]}[e.key];if(k&&this.o.rot){e.preventDefault();this.rotBy(k[0],k[1])}});
+    cv.addEventListener('keydown',e=>{const k={ArrowLeft:[.15,0],ArrowRight:[-.15,0],ArrowUp:e.shiftKey?[0,.12]:0,ArrowDown:e.shiftKey?[0,-.12]:0}[e.key];if(k&&this.o.rot){e.preventDefault();this.rotBy(k[0],k[1])}});
   }
   pick(px,py){for(let i=this.faces.length-1;i>=0;i--){const f=this.faces[i];if(inPoly(px,py,f.p))return f}return null}
   target(f,rm){
@@ -691,7 +703,7 @@ class Scene{
     const ct=Math.cos(this.th),st=Math.sin(this.th),cp=Math.cos(this.ph),sp=Math.sin(this.ph);
     const r0=ct,r1=st,u0=-st*sp,u1=ct*sp,u2=cp,d=[st*cp,-ct*cp,sp];
     const gg=road?.5:.25,far=Math.max(W,D)/2+gg,Rc=Math.hypot(W/2+gg,D/2+gg),Rl=this.o.labels==='none'?0:Math.hypot(far+.78,.8),R=Math.max(Rc,Rl),Rw=this.eye&&!up?Math.max(R,far+1.75):R;
-    const need=p=>2*R*Math.sin(p)+(H+up+.24)*Math.cos(p),ph=Math.max(0,this.ph),s=Math.min(w*.97/(2*Rw),hh*.95/need(ph),hh*.95/need(28*D2R)*1.25),c0=W/2,c1=D/2,c2=(H+up)/2;
+    const need=p=>2*R*Math.sin(p)+(H+up+.24)*Math.cos(p),ph=Math.max(0,this.ph),s=Math.min(w*.97/(2*Rw),hh*.95/need(ph),hh*.95/need(28*D2R)*1.25)*this.Z*this.dz*(this.zm&&Math.max(W,D)<3?.9:1),c0=W/2,c1=D/2,c2=(H+up)/2;
     const P=(x,y,z)=>{const a=x-c0,b=y-c1,e=z-c2;return[w/2+s*(a*r0+b*r1),hh/2-s*(a*u0+b*u1+e*u2)]};
     const dep=(x,y,z)=>(x-c0)*d[0]+(y-c1)*d[1]+(z-c2)*d[2];
     const dot=n=>n[0]*d[0]+n[1]*d[1]+n[2]*d[2];
@@ -960,29 +972,45 @@ function place(){
   fit();
 }
 const mhead=(kick,title)=>`<div class="mhead"><button class="b alt" id="back">${CUR[0]==='A'?'Retour à l’atelier A':CUR[0]==='B'?'Retour à l’atelier B':'Retour à l’accueil'}</button><div><p class="kick">${kick}</p><h2>${title}</h2></div></div>`;
-const ctrls=rot=>`<div class="ctrls">${rot?'<button class="ib" data-r="demo">Comment tourner ?</button>':''}<button class="ib" data-r="h">Recentrer</button></div>`;
+const ctrls=rot=>`<div class="ctrls">${rot?'<button class="ib" data-r="demo" title="Comment tourner et zoomer">Comment faire ?</button>':''}<button class="ib zm" data-r="z-" aria-label="S’éloigner" title="S’éloigner (molette, ou flèche vers le bas)">−</button><button class="ib zm" data-r="z+" aria-label="Se rapprocher" title="Se rapprocher (molette, ou flèche vers le haut)">+</button><button class="ib" data-r="h">Recentrer</button></div>`;
 const turnTxt=()=>COARSE?'Pose le doigt sur le solide et glisse pour le faire tourner.':'Reste appuyé sur le bouton de la souris et bouge : le solide tourne.';
+document.addEventListener('keydown',e=>{
+  const f={ArrowUp:1.12,ArrowDown:1/1.12,'+':1.12,'-':1/1.12}[e.key],cv=$('.work canvas',app);
+  if(!f||!cv||e.shiftKey&&e.key!=='+'||e.ctrlKey||e.altKey||e.metaKey||$('#modal').classList.contains('on')||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
+  e.preventDefault();cv._sc.zoom(f);
+});
 function bindCommon(sc){
   const back=$('#back');if(back)back.onclick=()=>go(up());
-  $$('.ib',app).forEach(b=>b.onclick=()=>{if(b.dataset.r==='h'){stopDemo(sc);sc.go(sc.home[0],sc.home[1])}else demo(sc)});
-  if(sc.o.rot&&!S.turned)demo(sc);
+  $$('.ib',app).forEach(b=>b.onclick=()=>{const q=b.dataset.r;if(q==='h'){stopDemo(sc);S.zoom=1;save();sc.go(sc.home[0],sc.home[1])}else if(q==='demo')demo(sc);else sc.zoom(q==='z+'?1.18:1/1.18)});
+  if(sc.o.rot&&!S.turned)demo(sc);else if(sc.o.rot&&!S.zv)demo(sc,1);
 }
-/* Démonstration : une souris (ou un doigt) dessinée bouge, et le vrai solide tourne en même temps.
-   Elle s'arrête dès que l'élève touche au solide, ou après trois mouvements. */
-function demo(sc){
+const zoomTxt=()=>COARSE?'Écarte ou rapproche deux doigts pour zoomer, ou utilise − et +.':'Tourne la molette pour t’éloigner ou te rapprocher (ou les flèches ↑ ↓ du clavier).';
+const SVGO='<svg viewBox="0 0 54 72" aria-hidden="true" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">',MOUSE='<rect x="8" y="8" width="38" height="58" rx="19" fill="#fff"/>';
+const DEMO_SVG={
+  tour:()=>SVGO+(COARSE?'<circle cx="21" cy="14" r="11" fill="#f4c21c"/><path d="M16 42V14a5 5 0 0 1 10 0v20l14 4q6 2 5 9l-3 12q-2 8-10 8H25q-6 0-9-6L7 47q-2-4 2-6 4-1 7 3Z" fill="#fff"/>':MOUSE+'<path d="M27 8V32H8V27A19 19 0 0 1 27 8Z" fill="#f4c21c"/><path d="M8 32H46" fill="none"/>')+'</svg>',
+  zoom:()=>COARSE?'<svg viewBox="0 0 120 72" class="w2" aria-hidden="true" stroke="#1a1a1a" stroke-width="3"><circle class="f1" cx="60" cy="36" r="13" fill="#f4c21c"/><circle class="f2" cx="60" cy="36" r="13" fill="#f4c21c"/></svg>'
+    :'<svg viewBox="0 0 90 72" class="w2" aria-hidden="true" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(8 0)">'+MOUSE+'<path d="M8 32H46M27 8V32" fill="none"/><rect x="20" y="15" width="14" height="23" rx="7" fill="#f4c21c"/><path class="cr" d="M21 23H33M21 30H33" fill="none" stroke-width="2"/></g><path class="hz" d="M72 30V12M65 19L72 12L79 19" fill="none" stroke-width="5"/><path class="bz" d="M72 42V60M65 53L72 60L79 53" fill="none" stroke-width="5"/></svg>'};
+/* Démonstration en deux temps : une souris (ou un doigt) dessinée fait tourner le vrai solide, puis la molette l'éloigne et le rapproche.
+   Elle s'arrête dès que l'élève touche au solide. from=1 : seulement le zoom. */
+function demo(sc,from=0){
   stopDemo(sc);const st=sc.cv.parentElement,h=document.createElement('div');h.className='hint';h.setAttribute('role','status');
-  h.innerHTML=`<div class="mv"><svg viewBox="0 0 54 72" aria-hidden="true" stroke="#1a1a1a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${COARSE
-    ?'<circle cx="21" cy="14" r="11" fill="#f4c21c"/><path d="M16 42V14a5 5 0 0 1 10 0v20l14 4q6 2 5 9l-3 12q-2 8-10 8H25q-6 0-9-6L7 47q-2-4 2-6 4-1 7 3Z" fill="#fff"/>'
-    :'<rect x="8" y="8" width="38" height="58" rx="19" fill="#fff"/><path d="M27 8V32H8V27A19 19 0 0 1 27 8Z" fill="#f4c21c"/><path d="M8 32H46" fill="none"/>'}</svg></div><p>${turnTxt()}</p>`;
-  st.appendChild(h);const mv=$('.mv',h);sc.go(sc.home[0],sc.home[1],1);sc.anim=null;
-  if(reduced){sc.demo={end:()=>{},el:h,tm:setTimeout(()=>stopDemo(sc),9000)};return}
-  let t0=0;sc.demo={el:h,step(t){
-    if(!t0)t0=t;const u=(t-t0)/2600;if(u>=3){stopDemo(sc);sc.go(sc.home[0],sc.home[1]);return}
-    const a=Math.sin(u*TAU),v=u>=2;mv.style.transform=v?`translateY(${(-22*a).toFixed(1)}px)`:`translateX(${(80*a).toFixed(1)}px)`;
+  const show=z=>{h.innerHTML=`<div class="mv">${DEMO_SVG[z?'zoom':'tour']()}</div><p>${z?zoomTxt():turnTxt()}</p>`};
+  show(from);st.appendChild(h);sc.go(sc.home[0],sc.home[1],1);sc.anim=null;
+  if(reduced){$('p',h).textContent=(from?'':turnTxt()+' ')+zoomTxt();S.zv=1;sc.demo={el:h,tm:setTimeout(()=>stopDemo(sc),12000)};return}
+  let t0=0,ph=from;sc.demo={el:h,step(t){
+    if(!t0)t0=t;const u=(t-t0)/2600+(from?2:0);
+    if(u>=4.4){S.zv=1;save();stopDemo(sc);sc.go(sc.home[0],sc.home[1]);return}
+    if(u>=2){
+      if(!ph||!h._z){ph=1;h._z=1;show(1);sc.th=sc.home[0]*D2R;sc.ph=sc.home[1]*D2R}
+      const v=(u-2)/1.2,a=(1-Math.cos(v*TAU))/2,out=v%1<.5;sc.dz=1-a*.5;sc.dirty=true;
+      if(COARSE){$('.f1',h).setAttribute('cx',60-(1-a)*30-14);$('.f2',h).setAttribute('cx',60+(1-a)*30+14)}
+      else{$('.hz',h).style.opacity=out?.2:1;$('.bz',h).style.opacity=out?1:.2;$('.cr',h).style.transform=`translateY(${(a*5-2).toFixed(1)}px)`}
+      return}
+    const a=Math.sin(u*TAU),v=u>=1;$('.mv',h).style.transform=v?`translateY(${(-22*a).toFixed(1)}px)`:`translateX(${(80*a).toFixed(1)}px)`;
     sc.th=sc.home[0]*D2R-(v?0:a*.8);sc.ph=sc.home[1]*D2R+(v?-a*.42:0);sc.dirty=true;
   }};
 }
-function stopDemo(sc){const d=sc.demo;if(!d)return;sc.demo=null;clearTimeout(d.tm);d.el.classList.add('off');setTimeout(()=>d.el.remove(),320)}
+function stopDemo(sc){const d=sc.demo;if(!d)return;sc.demo=null;sc.dz=1;sc.dirty=true;clearTimeout(d.tm);d.el.classList.add('off');setTimeout(()=>d.el.remove(),320)}
 
 /* ================= Écrans ================= */
 SCR.home=()=>{
@@ -1484,6 +1512,7 @@ $('#go-prof').onclick=()=>{
     <li><b>Déroulement conseillé (40 min)</b> : Découverte 5 min, Atelier A 15 min, Atelier B 15 min, Bilan 5 min. Un message s’affiche à la moitié du temps et 3 minutes avant la fin ; la durée se règle en mode prof.</li>
     <li><b>Trois niveaux</b>, au choix de l’élève : « Avec couleurs » (chaque côté a sa couleur, aide tout de suite), « Normal », « Expert » (ni œil ni aide pour se placer). Les étoiles se gagnent de la même façon.</li>
     <li><b>Découverte d’abord</b> : les ateliers A et B restent fermés tant que le petit quiz de la découverte n’est pas terminé (quel que soit le score).</li>
+    <li><b>Tourner et zoomer</b> : rester appuyé et bouger la souris pour tourner ; molette, flèches ↑ ↓ du clavier ou boutons − et + pour s’éloigner ou se rapprocher (deux doigts sur tablette). Une animation le montre au début, et le bouton « Comment faire ? » la relance. « Recentrer » remet tout comme au départ.</li>
     <li><b>Atelier A</b> : l’élève colorie les vues sur une grille. Après une erreur, un message ciblé (miroir, mauvaise vue, cubes cachés…) et une aide « me placer à … » ; après deux erreurs, la correction. Mission 3 : reconnaître la construction qui a la vue donnée. Mission 5 : trouver l’erreur dans un dessin.</li>
     <li><b>Atelier B</b> : l’élève construit à la souris. Toute construction qui a les bonnes vues est acceptée. Missions 4 et 5 : nombre minimum et maximum de cubes.</li>
     <li><b>Progression</b> : les deux ateliers commencent sur un plateau de 2 sur 2 et passent ensuite à 3 sur 3 (mission 4 de l’atelier A, mission 6 de l’atelier B).</li>
