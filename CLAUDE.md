@@ -39,3 +39,15 @@ Pousser sur `main` = mettre en ligne pour les élèves : demander l'accord de l'
 - Doit marcher à la souris **et** au doigt (tablette, GSM) : tester les deux.
 - Mode prof : le code n'est demandé qu'une fois par navigateur et par adresse.
 - Avant de pousser : ouvrir la page, faire une mission de chaque atelier, vérifier qu'il n'y a pas d'erreur.
+
+## La suite : `atelier-vues-2.html`
+
+Deuxième page, indépendante de la première : quatre activités au choix de l’enseignant, selon le groupe (elle dépasse volontairement 40 minutes au total).
+
+- **Le photographe** (`P` dans le code), **le passe-partout** (`T`), **l’architecte et le maçon** (`pM`, `mA`, `mM`), **l’enquête au musée** (`E`).
+- Adresse : https://legib31.github.io/atelier-vues/atelier-vues-2.html. mathiscn ne l’affiche que si une règle a été ajoutée dans `vercel.json` de `ISCN-DicoMath`.
+- Lien pour un groupe : `?activite=photographe` (ou `passe-partout`, `chantier`, `enquete`), avec `&duree=40&aide=2` si besoin. Les autres activités sont alors masquées.
+- Mêmes règles que la première page : un seul fichier autonome, le solide d’abord, aucun bouton sur le dessin, souris **et** doigt. Même code prof, demandé une seule fois pour les deux pages.
+- Tout est dessiné en canvas 2D, sans WebGL : `Cubes` (constructions), `Village` et `photo` (maquette et photos en perspective), `Solide`, `tailler` et `Passage` (solides taillés et planche à trous).
+- **Les réponses sont calculées, pas recopiées** : `passages`, `trous`, `minOmbres`, `reponses`, `codeCoffre`. Si on change un village, un solide ou un dossier, vérifier qu’il n’y a qu’une seule bonne réponse.
+- Un chantier est fabriqué à partir de son seul numéro (`chantier`). Ne pas changer cette fonction ni `NIVCH` pendant une séance : deux PC avec deux versions différentes n’auraient plus la même construction.

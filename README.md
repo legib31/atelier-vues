@@ -17,6 +17,17 @@ Chaque atelier a son univers : planche à dessin et cubes en bois (A), rue de pe
 
 **Progression** : tout commence sur un plateau de 2 sur 2, puis passe à 3 sur 3 (mission 4 de l’atelier A, mission 6 de l’atelier B). Les missions « Défi », en fin d’atelier, sont pour les plus rapides. Le 4 sur 4 n’apparaît qu’au niveau 4 de l’atelier C.
 
+## La suite : quatre activités au choix
+
+Fichier `atelier-vues-2.html`, à ouvrir seul ou à l’adresse https://legib31.github.io/atelier-vues/atelier-vues-2.html
+
+- **Le photographe** (20 à 25 min) : retrouver d’où une photo d’un village a été prise, au sol ou par un drone. 6 missions et 2 défis.
+- **Le passe-partout** (20 à 25 min) : associer cylindre, cône, prisme… à des trous, puis tailler le solide qui passe par trois trous différents. 6 missions et 1 défi.
+- **L’architecte et le maçon** (15 à 30 min, par deux) : l’un décrit, l’autre construit sans voir. Deux écrans, reliés seulement par un numéro de chantier.
+- **L’enquête au musée** (25 à 35 min) : jeu d’évasion, trois dossiers avec trois codes différents.
+
+Le bouton « Enseignant » prépare un lien pour n’ouvrir qu’une seule activité à un groupe.
+
 ## Mise à jour
 
 Ce dépôt est la seule source de l'atelier. Un push sur `main` met à jour https://legib31.github.io/atelier-vues/ **et** https://www.mathiscn.be/atelier-vues, qui affiche ce fichier en direct : rien à recopier. Ne pas renommer `atelier-vues.html`. Détails dans [CLAUDE.md](CLAUDE.md).
